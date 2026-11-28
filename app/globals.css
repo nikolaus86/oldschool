@@ -58,10 +58,10 @@ body {
   -webkit-text-stroke: 8px #2b0b3d;
 }
 
-/* Розовые заголовки в жёлтых окнах — как было: розовый текст, белая тень */ /* pink titles v2 */
+/* Заголовки в жёлтых окнах: розовый текст, чёрная тень */
 .title-outline-pink {
   color: var(--color-kiosk-pink);
-  text-shadow: 2px 2px 0px #fff;
+  text-shadow: 2px 2px 0px #000;
 }
 .text-outline-yellow { /* yellow outline */
   color: #ffe600;
