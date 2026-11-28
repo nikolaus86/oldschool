@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Montserrat, Inter, Neucha, Comfortaa, Rubik } from "next/font/google";
+import { Montserrat, Inter, Neucha, Comfortaa, Days_One } from "next/font/google";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -9,12 +9,11 @@ const montserrat = Montserrat({
   variable: "--font-montserrat",
 });
 
-// Дисплейный шрифт заголовков секций — жирный, с характером
-const rubik = Rubik({
-  weight: ["900"],
-  style: ["normal", "italic"],
+// Дисплейный шрифт заголовков секций — тяжёлый, аутентичный, с нормальной «У»
+const days = Days_One({
+  weight: "400",
   subsets: ["latin", "cyrillic"],
-  variable: "--font-rubik",
+  variable: "--font-days",
 });
 
 // Округлый геометрический шрифт — вопросы в диалогах и подзаголовки
@@ -46,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ru" className={`${montserrat.variable} ${inter.variable} ${neucha.variable} ${comfortaa.variable} ${rubik.variable}`}>
+    <html lang="ru" className={`${montserrat.variable} ${inter.variable} ${neucha.variable} ${comfortaa.variable} ${days.variable}`}>
       <body className="bg-[#1a0b2e] text-white font-inter antialiased min-h-screen selection:bg-pink-500 selection:text-white">
         {children}
       </body>

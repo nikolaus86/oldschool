@@ -148,27 +148,6 @@ export default function Home() {
           />
         </a>
 
-        {/* ТУЛБАР НАВИГАЦИИ — появляется, когда уходим из hero */}
-        <nav
-          className={`hidden lg:flex items-center gap-4 xl:gap-6 font-montserrat italic font-black text-sm uppercase transition-all duration-300 ${
-            showMiniMenu ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"
-          }`}
-        >
-          {menuItems.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              className={`transition-colors ${
-                activeSection === item.id
-                  ? "text-kiosk-yellow"
-                  : "text-white hover:text-kiosk-yellow"
-              }`}
-            >
-              {item.title}
-            </a>
-          ))}
-        </nav>
-
         <a
           href="#form"
           className="bg-kiosk-pink text-white font-montserrat italic font-black text-sm sm:text-base px-4 sm:px-6 py-2 rounded-full border-2 border-white shadow-[3px_3px_0px_#000] uppercase text-center"
@@ -178,7 +157,7 @@ export default function Home() {
       </header>
 
       {/* ОСНОВНОЙ КОНТЕЙНЕР — отступы 16/24px */}
-      <div className="w-full px-4 sm:px-6 pt-24 pb-12 md:pb-20 flex justify-center gap-8">
+      <div className="w-full px-6 sm:px-10 pt-24 pb-12 md:pb-20 flex justify-center gap-8">
 
         {/* ОСНОВНОЙ КОНТЕНТ */}
         <div className="w-full min-w-0 space-y-16 md:space-y-24">
@@ -333,7 +312,7 @@ export default function Home() {
                   className="absolute bottom-0 left-1/2 -translate-x-1/2 h-64 sm:h-80 w-auto object-contain opacity-90 z-0 pointer-events-none"
                 />
 
-                <h2 className="relative z-10 text-3xl sm:text-4xl md:text-5xl font-rubik italic font-black text-kiosk-purple uppercase mb-6 leading-tight">
+                <h2 className="relative z-10 text-3xl sm:text-4xl md:text-5xl font-days italic text-kiosk-purple uppercase mb-6 leading-tight">
                   Мы вернули те самые журналы
                 </h2>
 
@@ -392,7 +371,7 @@ export default function Home() {
           {/* 3. ЧТО ВНУТРИ ЖУРНАЛА */}
           <section id="inside">
 
-            <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-rubik italic font-black text-outline-pink mb-2 uppercase tracking-tight">
+            <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-days italic text-outline-pink mb-2 uppercase tracking-tight">
               Что внутри журнала
             </h2>
 
@@ -500,7 +479,7 @@ export default function Home() {
           {/* 4. КАК ЗАКАЗАТЬ */}
           <section id="how">
 
-            <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-rubik italic font-black text-outline-cyan mb-12 md:mb-16 uppercase">
+            <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-days italic text-outline-cyan mb-12 md:mb-16 uppercase">
               Как заказать свой номер?
             </h2>
 
@@ -581,7 +560,7 @@ export default function Home() {
           {/* 5. ЦЕНА */}
           <section id="price">
 
-            <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-rubik italic font-black text-outline-cyan mb-3 uppercase">
+            <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-days italic text-outline-cyan mb-3 uppercase">
               Цена
             </h2>
 
@@ -764,7 +743,7 @@ export default function Home() {
           {/* 6. ВЫПУСКИ */}
           <section id="issues">
 
-            <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-rubik italic font-black text-outline-pink mb-3 uppercase">
+            <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-days italic text-outline-pink mb-3 uppercase">
               Наши выпуски
             </h2>
 
@@ -899,7 +878,7 @@ export default function Home() {
 
             <div className="w-full max-w-4xl mx-auto text-center mb-8 md:mb-10">
 
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-rubik italic font-black text-outline-pink uppercase mb-4">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-days italic text-outline-pink uppercase mb-4">
                 Анкета будущего номера
               </h2>
 
@@ -938,7 +917,7 @@ export default function Home() {
               />
             </div>
 
-            <h3 className="text-5xl font-rubik italic font-black text-outline-pink mb-2 uppercase">
+            <h3 className="text-5xl font-days italic text-outline-pink mb-2 uppercase">
               КИОСК
             </h3>
 
