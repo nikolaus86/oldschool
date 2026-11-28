@@ -26,7 +26,7 @@ body {
   background-color: #1a0b2e;
   background-image:
     radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1.4px),
-    linear-gradient(to top right, #131040 0%, #1a0b2e 40%, #6d2179 110%);
+    linear-gradient(to top right, #131040 0%, #1a0b2e 35%, #8b2b8b 100%);
   background-size: 26px 26px, cover;
   background-attachment: fixed, fixed;
   color: white;
