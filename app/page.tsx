@@ -490,16 +490,14 @@ export default function Home() {
                       </div>
 
                       <div className="w-full max-w-[230px] mb-1">
-                        <svg viewBox="0 0 240 44" className="block w-full h-auto" aria-hidden="true">
+                        <svg viewBox="0 0 260 44" className="block w-full h-auto" aria-hidden="true">
                           <text
-                            x="120"
+                            x="130"
                             y="33"
                             textAnchor="middle"
-                            textLength="230"
-                            lengthAdjust="spacingAndGlyphs"
                             className="font-rubik"
                             style={{
-                              fontSize: 30,
+                              fontSize: pair.title.length > 16 ? 22 : pair.title.length > 12 ? 26 : 30,
                               fontWeight: 900,
                               fontStyle: "italic",
                               textTransform: "uppercase",
