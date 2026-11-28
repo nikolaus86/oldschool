@@ -4,13 +4,12 @@
 
 @theme {
   --font-comfortaa: var(--font-comfortaa), sans-serif;
-  --font-days: var(--font-days), sans-serif; /* days token */
-  --font-montserrat: var(--font-montserrat), sans-serif;
+  --font-rubik: var(--font-rubik), sans-serif;
   --font-montserrat: var(--font-montserrat), sans-serif;
   --font-inter: var(--font-inter), sans-serif;
   --font-neucha: var(--font-neucha), cursive;
   --font-anton: var(--font-montserrat), sans-serif;
-  
+
   --color-kiosk-pink: #ff007f;
   --color-kiosk-cyan: #00e5ff;
   --color-kiosk-yellow: #ffe600;
