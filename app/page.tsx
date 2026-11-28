@@ -312,7 +312,7 @@ export default function Home() {
                   className="absolute bottom-0 left-1/2 -translate-x-1/2 h-64 sm:h-80 w-auto object-contain opacity-90 z-0 pointer-events-none"
                 />
 
-                <h2 className="relative z-10 text-3xl sm:text-4xl md:text-5xl font-rubik italic font-black text-kiosk-purple uppercase mb-6 leading-tight">
+                <h2 className="relative z-10 text-3xl sm:text-4xl md:text-5xl font-nunito italic font-black text-kiosk-purple uppercase mb-6 leading-tight">
                   Мы вернули те самые журналы
                 </h2>
 
@@ -371,7 +371,7 @@ export default function Home() {
           {/* 3. ЧТО ВНУТРИ ЖУРНАЛА */}
           <section id="inside">
 
-            <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-rubik italic font-black text-outline-pink mb-2 uppercase tracking-tight">
+            <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-nunito italic font-black text-outline-pink mb-2 uppercase tracking-tight">
               Что внутри журнала
             </h2>
 
@@ -479,7 +479,7 @@ export default function Home() {
           {/* 4. КАК ЗАКАЗАТЬ */}
           <section id="how">
 
-            <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-rubik italic font-black text-outline-cyan mb-12 md:mb-16 uppercase">
+            <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-nunito italic font-black text-outline-cyan mb-12 md:mb-16 uppercase">
               Как заказать свой номер?
             </h2>
 
@@ -560,7 +560,7 @@ export default function Home() {
           {/* 5. ЦЕНА */}
           <section id="price">
 
-            <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-rubik italic font-black text-outline-cyan mb-3 uppercase">
+            <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-nunito italic font-black text-outline-cyan mb-3 uppercase">
               Цена
             </h2>
 
@@ -743,7 +743,7 @@ export default function Home() {
           {/* 6. ВЫПУСКИ */}
           <section id="issues">
 
-            <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-rubik italic font-black text-outline-pink mb-3 uppercase">
+            <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-nunito italic font-black text-outline-pink mb-3 uppercase">
               Наши выпуски
             </h2>
 
@@ -878,7 +878,7 @@ export default function Home() {
 
             <div className="w-full max-w-4xl mx-auto text-center mb-8 md:mb-10">
 
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-rubik italic font-black text-outline-pink uppercase mb-4">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-nunito italic font-black text-outline-pink uppercase mb-4">
                 Анкета будущего номера
               </h2>
 

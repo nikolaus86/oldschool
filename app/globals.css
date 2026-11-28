@@ -4,6 +4,7 @@
 
 @theme {
   --font-comfortaa: var(--font-comfortaa), sans-serif;
+  --font-nunito: var(--font-nunito), sans-serif; /* nunito v1 */
   --font-rubik: var(--font-rubik), sans-serif;
   --font-montserrat: var(--font-montserrat), sans-serif;
   --font-inter: var(--font-inter), sans-serif;

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Montserrat, Inter, Neucha, Comfortaa, Rubik } from "next/font/google";
+import { Montserrat, Inter, Neucha, Comfortaa, Rubik, Nunito } from "next/font/google";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -7,6 +7,14 @@ const montserrat = Montserrat({
   style: ["normal", "italic"],
   subsets: ["latin", "cyrillic"],
   variable: "--font-montserrat",
+});
+
+// Дисплейный шрифт заголовков секций — округлый, тяжёлый, с нормальной «У»
+const nunito = Nunito({
+  weight: ["900"],
+  style: ["italic"],
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-nunito",
 });
 
 // Дисплейный шрифт заголовков — Rubik 900 Italic
@@ -46,7 +54,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ru" className={`${montserrat.variable} ${inter.variable} ${neucha.variable} ${comfortaa.variable} ${rubik.variable}`}>
+    <html lang="ru" className={`${montserrat.variable} ${inter.variable} ${neucha.variable} ${comfortaa.variable} ${nunito.variable} ${rubik.variable}`}>
       <body className="bg-[#1a0b2e] text-white font-inter antialiased min-h-screen selection:bg-pink-500 selection:text-white">
         {children}
       </body>
