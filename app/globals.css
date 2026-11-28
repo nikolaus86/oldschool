@@ -60,12 +60,11 @@ section[id] {
 }
 
 /* watch fix */
-/* Клетчатый фон для бумаги */
+/* Бумажный фон «лист в точку» */
+/* dots v1 */
 .bg-grid-paper {
   background-color: var(--color-paper);
-  background-image: 
-    linear-gradient(rgba(200, 200, 200, 0.4) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(200, 200, 200, 0.4) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(140, 140, 155, 0.4) 1.2px, transparent 1.7px);
   background-size: 20px 20px;
   box-shadow: inset 0 0 40px rgba(0,0,0,0.05);
 }
