@@ -169,8 +169,8 @@ export default function Home() {
         </a>
       </header>
 
-      {/* ОСНОВНОЙ КОНТЕЙНЕР — рамка 1640px: на 1920 поля ~140px */}
-      <div className="w-full max-w-[1640px] mx-auto px-4 pt-0 pb-12 md:pb-20 flex justify-center gap-8">
+      {/* ОСНОВНОЙ КОНТЕЙНЕР — лист 76% ширины (поля ~12%, как в образце) */}
+      <div className="w-full sm:w-[76%] max-w-[1460px] mx-auto px-4 pt-0 pb-12 md:pb-20 flex justify-center gap-8">
 
         {/* ОСНОВНОЙ КОНТЕНТ */}
         <div className="w-full min-w-0 space-y-24 md:space-y-40">
