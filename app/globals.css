@@ -149,7 +149,8 @@ section[id] {
   content: '';
   position: absolute;
   bottom: -9px;
-  right: 26px;
+  left: 50%;
+  margin-left: -7px;
   width: 13px;
   height: 13px;
   background: var(--color-kiosk-yellow);

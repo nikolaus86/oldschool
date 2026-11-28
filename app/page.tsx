@@ -423,14 +423,14 @@ export default function Home() {
                           читай вслух!
                         </span>
                       )}
-                      {/* Голубые окошки — поменьше, все с одинаковым наклоном, жирный курсив как в образце */}
-                      <div className="bubble-cyan px-4 py-2 font-montserrat italic font-bold text-sm md:text-base w-[85%] -rotate-1">
+                      {/* Голубой вопрос — во всю ширину колонки, ровно */}
+                      <div className="bubble-cyan px-4 py-2 font-montserrat italic font-bold text-sm md:text-base w-full">
                         {pair.q}
                       </div>
                     </div>
 
-                    {/* Жёлтая карточка — ниже вопроса, хвостик указывает на неё */}
-                    <div className="answer-card p-5 mt-2 ml-4 w-[90%] relative rotate-[0.75deg]">
+                    {/* Жёлтая карточка ответа — ровно, хвост по центру */}
+                    <div className="answer-card p-5 mt-2 ml-4 w-[95%] relative">
                       <div className={`absolute -right-3 -top-3 w-11 h-11 bg-kiosk-pink rounded-full border-2 border-black flex items-center justify-center text-white text-[9px] font-black text-center leading-tight ${i % 2 === 0 ? "rotate-12" : "-rotate-12"}`}>
                         {pair.badge}
                       </div>
