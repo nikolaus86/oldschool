@@ -172,8 +172,8 @@ export default function Home() {
       {/* ОСНОВНОЙ КОНТЕЙНЕР — во всю ширину (лист ограничен внутри секций) */}
       <div className="w-full px-4 pt-0 pb-12 md:pb-20 flex justify-center gap-8">
 
-        {/* ОСНОВНОЙ КОНТЕНТ */}
-        <div className="w-full min-w-0 space-y-24 md:space-y-40">
+        {/* ОСНОВНОЙ КОНТЕНТ — лист 76% ширины (поля ~12%, как в образце) */}
+        <div className="w-full sm:w-[76%] max-w-[1460px] min-w-0 mx-auto space-y-24 md:space-y-40">
 
           {/* 1. HERO */}
           <section
@@ -356,7 +356,7 @@ export default function Home() {
           {/* 2. О НАС — разворот журнала как в референсе */}
           <section id="about" className="relative">
 
-            <div className="bg-paper text-black rounded-lg flex flex-col md:flex-row md:h-[80vh] md:max-h-[880px] shadow-[12px_12px_0px_rgba(12,7,40,0.9)] border-4 border-white relative">
+            <div className="bg-paper text-black rounded-lg flex flex-col md:flex-row md:h-[80vh] md:max-h-[880px] shadow-[12px_12px_0px_rgba(12,7,40,0.9)] relative">
 
               {/* ЛЕВАЯ СТРАНИЦА — текст + девушка у сгиба */}
               <div className="flex-1 min-w-0 p-5 sm:p-8 md:p-12 pb-64 sm:pb-80 md:pb-[400px] relative bg-grid-paper">
