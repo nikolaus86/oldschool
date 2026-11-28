@@ -375,7 +375,7 @@ export default function Home() {
               Что внутри журнала
             </h2>
 
-            <p className="text-center text-kiosk-cyan font-open-sans italic font-bold text-lg md:text-2xl mb-6 md:mb-8">
+            <p className="text-center text-kiosk-cyan font-open-sans italic font-semibold text-lg md:text-2xl mb-6 md:mb-8">
               Открываешь назад — и начинается диалог…
             </p>
 
@@ -564,7 +564,7 @@ export default function Home() {
               Цена
             </h2>
 
-            <p className="text-center text-kiosk-cyan font-open-sans italic font-bold text-lg md:text-2xl mb-10 md:mb-12">
+            <p className="text-center text-kiosk-cyan font-open-sans italic font-semibold text-lg md:text-2xl mb-10 md:mb-12">
               От чего зависит
             </p>
 
@@ -747,7 +747,7 @@ export default function Home() {
               Наши выпуски
             </h2>
 
-            <p className="text-center text-kiosk-cyan font-open-sans italic font-bold text-lg md:text-2xl mb-10 md:mb-12 max-w-md mx-auto">
+            <p className="text-center text-kiosk-cyan font-open-sans italic font-semibold text-lg md:text-2xl mb-10 md:mb-12 max-w-md mx-auto">
               Четыре номера, четыре человека, четыре повода плакать от нежности
             </p>
 
@@ -882,7 +882,7 @@ export default function Home() {
                 Анкета будущего номера
               </h2>
 
-              <p className="text-white/70 text-lg sm:text-xl font-open-sans italic font-bold">
+              <p className="text-white/70 text-lg sm:text-xl font-open-sans italic font-semibold">
                 Пять коротких шагов — и у редакции появляется весь материал
               </p>
 

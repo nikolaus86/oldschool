@@ -9,9 +9,9 @@ const montserrat = Montserrat({
   variable: "--font-montserrat",
 });
 
-// Подзаголовки секций — Open Sans Bold Italic
+// Подзаголовки секций — Open Sans Semibold Italic
 const openSans = Open_Sans({
-  weight: ["700"],
+  weight: ["600"],
   style: ["italic"],
   subsets: ["latin", "cyrillic"],
   variable: "--font-open-sans",

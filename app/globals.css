@@ -6,6 +6,7 @@
   --font-comfortaa: var(--font-comfortaa), sans-serif;
   --font-jost: var(--font-jost), sans-serif; /* jost v1 */
   --font-open-sans: var(--font-open-sans), sans-serif; /* open sans v1 */
+  --subtitle-shadow: 1px 2px 3px rgba(0, 0, 0, 0.55);
   --font-nunito: var(--font-nunito), sans-serif; /* nunito v1 */
   --font-rubik: var(--font-rubik), sans-serif;
   --font-montserrat: var(--font-montserrat), sans-serif;
@@ -27,6 +28,11 @@ body {
   background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1.4px);
   background-size: 26px 26px;
   color: white;
+}
+
+/* Лёгкая тень для подзаголовков секций */
+.subtitle-shadow {
+  text-shadow: var(--subtitle-shadow);
 }
 
 /* Обводка текста: копия с толстым контуром под чистым текстом — без артефактов */
