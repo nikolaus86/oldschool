@@ -55,8 +55,8 @@ body {
   position: absolute;
   inset: 0;
   z-index: -1;
-  color: #fff;
-  transform: translate(3px, 3px);
+  color: transparent;
+  -webkit-text-stroke: 12px #ff007f;
 }
 .text-outline-cyan::before {
   content: attr(data-text);
@@ -75,11 +75,19 @@ body {
   -webkit-text-stroke: 8px #2b0b3d;
 }
 
-/* Заголовки в жёлтых окнах: розовые буквы с белой обводкой — как в референсе */
+/* Заголовки в жёлтых окнах: белые буквы с розовым контуром */
 .title-outline-pink {
   position: relative;
-  color: var(--color-kiosk-pink);
+  color: #fff;
   z-index: 1;
+}
+.title-outline-pink::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: transparent;
+  -webkit-text-stroke: 12px #ff007f;
 }
 .text-outline-yellow { /* yellow outline */
   color: #ffe600;
