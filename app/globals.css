@@ -42,13 +42,21 @@ body {
   color: #fff;
   z-index: 1;
 }
-.text-outline-pink::before, .title-outline-pink::before {
+.text-outline-pink::before {
   content: attr(data-text);
   position: absolute;
   inset: 0;
   z-index: -1;
   color: #ff007f;
   -webkit-text-stroke: 10px #ff007f;
+}
+.title-outline-pink::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: #fff;
+  transform: translate(3px, 3px);
 }
 .text-outline-cyan::before {
   content: attr(data-text);
@@ -67,10 +75,11 @@ body {
   -webkit-text-stroke: 8px #2b0b3d;
 }
 
-/* Заголовки в жёлтых окнах: розовый текст, чёрная тень */
+/* Заголовки в жёлтых окнах: розовые буквы с белой обводкой — как в референсе */
 .title-outline-pink {
+  position: relative;
   color: var(--color-kiosk-pink);
-  text-shadow: 2px 2px 0px #000;
+  z-index: 1;
 }
 .text-outline-yellow { /* yellow outline */
   color: #ffe600;

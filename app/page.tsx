@@ -435,7 +435,7 @@ export default function Home() {
                         {pair.badge}
                       </div>
 
-                      <h3 className="title-outline-pink font-rubik italic font-black text-2xl mb-1 uppercase">
+                      <h3 data-text={pair.title} className="title-outline-pink font-rubik italic font-black text-2xl mb-1 uppercase">
                         {pair.title}
                       </h3>
 
