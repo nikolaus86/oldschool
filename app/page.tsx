@@ -957,7 +957,7 @@ export default function Home() {
       <div className="dots-divider" aria-hidden="true" />
 
       {/* 8. ФУТЕР */}
-      <footer className="border-t-2 border-white/10 bg-[#10051a] py-12 md:py-16 px-5 sm:px-6">
+      <footer className="border-t-2 border-white/10 py-12 md:py-16 px-5 sm:px-6">
 
         <div className="max-w-[1400px] mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 md:gap-12">
 
