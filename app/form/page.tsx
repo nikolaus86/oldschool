@@ -19,7 +19,7 @@ export default function FormPage() {
   return (
     <main className="min-h-screen p-4 md:p-8 flex flex-col items-center">
       <div className="w-full max-w-3xl text-center mb-8">
-        <h1 className="text-4xl md:text-6xl font-montserrat italic font-black text-outline uppercase mb-2">
+        <h1 className="display td-pink text-4xl md:text-6xl text-white mb-2">
           АНКЕТА БУДУЩЕГО НОМЕРА
         </h1>
         <p className="text-white/70 italic">Пять коротких шагов — и у редакции появляется весь материал</p>

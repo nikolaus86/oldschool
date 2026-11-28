@@ -63,6 +63,14 @@ body {
   text-shadow: 0.04em 0.045em 0 var(--pink), 0.09em 0.1em 0 #10082b;
 }
 
+.td-pink {
+  text-shadow: 0.05em 0.055em 0 var(--pink);
+}
+
+.td-ink {
+  text-shadow: 0.05em 0.055em 0 rgba(32, 22, 64, 0.55);
+}
+
 .hand {
   font-family: var(--font-hand), cursive;
 }

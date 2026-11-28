@@ -260,27 +260,8 @@ export default function Home() {
                 Специальный выпуск о тебе
               </div>
 
-              <h1 className="mb-6 w-full">
-                <span className="sr-only">КИОСК</span>
-                <svg viewBox="0 0 340 100" className="block w-full h-auto overflow-visible" aria-hidden="true">
-                  <text
-                    x="0"
-                    y="80"
-                    textLength="322"
-                    lengthAdjust="spacingAndGlyphs"
-                    className="font-montserrat italic font-black uppercase"
-                    style={{
-                      fontSize: "92px",
-                      fill: "#ffffff",
-                      stroke: "#ff007f",
-                      strokeWidth: 4,
-                      paintOrder: "stroke",
-                      filter: "drop-shadow(6px 6px 0px #000)",
-                    }}
-                  >
-                    КИОСК
-                  </text>
-                </svg>
+              <h1 className="display td-hero text-[clamp(2.8rem,4.6vw,4.2rem)] text-white mb-6 whitespace-nowrap">
+                КИОСК
               </h1>
 
               <p className="text-xl sm:text-2xl md:text-3xl text-kiosk-yellow font-montserrat italic font-extrabold mb-6 md:mb-8">
@@ -441,7 +422,7 @@ export default function Home() {
           {/* 3. ЧТО ВНУТРИ ЖУРНАЛА */}
           <section id="inside" className="relative grad-inside dots">
 
-            <h2 data-text="Что внутри журнала" className="text-center text-3xl sm:text-4xl md:text-5xl font-unbounded italic font-black text-outline-pink mb-2 uppercase tracking-tight">
+            <h2 className="display td-pink text-center text-3xl sm:text-4xl md:text-5xl text-white mb-2">
               Что внутри журнала
             </h2>
 
@@ -505,29 +486,9 @@ export default function Home() {
                         {pair.badge}
                       </div>
 
-                      <div className="w-full max-w-[280px] mb-1">
-                        <svg viewBox="0 0 300 44" className="block w-full h-auto" aria-hidden="true">
-                          <text
-                            x="150"
-                            y="33"
-                            textAnchor="middle"
-                            className="font-unbounded"
-                            style={{
-                              fontSize: pair.title.length > 16 ? 18 : pair.title.length > 12 ? 21 : 25,
-                              fontWeight: 900,
-                              fontStyle: "italic",
-                              textTransform: "uppercase",
-                              fill: "#ffffff",
-                              stroke: "#ff007f",
-                              strokeWidth: 7,
-                              paintOrder: "stroke",
-                              filter: "drop-shadow(3px 3px 0px rgba(0, 0, 0, 0.9))",
-                            }}
-                          >
-                            {pair.title}
-                          </text>
-                        </svg>
-                      </div>
+                      <h3 className="display text-xl text-[#e0187f] mb-1" style={{ textShadow: "0.05em 0.06em 0 rgba(32,22,64,.28)" }}>
+                        {pair.title}
+                      </h3>
 
                       <p className="text-sm font-medium">
                         {pair.text}
@@ -546,10 +507,7 @@ export default function Home() {
 
               <div className="mt-8 md:mt-10 flex flex-col md:flex-row items-center justify-center gap-6 border-t-2 border-dashed border-gray-400 pt-8">
 
-                <p
-                  data-text="Хватит читать — пора делать свой номер!"
-                  className="text-outline-yellow font-montserrat italic font-black text-xl sm:text-2xl md:text-3xl text-center uppercase inline-block -skew-x-[10deg]"
-                >
+                <p className="display text-xl sm:text-2xl md:text-3xl text-kiosk-yellow text-center">
                   Хватит читать — пора делать свой номер!
                 </p>
 
@@ -569,7 +527,7 @@ export default function Home() {
           {/* 4. КАК ЗАКАЗАТЬ — белые карточки-стикеры, свои границы и отступы */}
           <section id="how" className="relative grad-quiz dots">
 
-            <h2 data-text="Как заказать свой номер?" className="text-center text-3xl sm:text-4xl md:text-5xl font-unbounded italic font-black text-outline-cyan mb-12 md:mb-16 uppercase">
+            <h2 className="display td-pink text-center text-3xl sm:text-4xl md:text-5xl text-white mb-12 md:mb-16">
               Как заказать свой номер?
             </h2>
 
@@ -648,7 +606,7 @@ export default function Home() {
           {/* 5. ЦЕНА */}
           <section id="price" className="relative grad-price dots">
 
-            <h2 data-text="Цена" className="text-center text-3xl sm:text-4xl md:text-5xl font-unbounded italic font-black text-outline-cyan mb-3 uppercase">
+            <h2 className="display td-pink text-center text-3xl sm:text-4xl md:text-5xl text-white mb-3">
               Цена
             </h2>
 
@@ -831,7 +789,7 @@ export default function Home() {
           {/* 6. ВЫПУСКИ */}
           <section id="issues" className="relative grad-inside dots">
 
-            <h2 data-text="Наши выпуски" className="text-center text-3xl sm:text-4xl md:text-5xl font-unbounded italic font-black text-outline-pink mb-3 uppercase">
+            <h2 className="display td-pink text-center text-3xl sm:text-4xl md:text-5xl text-white mb-3">
               Наши выпуски
             </h2>
 
@@ -966,7 +924,7 @@ export default function Home() {
 
             <div className="w-full max-w-4xl mx-auto text-center mb-8 md:mb-10">
 
-              <h2 data-text="Анкета будущего номера" className="text-3xl sm:text-4xl md:text-5xl font-unbounded italic font-black text-outline-pink uppercase mb-4">
+              <h2 className="display td-pink text-3xl sm:text-4xl md:text-5xl text-white mb-4">
                 Анкета будущего номера
               </h2>
 
@@ -1005,7 +963,7 @@ export default function Home() {
               />
             </div>
 
-            <h3 data-text="КИОСК" className="text-5xl font-unbounded italic font-black text-outline-pink mb-2 uppercase">
+            <h3 className="display td-pink text-5xl text-white mb-2">
               КИОСК
             </h3>
 
