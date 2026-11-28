@@ -38,6 +38,7 @@ export default function Home() {
   const [navigating, setNavigating] = useState(false);
   const [isOrdered, setIsOrdered] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
+  const [showMiniMenu, setShowMiniMenu] = useState(false);
 
   const menuItems = [
     { id: "hero", title: "Главная", sub: "→ титульный лист" },
@@ -63,6 +64,18 @@ export default function Home() {
       if (el) observer.observe(el);
     });
 
+    return () => observer.disconnect();
+  }, []);
+
+  // Мини-меню появляется, когда hero-секция ушла с экрана
+  useEffect(() => {
+    const hero = document.getElementById("hero");
+    if (!hero) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setShowMiniMenu(!entry.isIntersecting),
+      { rootMargin: "-100px 0px 0px 0px" }
+    );
+    observer.observe(hero);
     return () => observer.disconnect();
   }, []);
 
@@ -146,8 +159,12 @@ export default function Home() {
       {/* ОСНОВНОЙ КОНТЕЙНЕР — контент всегда по центру */}
       <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 pt-24 pb-12 md:pb-20 flex justify-center gap-12">
 
-        {/* ЛЕВОЕ МЕНЮ — плавающая панель: контент всегда по центру */}
-        <aside className="hidden xl:block fixed left-4 top-28 w-36 z-40 bg-[#1a0b2e]/90 border border-white/15 rounded-2xl p-4 backdrop-blur-sm">
+        {/* ЛЕВОЕ МЕНЮ — мини-панель появляется после прокрутки hero */}
+        <aside
+          className={`hidden xl:block fixed left-4 top-28 w-36 z-40 bg-[#1a0b2e]/90 border border-white/15 rounded-2xl p-4 backdrop-blur-sm transition-all duration-300 ${
+            showMiniMenu ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4 pointer-events-none"
+          }`}
+        >
           <nav className="flex flex-col gap-5 font-montserrat italic font-black text-base uppercase tracking-tight">
 
             {menuItems.map((item) => (
@@ -187,6 +204,26 @@ export default function Home() {
                 ✦
               </div>
               <div className="absolute bottom-[6%] -left-20 w-[340px] h-14 bg-gradient-to-r from-[#1e90d6]/70 to-[#1e90d6]/5 -rotate-[28deg] rounded-full blur-[1px]" />
+            </div>
+
+            {/* МЕНЮ СЛЕВА — как в макете (от 1024px) */}
+            <div className="hidden lg:flex flex-col self-start gap-5 w-44 shrink-0 pt-2 font-montserrat italic font-black text-lg uppercase tracking-tight">
+              {menuItems.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className={`flex flex-col transition-colors ${
+                    activeSection === item.id
+                      ? "text-kiosk-yellow"
+                      : "text-white hover:text-kiosk-yellow"
+                  }`}
+                >
+                  {item.title}
+                  <span className="text-xs text-white/50 tracking-normal not-italic font-medium mt-1">
+                    {item.sub}
+                  </span>
+                </a>
+              ))}
             </div>
 
             {/* ТЕКСТ */}
