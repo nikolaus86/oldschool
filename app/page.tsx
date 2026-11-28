@@ -169,8 +169,8 @@ export default function Home() {
         </a>
       </header>
 
-      {/* ОСНОВНОЙ КОНТЕЙНЕР — лист 76% ширины (поля ~12%, как в образце) */}
-      <div className="w-full sm:w-[76%] max-w-[1460px] mx-auto px-4 pt-0 pb-12 md:pb-20 flex justify-center gap-8">
+      {/* ОСНОВНОЙ КОНТЕЙНЕР — во всю ширину (лист ограничен внутри секций) */}
+      <div className="w-full px-4 pt-0 pb-12 md:pb-20 flex justify-center gap-8">
 
         {/* ОСНОВНОЙ КОНТЕНТ */}
         <div className="w-full min-w-0 space-y-24 md:space-y-40">
@@ -178,7 +178,7 @@ export default function Home() {
           {/* 1. HERO */}
           <section
             id="hero"
-            className="relative px-6 sm:px-10 lg:px-24 xl:px-28 pt-4 md:pt-10 flex flex-col md:flex-row items-center gap-8"
+            className="relative px-6 sm:px-10 lg:px-24 xl:px-28 2xl:px-10 pt-4 md:pt-10 flex flex-col md:flex-row items-center justify-center gap-8"
           >
 
             {/* Анимированный динамический фон — как в макете */}
