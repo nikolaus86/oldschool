@@ -234,7 +234,7 @@ export default function Home() {
             </div>
 
             {/* МЕНЮ СЛЕВА — как в макете (от 1024px) */}
-            <div className="hero-menu hidden lg:flex flex-col self-start gap-7 w-48 shrink-0 xl:w-56 pt-[200px] font-montserrat italic font-black text-2xl xl:text-[28px] uppercase tracking-tight leading-none">
+            <div className="hero-menu hidden lg:flex flex-col self-start gap-7 w-48 shrink-0 xl:w-56 pt-[200px] relative z-10 font-montserrat italic font-black text-2xl xl:text-[28px] uppercase tracking-tight leading-none">
               {menuItems.map((item) => (
                 <a
                   key={item.id}
@@ -489,15 +489,15 @@ export default function Home() {
                         {pair.badge}
                       </div>
 
-                      <div className="w-full max-w-[230px] mb-1">
-                        <svg viewBox="0 0 260 44" className="block w-full h-auto" aria-hidden="true">
+                      <div className="w-full max-w-[280px] mb-1">
+                        <svg viewBox="0 0 300 44" className="block w-full h-auto" aria-hidden="true">
                           <text
-                            x="130"
+                            x="150"
                             y="33"
                             textAnchor="middle"
                             className="font-rubik"
                             style={{
-                              fontSize: pair.title.length > 16 ? 22 : pair.title.length > 12 ? 26 : 30,
+                              fontSize: pair.title.length > 16 ? 21 : pair.title.length > 12 ? 27 : 31,
                               fontWeight: 900,
                               fontStyle: "italic",
                               textTransform: "uppercase",
