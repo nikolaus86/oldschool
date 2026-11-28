@@ -135,7 +135,7 @@ export default function Home() {
       )}
 
       {/* ШАПКА */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[#1a0b2e]/90 backdrop-blur-md border-b border-white/10 px-4 sm:px-6 py-2 sm:py-3 flex justify-between items-center">
+      <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 py-2 sm:py-3 flex justify-between items-center">
 
         <a
           href="#hero"
