@@ -75,10 +75,10 @@ body {
   -webkit-text-stroke: 8px #2b0b3d;
 }
 
-/* Заголовки в жёлтых окнах: белые буквы с розовым контуром */
+/* Заголовки в жёлтых окнах: розовые буквы с белой окантовкой — как в референсе */
 .title-outline-pink {
   position: relative;
-  color: #fff;
+  color: var(--color-kiosk-pink);
   z-index: 1;
 }
 .title-outline-pink::before {
@@ -86,8 +86,8 @@ body {
   position: absolute;
   inset: 0;
   z-index: -1;
-  color: transparent;
-  -webkit-text-stroke: 12px #ff007f;
+  color: #fff;
+  -webkit-text-stroke: 14px #fff;
 }
 .text-outline-yellow { /* yellow outline */
   color: #ffe600;
