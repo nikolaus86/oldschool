@@ -178,7 +178,7 @@ export default function Home() {
           {/* 1. HERO */}
           <section
             id="hero"
-            className="relative pt-4 md:pt-10 flex flex-col md:flex-row items-center gap-8"
+            className="relative px-6 sm:px-10 lg:px-24 xl:px-28 pt-4 md:pt-10 flex flex-col md:flex-row items-center gap-8"
           >
 
             {/* Анимированный динамический фон — как в макете */}
