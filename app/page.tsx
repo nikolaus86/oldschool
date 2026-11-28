@@ -169,11 +169,11 @@ export default function Home() {
         </a>
       </header>
 
-      {/* ОСНОВНОЙ КОНТЕЙНЕР — во всю ширину, поля 16px */}
-      <div className="w-full px-4 pt-0 pb-12 md:pb-20 flex justify-center gap-8">
+      {/* ОСНОВНОЙ КОНТЕЙНЕР — поля как в образцах */}
+      <div className="w-full max-w-[1240px] mx-auto px-4 pt-0 pb-12 md:pb-20 flex justify-center gap-8">
 
         {/* ОСНОВНОЙ КОНТЕНТ */}
-        <div className="w-full min-w-0 space-y-16 md:space-y-24">
+        <div className="w-full min-w-0 space-y-24 md:space-y-40">
 
           {/* 1. HERO */}
           <section
