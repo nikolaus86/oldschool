@@ -372,7 +372,7 @@ export default function Home() {
                   Мы вернули те самые журналы
                 </h2>
 
-                <div className="relative z-10 space-y-4 text-sm sm:text-base font-medium">
+                <div className="relative z-10 space-y-4 text-sm sm:text-base font-medium md:max-w-[520px]">
                   <p>
                     В детстве всё важное было на бумаге: обложка с обладателем премии, вкладыш с наклейками, страница с тестом, который решал, кем тебе быть в этом месяце.
                   </p>
@@ -404,7 +404,7 @@ export default function Home() {
                 {/* Сгиб разворота — тень слева */}
                 <div className="hidden md:block absolute top-0 bottom-0 left-0 w-10 bg-gradient-to-r from-black/15 to-transparent pointer-events-none" />
 
-                <div className="relative z-10 w-full max-w-[280px] sm:max-w-[360px] md:max-w-[420px] bg-white shadow-2xl flex items-center justify-center mb-2 rotate-2 p-1 border-2 border-gray-300 hover:rotate-0 transition-transform duration-300">
+                <div className="relative z-10 w-full max-w-[280px] sm:max-w-[360px] md:max-w-[460px] bg-white shadow-2xl flex items-center justify-center mb-2 rotate-2 p-1 border-2 border-gray-300 hover:rotate-0 transition-transform duration-300 mt-6 md:mt-10">
 
                   {/* Голубая лента сверху журнала */}
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-7 bg-[#7fd4e8]/85 -rotate-2 shadow-sm" />
