@@ -371,7 +371,7 @@ export default function Home() {
           {/* 3. ЧТО ВНУТРИ ЖУРНАЛА */}
           <section id="inside">
 
-            <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-nunito italic font-black text-outline-pink mb-2 uppercase tracking-tight">
+            <h2 data-text="Что внутри журнала" className="text-center text-3xl sm:text-4xl md:text-5xl font-nunito italic font-black text-outline-pink mb-2 uppercase tracking-tight">
               Что внутри журнала
             </h2>
 
@@ -435,7 +435,7 @@ export default function Home() {
                         {pair.badge}
                       </div>
 
-                      <h3 className="title-outline-pink font-rubik italic font-black text-2xl mb-1 uppercase">
+                      <h3 data-text={pair.title} className="title-outline-pink font-rubik italic font-black text-2xl mb-1 uppercase">
                         {pair.title}
                       </h3>
 
@@ -457,8 +457,8 @@ export default function Home() {
               <div className="mt-8 md:mt-10 flex flex-col md:flex-row items-center justify-center gap-6 border-t-2 border-dashed border-gray-400 pt-8">
 
                 <p
-                  className="font-montserrat italic font-black text-xl sm:text-2xl md:text-3xl text-kiosk-yellow text-center uppercase inline-block -skew-x-[10deg]"
-                  style={{ textShadow: "2px 2px 0px #000" }}
+                  data-text="Хватит читать — пора делать свой номер!"
+                  className="text-outline-yellow font-montserrat italic font-black text-xl sm:text-2xl md:text-3xl text-center uppercase inline-block -skew-x-[10deg]"
                 >
                   Хватит читать — пора делать свой номер!
                 </p>
@@ -479,7 +479,7 @@ export default function Home() {
           {/* 4. КАК ЗАКАЗАТЬ */}
           <section id="how">
 
-            <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-nunito italic font-black text-outline-cyan mb-12 md:mb-16 uppercase">
+            <h2 data-text="Как заказать свой номер?" className="text-center text-3xl sm:text-4xl md:text-5xl font-nunito italic font-black text-outline-cyan mb-12 md:mb-16 uppercase">
               Как заказать свой номер?
             </h2>
 
@@ -560,7 +560,7 @@ export default function Home() {
           {/* 5. ЦЕНА */}
           <section id="price">
 
-            <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-nunito italic font-black text-outline-cyan mb-3 uppercase">
+            <h2 data-text="Цена" className="text-center text-3xl sm:text-4xl md:text-5xl font-nunito italic font-black text-outline-cyan mb-3 uppercase">
               Цена
             </h2>
 
@@ -743,7 +743,7 @@ export default function Home() {
           {/* 6. ВЫПУСКИ */}
           <section id="issues">
 
-            <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-nunito italic font-black text-outline-pink mb-3 uppercase">
+            <h2 data-text="Наши выпуски" className="text-center text-3xl sm:text-4xl md:text-5xl font-nunito italic font-black text-outline-pink mb-3 uppercase">
               Наши выпуски
             </h2>
 
@@ -878,7 +878,7 @@ export default function Home() {
 
             <div className="w-full max-w-4xl mx-auto text-center mb-8 md:mb-10">
 
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-nunito italic font-black text-outline-pink uppercase mb-4">
+              <h2 data-text="Анкета будущего номера" className="text-3xl sm:text-4xl md:text-5xl font-nunito italic font-black text-outline-pink uppercase mb-4">
                 Анкета будущего номера
               </h2>
 
@@ -917,7 +917,7 @@ export default function Home() {
               />
             </div>
 
-            <h3 className="text-5xl font-rubik italic font-black text-outline-pink mb-2 uppercase">
+            <h3 data-text="КИОСК" className="text-5xl font-rubik italic font-black text-outline-pink mb-2 uppercase">
               КИОСК
             </h3>
 

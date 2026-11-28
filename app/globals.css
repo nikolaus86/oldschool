@@ -27,23 +27,46 @@ body {
   color: white;
 }
 
-/* Обводка для главного логотипа */
-.text-outline-pink {
-  color: white;
-  -webkit-text-stroke: 3px #ff007f;
-  text-shadow: 5px 5px 0px #000;
+/* Обводка текста: копия с толстым контуром под чистым текстом — без артефактов */
+.text-outline-pink, .text-outline-cyan, .text-outline-purple, .title-outline-pink {
+  position: relative;
+  color: #fff;
+  z-index: 1;
 }
-
-.text-outline-cyan {
-  color: white;
-  -webkit-text-stroke: 2px #00e5ff;
-  text-shadow: 4px 4px 0px #000;
+.text-outline-pink::before, .title-outline-pink::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: #ff007f;
+  -webkit-text-stroke: 10px #ff007f;
 }
-
-.text-outline-purple {
-  color: white;
-  -webkit-text-stroke: 1.5px #2b0b3d;
-  text-shadow: 3px 3px 0px #000;
+.text-outline-cyan::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: #00e5ff;
+  -webkit-text-stroke: 10px #00e5ff;
+}
+.text-outline-purple::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: #2b0b3d;
+  -webkit-text-stroke: 8px #2b0b3d;
+}
+.text-outline-yellow { /* yellow outline */
+  color: #ffe600;
+}
+.text-outline-yellow::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: #ffe600;
+  -webkit-text-stroke: 7px #2b0b3d;
 }
 
 /* Якорные ссылки: оставляем место под фиксированную шапку, чтобы заголовок секции был виден */
@@ -52,16 +75,7 @@ section[id] {
   scroll-margin-top: 110px;
 }
 
-/* Белые буквы с розовым контуром — заголовки в жёлтых окнах */
-.title-outline-pink {
-  color: #fff;
-  text-shadow:
-    2px 0 0 #d6006b, -2px 0 0 #d6006b,
-    0 2px 0 #d6006b, 0 -2px 0 #d6006b,
-    1px 1px 0 #d6006b, -1px 1px 0 #d6006b,
-    1px -1px 0 #d6006b, -1px -1px 0 #d6006b,
-    3px 3px 0 rgba(0, 0, 0, 0.8);
-}
+/* Белые буквы с розовым контуром — заголовки в жёлтых окнах (см. .text-outline-pink) */
 
 /* watch fix */
 /* Бумажный фон «лист в точку» */
