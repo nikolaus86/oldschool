@@ -178,7 +178,7 @@ export default function Home() {
           {/* 1. HERO */}
           <section
             id="hero"
-            className="relative px-6 sm:px-10 lg:px-24 xl:px-28 2xl:px-10 pt-4 md:pt-10 flex flex-col md:flex-row items-center justify-center gap-8"
+            className="relative grad-hero dots px-6 sm:px-10 lg:px-24 xl:px-28 2xl:px-10 pt-4 md:pt-10 flex flex-col md:flex-row items-center justify-center gap-8"
           >
 
             {/* Анимированный динамический фон — как в макете */}
@@ -354,7 +354,7 @@ export default function Home() {
           <Garland variant="lights" />
 
           {/* 2. О НАС — разворот журнала как в референсе */}
-          <section id="about" className="relative">
+          <section id="about" className="relative grad-hero dots">
 
             <div className="bg-paper text-black rounded-lg flex flex-col md:flex-row md:h-[80vh] md:max-h-[880px] shadow-[12px_12px_0px_rgba(12,7,40,0.9)] relative">
 
@@ -439,7 +439,7 @@ export default function Home() {
           <Garland variant="stars" />
 
           {/* 3. ЧТО ВНУТРИ ЖУРНАЛА */}
-          <section id="inside">
+          <section id="inside" className="relative grad-inside dots">
 
             <h2 data-text="Что внутри журнала" className="text-center text-3xl sm:text-4xl md:text-5xl font-unbounded italic font-black text-outline-pink mb-2 uppercase tracking-tight">
               Что внутри журнала
@@ -567,7 +567,7 @@ export default function Home() {
           <Garland variant="hearts" />
 
           {/* 4. КАК ЗАКАЗАТЬ — белые карточки-стикеры, свои границы и отступы */}
-          <section id="how" className="relative">
+          <section id="how" className="relative grad-quiz dots">
 
             <h2 data-text="Как заказать свой номер?" className="text-center text-3xl sm:text-4xl md:text-5xl font-unbounded italic font-black text-outline-cyan mb-12 md:mb-16 uppercase">
               Как заказать свой номер?
@@ -646,7 +646,7 @@ export default function Home() {
           <Garland variant="beads" />
 
           {/* 5. ЦЕНА */}
-          <section id="price">
+          <section id="price" className="relative grad-price dots">
 
             <h2 data-text="Цена" className="text-center text-3xl sm:text-4xl md:text-5xl font-unbounded italic font-black text-outline-cyan mb-3 uppercase">
               Цена
@@ -829,7 +829,7 @@ export default function Home() {
           <Garland variant="neon" />
 
           {/* 6. ВЫПУСКИ */}
-          <section id="issues">
+          <section id="issues" className="relative grad-inside dots">
 
             <h2 data-text="Наши выпуски" className="text-center text-3xl sm:text-4xl md:text-5xl font-unbounded italic font-black text-outline-pink mb-3 uppercase">
               Наши выпуски
@@ -962,7 +962,7 @@ export default function Home() {
           <Garland variant="sparkles" />
 
           {/* 7. АНКЕТА */}
-          <section id="form" className="pt-6 md:pt-10">
+          <section id="form" className="relative pt-6 md:pt-10 grad-quiz dots">
 
             <div className="w-full max-w-4xl mx-auto text-center mb-8 md:mb-10">
 
@@ -991,7 +991,7 @@ export default function Home() {
       <div className="dots-divider" aria-hidden="true" />
 
       {/* 8. ФУТЕР */}
-      <footer className="border-t-2 border-white/10 py-12 md:py-16 px-5 sm:px-6">
+      <footer className="border-t-2 border-white/10 grad-foot py-12 md:py-16 px-5 sm:px-6">
 
         <div className="max-w-[1400px] mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 md:gap-12">
 
