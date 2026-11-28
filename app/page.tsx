@@ -566,62 +566,47 @@ export default function Home() {
 
           <Garland variant="hearts" />
 
-          {/* 4. КАК ЗАКАЗАТЬ */}
-          <section id="how">
+          {/* 4. КАК ЗАКАЗАТЬ — белые карточки-стикеры, свои границы и отступы */}
+          <section id="how" className="relative">
 
             <h2 data-text="Как заказать свой номер?" className="text-center text-3xl sm:text-4xl md:text-5xl font-rubik italic font-black text-outline-cyan mb-12 md:mb-16 uppercase">
               Как заказать свой номер?
             </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
 
               {[
                 {
                   num: 1,
-                  title: "ВЫБЕРИ ПОВОД",
-                  text: (
-                    <>
-                      <a href="#issues" className="font-black underline decoration-2 underline-offset-2 hover:bg-kiosk-yellow transition-colors px-0.5">
-                        Classic
-                      </a>{" "}
-                      — журнал для любого повода,{" "}
-                      <a href="#issues" className="font-black underline decoration-2 underline-offset-2 hover:bg-kiosk-yellow transition-colors px-0.5">
-                        Happy birthday
-                      </a>{" "}
-                      — праздничная версия,{" "}
-                      <a href="#issues" className="font-black underline decoration-2 underline-offset-2 hover:bg-kiosk-yellow transition-colors px-0.5">
-                        To my love
-                      </a>{" "}
-                      — для второй половинки.
-                    </>
-                  ),
+                  title: "ВЫБЕРИ ГЕРОЯ",
+                  text: "Подумай, какие цветы нравятся герою или твоей второй половинке. Главное — чтобы герой был твой.",
                   time: "1 мин",
                 },
                 {
                   num: 2,
-                  title: "ЗАПОЛНИ АНКЕТУ",
-                  text: "Ответь на вопросы о герое и загрузи фотографии.",
+                  title: "РАССКАЖИ О НЁМ",
+                  text: "Заполни анкету: расскажи о герое и загрузи фотографии — чем больше, тем лучше.",
                   time: "10 мин",
                 },
                 {
                   num: 3,
-                  title: "СОЗДАНИЕ НОМЕРА",
-                  text: "Пишем тексты, создаём комикс и тесты, собираем обложку. И запускаем в печать.",
+                  title: "МЫ ДЕЛАЕМ НОМЕР",
+                  text: "Пишем тексты, рисуем комикс, собираем обложку и отправляем номер в печать.",
                   time: "5 дней",
                 },
                 {
                   num: 4,
-                  title: "ДОСТАВКА",
-                  text: "Доставим СДЭКОМ или ОЗОН в кратчайшие сроки. Оплачивается отдельно.",
+                  title: "ЗАБИРАЙ И ДАРИ",
+                  text: "Через 7 дней номер готов — забирай и подари: эмоций на весь год.",
                   time: "",
                 },
               ].map((step) => (
                 <div
                   key={step.num}
-                  className="bg-paper text-black p-6 pt-8 relative border-2 border-black shadow-[4px_4px_0px_#ff007f]"
+                  className="bg-white text-black p-6 pt-10 relative shadow-[0_12px_30px_rgba(0,0,0,0.4)]"
                 >
 
-                  <div className="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 bg-kiosk-pink text-white rounded-full flex items-center justify-center font-montserrat font-black text-xl border-2 border-black">
+                  <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 bg-kiosk-pink text-white rounded-full flex items-center justify-center font-montserrat font-black text-xl border-[3px] border-white shadow-md">
                     {step.num}
                   </div>
 
@@ -642,6 +627,19 @@ export default function Home() {
                 </div>
               ))}
 
+            </div>
+
+            {/* Подпись и кнопка — как в образце */}
+            <div className="mt-14 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8">
+              <p className="font-open-sans italic font-normal subtitle-shadow text-base md:text-lg text-white/85 text-center">
+                Осталось узнать немного — просто ответь на вопросы анкеты
+              </p>
+              <a
+                href="#form"
+                className="bg-kiosk-pink text-white font-montserrat italic font-black text-base px-8 py-3 rounded-full border-2 border-white shadow-[3px_3px_0px_#000] uppercase"
+              >
+                Начать анкету
+              </a>
             </div>
           </section>
 
