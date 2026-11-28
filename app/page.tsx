@@ -335,17 +335,18 @@ export default function Home() {
                   className="w-full h-full object-contain object-bottom drop-shadow-[0_0_30px_rgba(255,0,127,0.6)]"
                 />
 
-                <div className="absolute top-[8%] left-[56%] bg-[#1a0b2e] border-2 border-dashed border-kiosk-cyan/50 p-2 sm:p-3 rounded-sm text-center text-[10px] sm:text-xs font-bold text-kiosk-yellow shadow-lg rotate-3">
-                  <span className="text-white">№ 001</span>
-                  <br />
-                  ВЕСНА 2026
-                  <br />
-                  <span className="text-white/50 text-[9px] sm:text-[10px]">
-                    ТИРАЖ: 1 ШТ.
-                  </span>
-                </div>
-
               </div>
+            </div>
+
+            {/* БЕЙДЖ НОМЕРА — правый верхний угол, как в макете */}
+            <div className="absolute right-[4%] top-[20px] z-20 bg-[#1a0b2e] border-2 border-dashed border-kiosk-cyan/50 p-2 sm:p-3 rounded-sm text-center text-[10px] sm:text-xs font-bold text-kiosk-yellow shadow-lg rotate-3">
+              <span className="text-white">№ 001</span>
+              <br />
+              ВЕСНА 2026
+              <br />
+              <span className="text-white/50 text-[9px] sm:text-[10px]">
+                ТИРАЖ: 1 ШТ.
+              </span>
             </div>
 
           </section>
