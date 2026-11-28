@@ -376,7 +376,7 @@ export default function Home() {
             </h2>
 
             <p className="text-center text-kiosk-cyan font-comfortaa font-bold text-sm md:text-base mb-6 md:mb-8">
-              Открываешь журнал — и начинается диалог…
+              Открываешь назад — и начинается диалог…
             </p>
 
             <div className="bg-grid-paper p-5 sm:p-6 md:p-12 rounded-lg shadow-2xl relative border-4 border-[#e5dec5]">
@@ -435,7 +435,7 @@ export default function Home() {
                         {pair.badge}
                       </div>
 
-                      <h3 data-text={pair.title} className="title-outline-pink font-rubik italic font-black text-2xl mb-1 uppercase">
+                      <h3 className="title-outline-pink font-rubik italic font-black text-2xl mb-1 uppercase">
                         {pair.title}
                       </h3>
 

@@ -28,7 +28,7 @@ body {
 }
 
 /* Обводка текста: копия с толстым контуром под чистым текстом — без артефактов */
-.text-outline-pink, .text-outline-cyan, .text-outline-purple, .title-outline-pink {
+.text-outline-pink, .text-outline-cyan, .text-outline-purple {
   position: relative;
   color: #fff;
   z-index: 1;
@@ -56,6 +56,12 @@ body {
   z-index: -1;
   color: #2b0b3d;
   -webkit-text-stroke: 8px #2b0b3d;
+}
+
+/* Розовые заголовки в жёлтых окнах — как было: розовый текст, белая тень */ /* pink titles v2 */
+.title-outline-pink {
+  color: var(--color-kiosk-pink);
+  text-shadow: 2px 2px 0px #fff;
 }
 .text-outline-yellow { /* yellow outline */
   color: #ffe600;
