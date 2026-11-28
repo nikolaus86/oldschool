@@ -254,7 +254,7 @@ export default function Home() {
             </div>
 
             {/* ТЕКСТ */}
-            <div className="relative z-10 flex-1 w-full min-w-0">
+            <div className="relative z-10 flex-1 w-full min-w-0 xl:max-w-[640px]">
 
               <div className="bg-kiosk-pink text-white font-bold text-xs px-4 py-1 w-max max-w-full -rotate-2 mb-6 border-2 border-white shadow-[3px_3px_0px_#000] uppercase tracking-wider">
                 Специальный выпуск о тебе
@@ -325,9 +325,9 @@ export default function Home() {
             </div>
 
             {/* ДРАКУЛАУРА — почти на весь отдел */}
-            <div className="w-full md:w-[240px] xl:w-[290px] 2xl:w-[320px] md:shrink-0 relative z-10 flex justify-center items-end">
+            <div className="w-full md:w-[340px] 2xl:w-[400px] md:shrink-0 relative z-10 flex justify-center items-end">
 
-              <div className="relative w-full max-w-[340px] h-[430px] sm:max-w-[440px] sm:h-[560px] md:max-w-none md:w-full md:h-[640px] xl:h-[820px] 2xl:h-[900px] flex items-end justify-center">
+              <div className="relative w-full max-w-[340px] h-[430px] sm:max-w-[440px] sm:h-[560px] md:max-w-none md:w-full md:h-[880px] 2xl:h-[1080px] flex items-end justify-center">
 
                 <img
                   src="/draculaura-cut.png"
