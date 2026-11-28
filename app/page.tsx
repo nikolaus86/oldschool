@@ -297,7 +297,7 @@ export default function Home() {
             {/* ДРАКУЛАУРА */}
             <div className="w-full md:flex-1 relative z-10 flex justify-center items-center">
 
-              <div className="relative w-full max-w-[300px] h-[360px] sm:max-w-[400px] sm:h-[480px] md:max-w-[500px] md:h-[650px] flex items-end justify-center">
+              <div className="relative w-full max-w-[340px] h-[430px] sm:max-w-[440px] sm:h-[560px] md:max-w-[580px] md:h-[760px] flex items-end justify-center">
 
                 <img
                   src="/draculaura.png"
@@ -305,7 +305,7 @@ export default function Home() {
                   className="w-full h-full object-contain object-bottom md:scale-110 drop-shadow-[0_0_30px_rgba(255,0,127,0.6)]"
                 />
 
-                <div className="absolute top-4 right-0 sm:top-10 bg-[#1a0b2e] border-2 border-dashed border-kiosk-cyan/50 p-2 sm:p-3 rounded-sm text-center text-[10px] sm:text-xs font-bold text-kiosk-yellow shadow-lg rotate-3">
+                <div className="absolute top-2 right-0 sm:top-8 bg-[#1a0b2e] border-2 border-dashed border-kiosk-cyan/50 p-2 sm:p-3 rounded-sm text-center text-[10px] sm:text-xs font-bold text-kiosk-yellow shadow-lg rotate-3">
                   <span className="text-white">№ 001</span>
                   <br />
                   ВЕСНА 2026
