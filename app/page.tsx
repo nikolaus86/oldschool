@@ -434,7 +434,7 @@ export default function Home() {
               Открываешь назад — и начинается диалог…
             </p>
 
-            <div className="bg-grid-paper p-6 sm:p-10 md:p-16 rounded-lg shadow-2xl relative border-4 border-[#e5dec5]">
+            <div className="bg-grid-paper p-4 sm:p-6 md:p-8 rounded-lg shadow-2xl relative border-4 border-[#e5dec5]">
 
               <div className="absolute -top-4 left-5 sm:left-10 w-24 h-8 bg-cyan-400/80 rotate-[-5deg] shadow-sm z-10" />
               <div className="absolute -top-4 right-5 sm:right-20 w-20 h-8 bg-yellow-400/80 rotate-[3deg] shadow-sm z-10" />
