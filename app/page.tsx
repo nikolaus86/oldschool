@@ -168,13 +168,45 @@ export default function Home() {
             className="relative pt-4 md:pt-10 flex flex-col md:flex-row items-center gap-8"
           >
 
-            {/* Декор фона: градиент, кольца, искра, бирюзовая лента — как в макете */}
-            <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_75%_at_78%_8%,rgba(147,38,143,0.9)_0%,rgba(74,14,107,0.45)_48%,transparent_78%)]" />
-              <div className="absolute top-[-320px] right-[3%] w-[740px] h-[740px] rounded-full border-[46px] border-[#e02583]" />
-              <div className="absolute bottom-[-240px] left-[-210px] w-[480px] h-[480px] rounded-full border-[38px] border-[#e02583]/55" />
+            {/* Анимированный динамический фон — как в макете */}
+            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
+              {/* Дышащее малиновое свечение */}
+              <div className="absolute inset-0 hero-bg-glow bg-[radial-gradient(ellipse_65%_75%_at_78%_8%,rgba(147,38,143,0.9)_0%,rgba(74,14,107,0.45)_48%,transparent_78%)]" />
+              {/* Кольца — медленно пульсируют и вращаются */}
+              <div className="absolute top-[-320px] right-[3%] w-[740px] h-[740px] rounded-full border-[46px] border-[#e02583] hero-ring-pulse" />
+              <div className="absolute bottom-[-240px] left-[-210px] w-[480px] h-[480px] rounded-full border-[38px] border-[#e02583]/55 hero-ring-pulse" style={{ animationDelay: '3s' }} />
+              {/* Бирюзовая лента через угол */}
               <div className="absolute bottom-[3%] -left-24 w-[360px] h-12 bg-gradient-to-r from-[#1fb6c9]/80 to-[#1fb6c9]/10 -rotate-[30deg] rounded-full" />
-              <div className="absolute left-[44%] top-[17%] text-6xl text-[#cfc3f7] drop-shadow-[0_0_16px_rgba(207,195,247,0.9)] select-none">
+              {/* Взлетающие светящиеся частицы */}
+              {[
+                { left: '6%', delay: '0s', dur: '11s', size: 5, color: '#ff007f' },
+                { left: '16%', delay: '2.5s', dur: '13s', size: 4, color: '#00e5ff' },
+                { left: '26%', delay: '5s', dur: '10s', size: 6, color: '#ffe600' },
+                { left: '37%', delay: '1.2s', dur: '12s', size: 4, color: '#ff007f' },
+                { left: '48%', delay: '3.4s', dur: '14s', size: 5, color: '#cfc3f7' },
+                { left: '58%', delay: '6s', dur: '11s', size: 4, color: '#00e5ff' },
+                { left: '68%', delay: '0.8s', dur: '13s', size: 6, color: '#ff007f' },
+                { left: '78%', delay: '4.2s', dur: '12s', size: 5, color: '#ffe600' },
+                { left: '88%', delay: '2s', dur: '10s', size: 4, color: '#cfc3f7' },
+                { left: '95%', delay: '5.5s', dur: '12s', size: 5, color: '#00e5ff' },
+              ].map((p, i) => (
+                <span
+                  key={i}
+                  className="hero-particle"
+                  style={{
+                    left: p.left,
+                    bottom: '-10px',
+                    width: p.size,
+                    height: p.size,
+                    background: p.color,
+                    boxShadow: `0 0 10px ${p.color}`,
+                    animationDuration: p.dur,
+                    animationDelay: p.delay,
+                  }}
+                />
+              ))}
+              {/* Мерцающая искра */}
+              <div className="absolute left-[44%] top-[17%] text-6xl text-[#cfc3f7] drop-shadow-[0_0_16px_rgba(207,195,247,0.9)] select-none hero-sparkle-twinkle">
                 ✦
               </div>
             </div>

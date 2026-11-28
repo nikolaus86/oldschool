@@ -395,6 +395,39 @@ section[id] {
   .garland, .garland *, .garland::before, .garland::after { animation: none !important; }
 }
 
+/* ===== Анимированный динамический фон hero ===== */
+/* hero bg v1 */
+.hero-bg-glow { animation: heroGlow 9s ease-in-out infinite alternate; }
+@keyframes heroGlow {
+  0% { opacity: .7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08) translate(-1.5%, 1.5%); }
+  100% { opacity: .7; transform: scale(1); }
+}
+.hero-ring-pulse { animation: heroRing 10s ease-in-out infinite alternate; }
+@keyframes heroRing {
+  0% { transform: rotate(0deg) scale(1); opacity: .85; }
+  100% { transform: rotate(10deg) scale(1.07); opacity: 1; }
+}
+.hero-particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: heroFloat linear infinite;
+}
+@keyframes heroFloat {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  12% { opacity: .95; }
+  85% { opacity: .65; }
+  100% { transform: translateY(-440px) scale(.35); opacity: 0; }
+}
+.hero-sparkle-twinkle { animation: heroTwinkle 3.5s ease-in-out infinite alternate; }
+@keyframes heroTwinkle {
+  0% { opacity: .45; transform: scale(.85) rotate(-10deg); }
+  100% { opacity: 1; transform: scale(1.15) rotate(12deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-glow, .hero-ring-pulse, .hero-particle, .hero-sparkle-twinkle { animation: none !important; }
+}
+
 /* Пункты меню hero: розовая тень как в макете, подписи без тени */
 .hero-menu a { text-shadow: 3px 3px 0 rgba(217, 37, 128, 0.9); }
 .hero-menu a span { text-shadow: none; }
