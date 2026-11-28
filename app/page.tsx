@@ -356,7 +356,7 @@ export default function Home() {
           {/* 2. О НАС — разворот журнала как в референсе */}
           <section id="about" className="relative">
 
-            <div className="bg-paper text-black rounded-lg flex flex-col md:flex-row md:h-[80vh] md:max-h-[880px] shadow-[10px_10px_0px_#ff007f] border-4 border-white/20 relative">
+            <div className="bg-paper text-black rounded-lg flex flex-col md:flex-row md:h-[80vh] md:max-h-[880px] shadow-[12px_12px_0px_rgba(12,7,40,0.9)] border-4 border-white relative">
 
               {/* ЛЕВАЯ СТРАНИЦА — текст + девушка у сгиба */}
               <div className="flex-1 min-w-0 p-5 sm:p-8 md:p-12 pb-64 sm:pb-80 md:pb-[400px] relative bg-grid-paper">
