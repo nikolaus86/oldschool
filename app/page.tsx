@@ -170,7 +170,7 @@ export default function Home() {
       </header>
 
       {/* ОСНОВНОЙ КОНТЕЙНЕР — во всю ширину, поля 16px */}
-      <div className="w-full px-4 pt-24 pb-12 md:pb-20 flex justify-center gap-8">
+      <div className="w-full px-4 pt-0 pb-12 md:pb-20 flex justify-center gap-8">
 
         {/* ОСНОВНОЙ КОНТЕНТ */}
         <div className="w-full min-w-0 space-y-16 md:space-y-24">
