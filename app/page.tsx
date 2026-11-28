@@ -152,7 +152,7 @@ export default function Home() {
 
         <a
           href="#hero"
-          className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-pink-500 bg-white flex items-center justify-center shadow-[0_0_15px_#ff007f] overflow-hidden hover:scale-105 transition-transform shrink-0"
+          className="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden hover:scale-105 transition-transform shrink-0"
         >
           <img
             src="/kiosk-logo.png"
