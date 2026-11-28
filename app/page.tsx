@@ -179,8 +179,18 @@ export default function Home() {
             className="relative pt-4 md:pt-10 flex flex-col md:flex-row items-center gap-8"
           >
 
+            {/* Декор фона: кольца, искра, синяя лента — как в макете */}
+            <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+              <div className="absolute top-[-240px] right-[-160px] w-[600px] h-[600px] rounded-full border-[38px] border-[#ff007f]/40" />
+              <div className="absolute bottom-[-200px] left-[-170px] w-[430px] h-[430px] rounded-full border-[30px] border-[#ff007f]/25" />
+              <div className="absolute left-[44%] top-[10%] text-5xl text-[#cfc3f7] drop-shadow-[0_0_14px_rgba(207,195,247,0.9)] select-none">
+                ✦
+              </div>
+              <div className="absolute bottom-[6%] -left-20 w-[340px] h-14 bg-gradient-to-r from-[#1e90d6]/70 to-[#1e90d6]/5 -rotate-[28deg] rounded-full blur-[1px]" />
+            </div>
+
             {/* ТЕКСТ */}
-            <div className="flex-1 w-full min-w-0">
+            <div className="relative z-10 flex-1 w-full min-w-0">
 
               <div className="bg-kiosk-pink text-white font-bold text-xs px-4 py-1 w-max max-w-full -rotate-2 mb-6 shadow-[3px_3px_0px_#000] uppercase tracking-wider">
                 Специальный выпуск о тебе
@@ -248,7 +258,7 @@ export default function Home() {
             </div>
 
             {/* ДРАКУЛАУРА */}
-            <div className="w-full md:flex-1 relative flex justify-center items-center">
+            <div className="w-full md:flex-1 relative z-10 flex justify-center items-center">
 
               <div className="relative w-full max-w-[300px] h-[360px] sm:max-w-[400px] sm:h-[480px] md:max-w-[500px] md:h-[650px] flex items-end justify-center">
 
@@ -385,7 +395,7 @@ export default function Home() {
                   },
                   {
                     q: "А что-то кроме журнала?",
-                    title: "СЕКРЕТНЫЙ ПОДАРОК ИЛИ НАКЛЕЙКИ",
+                    title: "Подарок и наклейки",
                     badge: "СТР. 12",
                     text: "Лист наклеек — их можно оторвать и приклеить на тетрадь. А также секретная игрушка прямиком из детства",
                     last: true,
