@@ -39,6 +39,15 @@ export default function Home() {
   const [isOrdered, setIsOrdered] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
   const [showMiniMenu, setShowMiniMenu] = useState(false);
+  const [showHeader, setShowHeader] = useState(false);
+
+  // Шапка появляется после прокрутки первых 140px
+  useEffect(() => {
+    const onScroll = () => setShowHeader(window.scrollY > 140);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const menuItems = [
     { id: "hero", title: "Главная", sub: "→ титульный лист" },
@@ -134,8 +143,12 @@ export default function Home() {
         </div>
       )}
 
-      {/* ШАПКА */}
-      <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 py-2 sm:py-3 flex justify-between items-center">
+      {/* ШАПКА — появляется при скролле вниз */}
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 py-2 sm:py-3 flex justify-between items-center bg-[#1a0b2e]/85 backdrop-blur-md transition-all duration-300 ${
+          showHeader ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-full pointer-events-none"
+        }`}
+      >
 
         <a
           href="#hero"
@@ -211,8 +224,17 @@ export default function Home() {
               </div>
             </div>
 
+            {/* ЛОГО — большое слева сверху, как в макете */}
+            <div className="hidden lg:block absolute left-[5%] top-[14px] w-[170px] h-[170px] rounded-full border-[6px] border-white shadow-[0_0_30px_rgba(255,0,127,0.45)] overflow-hidden z-10">
+              <img
+                src="/kiosk-logo.png"
+                alt="Kiosk Logo"
+                className="w-full h-full object-cover scale-[1.62]"
+              />
+            </div>
+
             {/* МЕНЮ СЛЕВА — как в макете (от 1024px) */}
-            <div className="hero-menu hidden lg:flex flex-col self-start gap-7 w-48 shrink-0 xl:w-56 pt-2 font-montserrat italic font-black text-2xl xl:text-[28px] uppercase tracking-tight leading-none">
+            <div className="hero-menu hidden lg:flex flex-col self-start gap-7 w-48 shrink-0 xl:w-56 pt-[200px] font-montserrat italic font-black text-2xl xl:text-[28px] uppercase tracking-tight leading-none">
               {menuItems.map((item) => (
                 <a
                   key={item.id}
@@ -303,9 +325,9 @@ export default function Home() {
             </div>
 
             {/* ДРАКУЛАУРА — почти на весь отдел */}
-            <div className="w-full md:w-[58%] md:shrink-0 relative z-10 flex justify-center items-end">
+            <div className="w-full md:w-[44%] xl:w-[58%] md:shrink-0 relative z-10 flex justify-center items-end">
 
-              <div className="relative w-full max-w-[340px] h-[430px] sm:max-w-[440px] sm:h-[560px] md:max-w-none md:w-full md:h-[920px] flex items-end justify-center">
+              <div className="relative w-full max-w-[340px] h-[430px] sm:max-w-[440px] sm:h-[560px] md:max-w-none md:w-full md:h-[620px] xl:h-[920px] flex items-end justify-center">
 
                 <img
                   src="/draculaura.png"

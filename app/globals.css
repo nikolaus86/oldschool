@@ -22,11 +22,13 @@
 }
 
 body {
-  /* Жестко задаем фиолетовый фон, чтобы он не пропадал */
+  /* Фон как в макете: тёмный низ слева -> малиновый верх справа + точки */
   background-color: #1a0b2e;
-  /* Едва заметные точки на тёмном фоне — как в макете */
-  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1.4px);
-  background-size: 26px 26px;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1.4px),
+    linear-gradient(to top right, #131040 0%, #1a0b2e 40%, #6d2179 110%);
+  background-size: 26px 26px, cover;
+  background-attachment: fixed, fixed;
   color: white;
 }
 
