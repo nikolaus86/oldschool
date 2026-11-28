@@ -146,8 +146,8 @@ export default function Home() {
       {/* ОСНОВНОЙ КОНТЕЙНЕР — контент всегда по центру */}
       <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 pt-24 pb-12 md:pb-20 flex justify-center gap-12">
 
-        {/* ЛЕВОЕ МЕНЮ — только на очень широких экранах */}
-        <aside className="hidden 2xl:block w-44 shrink-0">
+        {/* ЛЕВОЕ МЕНЮ — на экранах от 1024px */}
+        <aside className="hidden lg:block w-44 shrink-0">
           <nav className="sticky top-28 flex flex-col gap-6 font-montserrat italic font-black text-2xl uppercase tracking-tight">
 
             {menuItems.map((item) => (
