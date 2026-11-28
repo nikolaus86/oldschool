@@ -143,9 +143,9 @@ export default function Home() {
         </div>
       )}
 
-      {/* ШАПКА — появляется при скролле вниз */}
+      {/* ШАПКА — прозрачная, появляется при скролле вниз */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 py-2 sm:py-3 flex justify-between items-center bg-[#1a0b2e]/85 backdrop-blur-md transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 py-2 sm:py-3 flex justify-between items-center transition-all duration-300 ${
           showHeader ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-full pointer-events-none"
         }`}
       >
