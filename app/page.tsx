@@ -157,38 +157,35 @@ export default function Home() {
       </header>
 
       {/* ОСНОВНОЙ КОНТЕЙНЕР — контент всегда по центру */}
-      <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 pt-24 pb-12 md:pb-20 flex justify-center gap-12">
+      <div className="w-full max-w-[1400px] mx-auto px-3 sm:px-5 pt-24 pb-12 md:pb-20 flex justify-center gap-8 lg:gap-12">
 
-        {/* ЛЕВОЕ МЕНЮ — мини-панель появляется после прокрутки hero */}
+        {/* ЛЕВОЕ МЕНЮ — плавающая панель: контент всегда по центру */}
         <aside
-          className={`hidden xl:block fixed left-4 top-28 w-36 z-40 bg-[#1a0b2e]/90 border border-white/15 rounded-2xl p-4 backdrop-blur-sm transition-all duration-300 ${
+          className={`hidden xl:flex fixed top-[84px] left-1/2 -translate-x-1/2 z-40 bg-[#1a0b2e]/90 border border-white/15 rounded-full px-6 py-2.5 backdrop-blur-sm transition-all duration-300 ${
             showMiniMenu ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4 pointer-events-none"
           }`}
         >
-          <nav className="flex flex-col gap-5 font-montserrat italic font-black text-base uppercase tracking-tight">
+          <nav className="flex items-center gap-5 font-montserrat italic font-black text-xs uppercase tracking-wide">
 
             {menuItems.map((item) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className={`flex flex-col transition-colors ${
+                className={`transition-colors ${
                   activeSection === item.id
                     ? "text-kiosk-yellow"
                     : "text-white hover:text-kiosk-yellow"
                 }`}
               >
                 {item.title}
-                <span className="text-[10px] text-white/50 tracking-normal not-italic font-medium mt-1">
-                  {item.sub}
-                </span>
               </a>
             ))}
 
           </nav>
         </aside>
 
-        {/* ОСНОВНОЙ КОНТЕНТ */}
-        <div className="w-full max-w-5xl min-w-0 mx-auto space-y-16 md:space-y-24">
+        {/* ОСНОВНОЙ КОНТЕНТ — минимальные боковые отступы */}
+        <div className="w-full max-w-7xl min-w-0 mx-auto space-y-16 md:space-y-24">
 
           {/* 1. HERO */}
           <section
