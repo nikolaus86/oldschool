@@ -353,18 +353,19 @@ export default function Home() {
 
           <Garland variant="lights" />
 
-          {/* 2. О НАС */}
+          {/* 2. О НАС — разворот журнала как в референсе */}
           <section id="about" className="relative">
 
-            <div className="bg-paper text-black rounded-lg overflow-hidden flex flex-col md:flex-row shadow-[10px_10px_0px_#ff007f] border-4 border-white/20 relative">
+            <div className="bg-paper text-black rounded-lg flex flex-col md:flex-row shadow-[10px_10px_0px_#ff007f] border-4 border-white/20 relative">
 
-              <div className="flex-1 min-w-0 p-5 sm:p-8 md:p-12 pb-72 sm:pb-[350px] relative border-b-4 md:border-b-0 md:border-r-4 border-gray-300 bg-grid-paper">
+              {/* ЛЕВАЯ СТРАНИЦА — текст + девушка у сгиба */}
+              <div className="flex-1 min-w-0 p-5 sm:p-8 md:p-12 pb-64 sm:pb-80 md:pb-[400px] relative bg-grid-paper">
 
-                {/* Силуэт девушки целиком — по центру внизу, как в референсе */}
+                {/* Силуэт девушки целиком — у сгиба снизу, как в референсе */}
                 <img
                   src="/silhouette.png"
                   alt="Девушка с плеером"
-                  className="absolute bottom-0 left-1/2 -translate-x-1/2 h-64 sm:h-80 w-auto object-contain opacity-90 z-0 pointer-events-none"
+                  className="absolute bottom-0 left-[62%] -translate-x-1/2 h-56 sm:h-72 md:h-[360px] w-auto object-contain opacity-90 z-0 pointer-events-none"
                 />
 
                 <h2 className="relative z-10 text-3xl sm:text-4xl md:text-5xl font-rubik italic font-black text-kiosk-purple uppercase mb-6 leading-tight">
@@ -392,11 +393,21 @@ export default function Home() {
                   бумага, клей, ножницы и очень много любви
                 </p>
 
+                {/* Сгиб разворота */}
+                <div className="hidden md:block absolute top-0 bottom-0 right-0 w-[2px] bg-black/15" />
+                <div className="hidden md:block absolute top-0 bottom-0 right-0 w-16 bg-gradient-to-r from-transparent to-black/10" />
               </div>
 
-              <div className="flex-1 min-w-0 p-5 sm:p-8 flex flex-col justify-center items-center bg-[#f4ecd8] relative overflow-hidden min-h-[400px]">
+              {/* ПРАВАЯ СТРАНИЦА — журнал на ленте + цитата */}
+              <div className="flex-1 min-w-0 p-5 sm:p-8 md:p-12 bg-grid-paper relative flex flex-col items-center justify-start">
 
-                <div className="relative z-10 w-full max-w-[280px] sm:max-w-[360px] md:max-w-[420px] bg-white shadow-2xl flex items-center justify-center mb-6 rotate-2 p-1 border-2 border-gray-300 hover:rotate-0 transition-transform duration-300">
+                {/* Сгиб разворота — тень слева */}
+                <div className="hidden md:block absolute top-0 bottom-0 left-0 w-10 bg-gradient-to-r from-black/15 to-transparent pointer-events-none" />
+
+                <div className="relative z-10 w-full max-w-[280px] sm:max-w-[360px] md:max-w-[420px] bg-white shadow-2xl flex items-center justify-center mb-2 rotate-2 p-1 border-2 border-gray-300 hover:rotate-0 transition-transform duration-300">
+
+                  {/* Голубая лента сверху журнала */}
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-7 bg-[#7fd4e8]/85 -rotate-2 shadow-sm" />
 
                   <img
                     src="/magazine-cover.jpg"
@@ -406,7 +417,11 @@ export default function Home() {
 
                 </div>
 
-                <div className="relative z-10 bg-yellow-200 p-4 w-full max-w-xs font-bold text-center border-2 border-black -rotate-1 text-sm shadow-[3px_3px_0px_#000]">
+                <p className="relative z-10 font-neucha italic text-xl text-[#6b5d3f] self-start ml-2 -rotate-2 mb-6">
+                  первый тираж
+                </p>
+
+                <div className="relative z-10 bg-yellow-200 p-4 w-full max-w-xs font-bold text-center border-2 border-black -rotate-1 text-sm shadow-[3px_3px_0px_#000] self-end mr-2 mt-auto">
                   «Каждый номер печатается в одном экземпляре — второго такого не будет»
                 </div>
 
