@@ -119,7 +119,7 @@ export default function Home() {
 
             <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-32 h-8 bg-cyan-400/80 rotate-2 shadow-sm z-10" />
 
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-rubik italic font-black text-kiosk-purple uppercase mb-4 leading-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-unbounded italic font-black text-kiosk-purple uppercase mb-4 leading-tight">
               Заказ отправлен!
             </h2>
 
@@ -163,7 +163,7 @@ export default function Home() {
 
         <a
           href="#form"
-          className="bg-kiosk-pink text-white font-montserrat italic font-black text-sm sm:text-base px-4 sm:px-6 py-2 rounded-full border-2 border-white shadow-[3px_3px_0px_#000] uppercase text-center"
+          className="bg-kiosk-pink text-white font-unbounded font-bold text-xs sm:text-sm px-4 sm:px-6 py-2 rounded-full border-2 border-white shadow-[3px_3px_0px_#000] uppercase text-center"
         >
           Заполнить анкету
         </a>
@@ -234,7 +234,7 @@ export default function Home() {
             </div>
 
             {/* МЕНЮ СЛЕВА — как в макете (от 1024px) */}
-            <div className="hero-menu hidden lg:flex flex-col self-start gap-7 w-48 shrink-0 xl:w-56 pt-[200px] relative z-10 font-montserrat italic font-black text-2xl xl:text-[28px] uppercase tracking-tight leading-none">
+            <div className="hero-menu hidden lg:flex flex-col self-start gap-7 w-48 shrink-0 xl:w-56 pt-[200px] relative z-10 font-unbounded font-black text-xl xl:text-2xl uppercase tracking-tight leading-none">
               {menuItems.map((item) => (
                 <a
                   key={item.id}
@@ -368,7 +368,7 @@ export default function Home() {
                   className="absolute bottom-0 left-[62%] -translate-x-1/2 h-56 sm:h-72 md:h-[360px] w-auto object-contain opacity-90 z-0 pointer-events-none"
                 />
 
-                <h2 className="relative z-10 text-3xl sm:text-4xl md:text-5xl font-rubik italic font-black text-kiosk-purple uppercase mb-6 leading-tight">
+                <h2 className="relative z-10 text-3xl sm:text-4xl md:text-5xl font-unbounded italic font-black text-kiosk-purple uppercase mb-6 leading-tight">
                   Мы вернули те самые журналы
                 </h2>
 
@@ -441,7 +441,7 @@ export default function Home() {
           {/* 3. ЧТО ВНУТРИ ЖУРНАЛА */}
           <section id="inside">
 
-            <h2 data-text="Что внутри журнала" className="text-center text-3xl sm:text-4xl md:text-5xl font-rubik italic font-black text-outline-pink mb-2 uppercase tracking-tight">
+            <h2 data-text="Что внутри журнала" className="text-center text-3xl sm:text-4xl md:text-5xl font-unbounded italic font-black text-outline-pink mb-2 uppercase tracking-tight">
               Что внутри журнала
             </h2>
 
@@ -501,7 +501,7 @@ export default function Home() {
 
                     {/* Жёлтая карточка ответа — ровно, хвост по центру */}
                     <div className="answer-card p-5 mt-2 ml-4 w-[95%] relative">
-                      <div className={`absolute -right-3 -top-3 w-11 h-11 bg-kiosk-pink rounded-full border-2 border-black flex items-center justify-center text-white text-[9px] font-black text-center leading-tight ${i % 2 === 0 ? "rotate-12" : "-rotate-12"}`}>
+                      <div className={`absolute -right-3 -top-3 w-11 h-11 bg-kiosk-pink rounded-full border-2 border-black flex items-center justify-center font-unbounded text-white text-[8px] font-black text-center leading-tight ${i % 2 === 0 ? "rotate-12" : "-rotate-12"}`}>
                         {pair.badge}
                       </div>
 
@@ -511,9 +511,9 @@ export default function Home() {
                             x="150"
                             y="33"
                             textAnchor="middle"
-                            className="font-rubik"
+                            className="font-unbounded"
                             style={{
-                              fontSize: pair.title.length > 16 ? 21 : pair.title.length > 12 ? 27 : 31,
+                              fontSize: pair.title.length > 16 ? 18 : pair.title.length > 12 ? 21 : 25,
                               fontWeight: 900,
                               fontStyle: "italic",
                               textTransform: "uppercase",
@@ -569,7 +569,7 @@ export default function Home() {
           {/* 4. КАК ЗАКАЗАТЬ — белые карточки-стикеры, свои границы и отступы */}
           <section id="how" className="relative">
 
-            <h2 data-text="Как заказать свой номер?" className="text-center text-3xl sm:text-4xl md:text-5xl font-rubik italic font-black text-outline-cyan mb-12 md:mb-16 uppercase">
+            <h2 data-text="Как заказать свой номер?" className="text-center text-3xl sm:text-4xl md:text-5xl font-unbounded italic font-black text-outline-cyan mb-12 md:mb-16 uppercase">
               Как заказать свой номер?
             </h2>
 
@@ -636,7 +636,7 @@ export default function Home() {
               </p>
               <a
                 href="#form"
-                className="bg-kiosk-pink text-white font-montserrat italic font-black text-base px-8 py-3 rounded-full border-2 border-white shadow-[3px_3px_0px_#000] uppercase"
+                className="bg-kiosk-pink text-white font-unbounded font-bold text-base px-8 py-3 rounded-full border-2 border-white shadow-[3px_3px_0px_#000] uppercase"
               >
                 Начать анкету
               </a>
@@ -648,7 +648,7 @@ export default function Home() {
           {/* 5. ЦЕНА */}
           <section id="price">
 
-            <h2 data-text="Цена" className="text-center text-3xl sm:text-4xl md:text-5xl font-rubik italic font-black text-outline-cyan mb-3 uppercase">
+            <h2 data-text="Цена" className="text-center text-3xl sm:text-4xl md:text-5xl font-unbounded italic font-black text-outline-cyan mb-3 uppercase">
               Цена
             </h2>
 
@@ -831,7 +831,7 @@ export default function Home() {
           {/* 6. ВЫПУСКИ */}
           <section id="issues">
 
-            <h2 data-text="Наши выпуски" className="text-center text-3xl sm:text-4xl md:text-5xl font-rubik italic font-black text-outline-pink mb-3 uppercase">
+            <h2 data-text="Наши выпуски" className="text-center text-3xl sm:text-4xl md:text-5xl font-unbounded italic font-black text-outline-pink mb-3 uppercase">
               Наши выпуски
             </h2>
 
@@ -966,7 +966,7 @@ export default function Home() {
 
             <div className="w-full max-w-4xl mx-auto text-center mb-8 md:mb-10">
 
-              <h2 data-text="Анкета будущего номера" className="text-3xl sm:text-4xl md:text-5xl font-rubik italic font-black text-outline-pink uppercase mb-4">
+              <h2 data-text="Анкета будущего номера" className="text-3xl sm:text-4xl md:text-5xl font-unbounded italic font-black text-outline-pink uppercase mb-4">
                 Анкета будущего номера
               </h2>
 
@@ -1005,7 +1005,7 @@ export default function Home() {
               />
             </div>
 
-            <h3 data-text="КИОСК" className="text-5xl font-rubik italic font-black text-outline-pink mb-2 uppercase">
+            <h3 data-text="КИОСК" className="text-5xl font-unbounded italic font-black text-outline-pink mb-2 uppercase">
               КИОСК
             </h3>
 

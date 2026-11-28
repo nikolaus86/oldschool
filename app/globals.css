@@ -6,6 +6,7 @@
   --font-comfortaa: var(--font-comfortaa), sans-serif;
   --font-jost: var(--font-jost), sans-serif; /* jost v1 */
   --font-open-sans: var(--font-open-sans), sans-serif; /* open sans v1 */
+  --font-unbounded: var(--font-unbounded), sans-serif;
   --subtitle-shadow: 1px 2px 3px rgba(0, 0, 0, 0.55);
   --font-nunito: var(--font-nunito), sans-serif; /* nunito v1 */
   --font-rubik: var(--font-rubik), sans-serif;

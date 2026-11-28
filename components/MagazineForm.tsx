@@ -514,7 +514,7 @@ export default function MagazineForm({ initialParams, onGenerate, loading }: Pro
                 Назад
               </button>
             )}
-            <button type="submit" disabled={loading} className="bg-kiosk-pink text-white font-montserrat italic font-black text-lg px-8 py-3 rounded-full border-2 border-black shadow-[4px_4px_0px_#000] hover:translate-y-1 hover:shadow-[2px_2px_0px_#000] transition-all disabled:opacity-50 uppercase">
+            <button type="submit" disabled={loading} className="bg-kiosk-pink text-white font-unbounded font-bold text-lg px-8 py-3 rounded-full border-2 border-black shadow-[4px_4px_0px_#000] hover:translate-y-1 hover:shadow-[2px_2px_0px_#000] transition-all disabled:opacity-50 uppercase">
               {loading ? "ОТПРАВКА..." : step === TOTAL_STEPS ? "ОТПРАВИТЬ АНКЕТУ →" : "ДАЛЬШЕ →"}
             </button>
           </div>
