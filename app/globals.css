@@ -114,12 +114,12 @@ section[id] {
   color: #000;
 }
 
-/* Хвостик карточки ответа вниз */
+/* Хвостик карточки ответа вниз-справа (диалог: ответы от редакции справа) */
 .answer-card::after {
   content: '';
   position: absolute;
   bottom: -9px;
-  left: 26px;
+  right: 26px;
   width: 13px;
   height: 13px;
   background: var(--color-kiosk-yellow);
