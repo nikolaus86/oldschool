@@ -182,7 +182,7 @@ export default function Home() {
           >
 
             {/* Анимированный динамический фон — как в макете */}
-            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
+            <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
               {/* Дышащее малиновое свечение */}
               <div className="absolute inset-0 hero-bg-glow bg-[radial-gradient(ellipse_65%_75%_at_78%_8%,rgba(147,38,143,0.9)_0%,rgba(74,14,107,0.45)_48%,transparent_78%)]" />
               {/* Кольца — медленно пульсируют и вращаются */}
