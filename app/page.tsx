@@ -506,7 +506,7 @@ export default function Home() {
                               stroke: "#ff007f",
                               strokeWidth: 7,
                               paintOrder: "stroke",
-                              filter: "drop-shadow(2px 2px 0px rgba(0,0,0,0.25))",
+                              filter: "drop-shadow(3px 3px 0px rgba(0, 0, 0, 0.9))",
                             }}
                           >
                             {pair.title}
