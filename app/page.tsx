@@ -148,6 +148,23 @@ export default function Home() {
           />
         </a>
 
+        {/* ТУЛБАР НАВИГАЦИИ — на уровне кнопки «Заполнить анкету» */}
+        <nav className="hidden xl:flex items-center gap-6 font-montserrat italic font-black text-sm uppercase">
+          {menuItems.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className={`transition-colors ${
+                activeSection === item.id
+                  ? "text-kiosk-yellow"
+                  : "text-white hover:text-kiosk-yellow"
+              }`}
+            >
+              {item.title}
+            </a>
+          ))}
+        </nav>
+
         <a
           href="#form"
           className="bg-kiosk-pink text-white font-montserrat italic font-black text-sm sm:text-base px-4 sm:px-6 py-2 rounded-full border-2 border-white shadow-[3px_3px_0px_#000] uppercase text-center"
@@ -156,36 +173,11 @@ export default function Home() {
         </a>
       </header>
 
-      {/* ОСНОВНОЙ КОНТЕЙНЕР — контент всегда по центру */}
-      <div className="w-full max-w-[1400px] mx-auto px-3 sm:px-5 pt-24 pb-12 md:pb-20 flex justify-center gap-8 lg:gap-12">
+      {/* ОСНОВНОЙ КОНТЕЙНЕР — минимальные отступы 10px */}
+      <div className="w-full px-[10px] pt-24 pb-12 md:pb-20 flex justify-center gap-8">
 
-        {/* ЛЕВОЕ МЕНЮ — плавающая панель: контент всегда по центру */}
-        <aside
-          className={`hidden xl:flex fixed top-[84px] left-1/2 -translate-x-1/2 z-40 bg-[#1a0b2e]/90 border border-white/15 rounded-full px-6 py-2.5 backdrop-blur-sm transition-all duration-300 ${
-            showMiniMenu ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4 pointer-events-none"
-          }`}
-        >
-          <nav className="flex items-center gap-5 font-montserrat italic font-black text-xs uppercase tracking-wide">
-
-            {menuItems.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className={`transition-colors ${
-                  activeSection === item.id
-                    ? "text-kiosk-yellow"
-                    : "text-white hover:text-kiosk-yellow"
-                }`}
-              >
-                {item.title}
-              </a>
-            ))}
-
-          </nav>
-        </aside>
-
-        {/* ОСНОВНОЙ КОНТЕНТ — минимальные боковые отступы */}
-        <div className="w-full max-w-7xl min-w-0 mx-auto space-y-16 md:space-y-24">
+        {/* ОСНОВНОЙ КОНТЕНТ */}
+        <div className="w-full min-w-0 space-y-16 md:space-y-24">
 
           {/* 1. HERO */}
           <section
@@ -291,15 +283,15 @@ export default function Home() {
               </div>
             </div>
 
-            {/* ДРАКУЛАУРА */}
-            <div className="w-full md:w-[42%] md:shrink-0 relative z-10 flex justify-center items-end">
+            {/* ДРАКУЛАУРА — почти на весь отдел */}
+            <div className="w-full md:w-1/2 md:shrink-0 relative z-10 flex justify-center items-end">
 
-              <div className="relative w-full max-w-[340px] h-[430px] sm:max-w-[440px] sm:h-[560px] md:max-w-none md:w-full md:h-[720px] flex items-end justify-center">
+              <div className="relative w-full max-w-[340px] h-[430px] sm:max-w-[440px] sm:h-[560px] md:max-w-none md:w-full md:h-[820px] flex items-end justify-center">
 
                 <img
                   src="/draculaura.png"
                   alt="Draculaura"
-                  className="w-full h-full object-contain object-bottom md:scale-110 drop-shadow-[0_0_30px_rgba(255,0,127,0.6)]"
+                  className="w-full h-full object-contain object-bottom drop-shadow-[0_0_30px_rgba(255,0,127,0.6)]"
                 />
 
                 <div className="absolute top-2 right-0 sm:top-8 bg-[#1a0b2e] border-2 border-dashed border-kiosk-cyan/50 p-2 sm:p-3 rounded-sm text-center text-[10px] sm:text-xs font-bold text-kiosk-yellow shadow-lg rotate-3">

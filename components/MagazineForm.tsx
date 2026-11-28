@@ -168,7 +168,7 @@ export default function MagazineForm({ initialParams, onGenerate, loading }: Pro
   );
 
   return (
-    <div className="w-full max-w-4xl mx-auto bg-grid-paper text-black p-6 md:p-12 shadow-[12px_12px_0px_#000] border-2 border-gray-400 relative">
+    <div className="w-full bg-grid-paper text-black p-6 md:p-12 shadow-[12px_12px_0px_#000] border-2 border-gray-400 relative">
       {/* Скотч */}
       <div className="absolute -top-5 left-10 w-32 h-10 bg-[#00e5ff] rotate-[-4deg] shadow-sm z-10 opacity-90" />
       <div className="absolute -top-5 right-16 w-24 h-10 bg-[#ffe600] rotate-[5deg] shadow-sm z-10 opacity-90" />
