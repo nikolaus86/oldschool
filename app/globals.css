@@ -346,3 +346,7 @@ section[id] {
 @media (prefers-reduced-motion: reduce) {
   .garland, .garland *, .garland::before, .garland::after { animation: none !important; }
 }
+
+/* Пункты меню hero: розовая тень как в макете, подписи без тени */
+.hero-menu a { text-shadow: 3px 3px 0 rgba(217, 37, 128, 0.9); }
+.hero-menu a span { text-shadow: none; }

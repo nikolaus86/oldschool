@@ -189,18 +189,19 @@ export default function Home() {
             className="relative pt-4 md:pt-10 flex flex-col md:flex-row items-center gap-8"
           >
 
-            {/* Декор фона: кольца, искра, синяя лента — как в макете */}
+            {/* Декор фона: градиент, кольца, искра, бирюзовая лента — как в макете */}
             <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
-              <div className="absolute top-[-240px] right-[-160px] w-[600px] h-[600px] rounded-full border-[38px] border-[#ff007f]/40" />
-              <div className="absolute bottom-[-200px] left-[-170px] w-[430px] h-[430px] rounded-full border-[30px] border-[#ff007f]/25" />
-              <div className="absolute left-[44%] top-[10%] text-5xl text-[#cfc3f7] drop-shadow-[0_0_14px_rgba(207,195,247,0.9)] select-none">
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_75%_at_78%_8%,rgba(147,38,143,0.9)_0%,rgba(74,14,107,0.45)_48%,transparent_78%)]" />
+              <div className="absolute top-[-320px] right-[3%] w-[740px] h-[740px] rounded-full border-[46px] border-[#e02583]" />
+              <div className="absolute bottom-[-240px] left-[-210px] w-[480px] h-[480px] rounded-full border-[38px] border-[#e02583]/55" />
+              <div className="absolute bottom-[3%] -left-24 w-[360px] h-12 bg-gradient-to-r from-[#1fb6c9]/80 to-[#1fb6c9]/10 -rotate-[30deg] rounded-full" />
+              <div className="absolute left-[44%] top-[17%] text-6xl text-[#cfc3f7] drop-shadow-[0_0_16px_rgba(207,195,247,0.9)] select-none">
                 ✦
               </div>
-              <div className="absolute bottom-[6%] -left-20 w-[340px] h-14 bg-gradient-to-r from-[#1e90d6]/70 to-[#1e90d6]/5 -rotate-[28deg] rounded-full blur-[1px]" />
             </div>
 
             {/* МЕНЮ СЛЕВА — как в макете (от 1024px) */}
-            <div className="hidden lg:flex flex-col self-start gap-7 w-48 shrink-0 xl:w-56 pt-2 font-montserrat italic font-black text-2xl xl:text-[28px] uppercase tracking-tight leading-none">
+            <div className="hero-menu hidden lg:flex flex-col self-start gap-7 w-48 shrink-0 xl:w-56 pt-2 font-montserrat italic font-black text-2xl xl:text-[28px] uppercase tracking-tight leading-none">
               {menuItems.map((item) => (
                 <a
                   key={item.id}
@@ -222,7 +223,7 @@ export default function Home() {
             {/* ТЕКСТ */}
             <div className="relative z-10 flex-1 w-full min-w-0">
 
-              <div className="bg-kiosk-pink text-white font-bold text-xs px-4 py-1 w-max max-w-full -rotate-2 mb-6 shadow-[3px_3px_0px_#000] uppercase tracking-wider">
+              <div className="bg-kiosk-pink text-white font-bold text-xs px-4 py-1 w-max max-w-full -rotate-2 mb-6 border-2 border-white shadow-[3px_3px_0px_#000] uppercase tracking-wider">
                 Специальный выпуск о тебе
               </div>
 
@@ -255,7 +256,7 @@ export default function Home() {
 
               <p className="text-white/90 max-w-xl text-base sm:text-lg leading-relaxed mb-8">
                 Помнишь, как выбирал журналы у дома? Мы вернули это чувство — только теперь{" "}
-                <strong className="text-white">
+                <strong className="text-kiosk-yellow">
                   каждый номер посвящён твоему человеку
                 </strong>
                 : обложка с его лицом, письмо редактора, комикс, тесты и лист стикеров внутри.
@@ -278,13 +279,16 @@ export default function Home() {
                 </a>
 
               </div>
+            </div>
 
-              {/* Стикер «НОВЫЙ ВЫПУСК!» */}
-              <div className="starburst mt-6 sm:mt-8 w-max -rotate-12">
-                НОВЫЙ
-                <br />
-                ВЫПУСК!
-              </div>
+            {/* Стикер «НОВЫЙ ВЫПУСК!» — справа у края, как в макете */}
+            <div
+              className="starburst absolute right-[3%] top-[46%] rotate-[10deg] z-20"
+              style={{ width: 190, height: 190, fontSize: 20 }}
+            >
+              НОВЫЙ
+              <br />
+              ВЫПУСК!
             </div>
 
             {/* ДРАКУЛАУРА — почти на весь отдел */}
