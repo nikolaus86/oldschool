@@ -489,9 +489,31 @@ export default function Home() {
                         {pair.badge}
                       </div>
 
-                      <h3 data-text={pair.title} className="title-outline-pink font-rubik italic font-black text-2xl mb-1 uppercase">
-                        {pair.title}
-                      </h3>
+                      <div className="w-full max-w-[230px] mb-1">
+                        <svg viewBox="0 0 240 44" className="block w-full h-auto" aria-hidden="true">
+                          <text
+                            x="120"
+                            y="33"
+                            textAnchor="middle"
+                            textLength="230"
+                            lengthAdjust="spacingAndGlyphs"
+                            className="font-rubik"
+                            style={{
+                              fontSize: 30,
+                              fontWeight: 900,
+                              fontStyle: "italic",
+                              textTransform: "uppercase",
+                              fill: "#ffffff",
+                              stroke: "#ff007f",
+                              strokeWidth: 7,
+                              paintOrder: "stroke",
+                              filter: "drop-shadow(2px 2px 0px rgba(0,0,0,0.25))",
+                            }}
+                          >
+                            {pair.title}
+                          </text>
+                        </svg>
+                      </div>
 
                       <p className="text-sm font-medium">
                         {pair.text}
