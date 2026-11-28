@@ -42,6 +42,12 @@ body {
   text-shadow: 3px 3px 0px #000;
 }
 
+/* Якорные ссылки: оставляем место под фиксированную шапку, чтобы заголовок секции был виден */
+/* scroll offset v2 */
+section[id] {
+  scroll-margin-top: 110px;
+}
+
 /* Белые буквы с розовым контуром — заголовки в жёлтых окнах */
 .title-outline-pink {
   color: #fff;

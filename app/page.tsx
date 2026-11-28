@@ -400,8 +400,8 @@ export default function Home() {
                           читай вслух!
                         </span>
                       )}
-                      {/* Голубые окошки — поменьше, все с одинаковым наклоном, округлый шрифт */}
-                      <div className="bubble-cyan px-4 py-2 font-comfortaa font-bold text-sm md:text-base w-[85%] -rotate-1">
+                      {/* Голубые окошки — поменьше, все с одинаковым наклоном, жирный курсив как в образце */}
+                      <div className="bubble-cyan px-4 py-2 font-montserrat italic font-bold text-sm md:text-base w-[85%] -rotate-1">
                         {pair.q}
                       </div>
                     </div>
