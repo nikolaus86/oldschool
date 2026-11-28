@@ -170,15 +170,15 @@ export default function Home() {
       </header>
 
       {/* ОСНОВНОЙ КОНТЕЙНЕР — во всю ширину (лист ограничен внутри секций) */}
-      <div className="w-full px-4 pt-0 pb-12 md:pb-20 flex justify-center gap-8">
+      <div className="w-full px-4 pt-0 flex justify-center gap-8">
 
-        {/* ОСНОВНОЙ КОНТЕНТ — лист 76% ширины (поля ~12%, как в образце) */}
-        <div className="w-full sm:w-[76%] max-w-[1460px] min-w-0 mx-auto space-y-24 md:space-y-40">
+        {/* ОСНОВНОЙ КОНТЕНТ — колонка 76% (фон секций тянется на весь экран через ::before) */}
+        <div className="w-full sm:w-[76%] max-w-[1460px] min-w-0 mx-auto">
 
           {/* 1. HERO */}
           <section
             id="hero"
-            className="relative grad-hero dots px-6 sm:px-10 lg:px-24 xl:px-28 2xl:px-10 pt-4 md:pt-10 flex flex-col md:flex-row items-center justify-center gap-8"
+            className="relative grad-hero px-6 sm:px-10 lg:px-24 xl:px-28 2xl:px-10 pt-4 md:pt-10 pb-12 md:pb-20 flex flex-col md:flex-row items-center justify-center gap-8"
           >
 
             {/* Анимированный динамический фон — как в макете */}
@@ -334,8 +334,8 @@ export default function Home() {
 
           <Garland variant="lights" />
 
-          {/* 2. О НАС — разворот журнала как в референсе */}
-          <section id="about" className="relative grad-hero dots">
+          {/* 2. О НАС — разворот журнала; фон плоский navy, как в референсе */}
+          <section id="about" className="relative sec-navy py-12 md:py-20">
 
             <div className="bg-paper text-black rounded-lg flex flex-col md:flex-row md:h-[80vh] md:max-h-[880px] shadow-[12px_12px_0px_rgba(12,7,40,0.9)] relative">
 
@@ -420,7 +420,7 @@ export default function Home() {
           <Garland variant="stars" />
 
           {/* 3. ЧТО ВНУТРИ ЖУРНАЛА */}
-          <section id="inside" className="relative grad-inside dots">
+          <section id="inside" className="relative grad-inside py-12 md:py-20">
 
             <h2 className="display td-pink text-center text-3xl sm:text-4xl md:text-5xl text-white mb-2">
               Что внутри журнала
@@ -525,7 +525,7 @@ export default function Home() {
           <Garland variant="hearts" />
 
           {/* 4. КАК ЗАКАЗАТЬ — белые карточки-стикеры, свои границы и отступы */}
-          <section id="how" className="relative grad-quiz dots">
+          <section id="how" className="relative sec-navy py-12 md:py-20">
 
             <h2 className="display td-pink text-center text-3xl sm:text-4xl md:text-5xl text-white mb-12 md:mb-16">
               Как заказать свой номер?
@@ -604,7 +604,7 @@ export default function Home() {
           <Garland variant="beads" />
 
           {/* 5. ЦЕНА */}
-          <section id="price" className="relative grad-price dots">
+          <section id="price" className="relative grad-price py-12 md:py-20">
 
             <h2 className="display td-pink text-center text-3xl sm:text-4xl md:text-5xl text-white mb-3">
               Цена
@@ -787,7 +787,7 @@ export default function Home() {
           <Garland variant="neon" />
 
           {/* 6. ВЫПУСКИ */}
-          <section id="issues" className="relative grad-inside dots">
+          <section id="issues" className="relative sec-navy py-12 md:py-20">
 
             <h2 className="display td-pink text-center text-3xl sm:text-4xl md:text-5xl text-white mb-3">
               Наши выпуски
@@ -920,7 +920,7 @@ export default function Home() {
           <Garland variant="sparkles" />
 
           {/* 7. АНКЕТА */}
-          <section id="form" className="relative pt-6 md:pt-10 grad-quiz dots">
+          <section id="form" className="relative grad-quiz py-12 md:py-20">
 
             <div className="w-full max-w-4xl mx-auto text-center mb-8 md:mb-10">
 

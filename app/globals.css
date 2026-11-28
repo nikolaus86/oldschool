@@ -89,22 +89,56 @@ body {
   color: var(--ink);
 }
 
-/* ---------- section backgrounds ---------- */
+/* ---------- section backgrounds (full-bleed: фон тянется от края до края экрана) ---------- */
+
+.grad-hero,
+.grad-inside,
+.grad-price,
+.grad-quiz,
+.grad-foot,
+.sec-navy {
+  position: relative;
+}
+
+.grad-hero::before,
+.grad-inside::before,
+.grad-price::before,
+.grad-quiz::before,
+.grad-foot::before,
+.sec-navy::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 100vw;
+  height: 100%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1.4px),
+    var(--sec-grad, none);
+  background-size: 18px 18px, cover;
+  background-color: var(--sec-color, transparent);
+}
 
 .grad-hero {
-  background: linear-gradient(112deg, #1a1038 0%, #2b1152 30%, #4b1159 62%, #7c1a5e 100%);
+  --sec-grad: linear-gradient(112deg, #1a1038 0%, #2b1152 30%, #4b1159 62%, #7c1a5e 100%);
 }
 .grad-inside {
-  background: linear-gradient(115deg, #3b1157 0%, #221040 48%, #171035 100%);
+  --sec-grad: linear-gradient(115deg, #3b1157 0%, #221040 48%, #171035 100%);
 }
 .grad-price {
-  background: linear-gradient(115deg, #171035 0%, #331050 48%, #7c1a5e 100%);
+  --sec-grad: linear-gradient(115deg, #171035 0%, #331050 48%, #7c1a5e 100%);
 }
 .grad-quiz {
-  background: linear-gradient(112deg, #1a1038 0%, #3a1154 45%, #6d1758 100%);
+  --sec-grad: linear-gradient(112deg, #1a1038 0%, #3a1154 45%, #6d1758 100%);
 }
 .grad-foot {
-  background: linear-gradient(160deg, #14102c 0%, #1d1140 48%, #3f1150 100%);
+  --sec-grad: linear-gradient(160deg, #14102c 0%, #1d1140 48%, #3f1150 100%);
+}
+.sec-navy {
+  --sec-color: var(--navy);
 }
 
 /* ---------- tapes ---------- */
