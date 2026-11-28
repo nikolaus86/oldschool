@@ -148,8 +148,12 @@ export default function Home() {
           />
         </a>
 
-        {/* ТУЛБАР НАВИГАЦИИ — на уровне кнопки «Заполнить анкету» */}
-        <nav className="hidden lg:flex items-center gap-4 xl:gap-6 font-montserrat italic font-black text-sm uppercase">
+        {/* ТУЛБАР НАВИГАЦИИ — появляется, когда уходим из hero */}
+        <nav
+          className={`hidden lg:flex items-center gap-4 xl:gap-6 font-montserrat italic font-black text-sm uppercase transition-all duration-300 ${
+            showMiniMenu ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"
+          }`}
+        >
           {menuItems.map((item) => (
             <a
               key={item.id}
@@ -284,9 +288,9 @@ export default function Home() {
             </div>
 
             {/* ДРАКУЛАУРА — почти на весь отдел */}
-            <div className="w-full md:w-[54%] md:shrink-0 relative z-10 flex justify-center items-end">
+            <div className="w-full md:w-[58%] md:shrink-0 relative z-10 flex justify-center items-end">
 
-              <div className="relative w-full max-w-[340px] h-[430px] sm:max-w-[440px] sm:h-[560px] md:max-w-none md:w-full md:h-[880px] flex items-end justify-center">
+              <div className="relative w-full max-w-[340px] h-[430px] sm:max-w-[440px] sm:h-[560px] md:max-w-none md:w-full md:h-[920px] flex items-end justify-center">
 
                 <img
                   src="/draculaura.png"
@@ -294,7 +298,7 @@ export default function Home() {
                   className="w-full h-full object-contain object-bottom drop-shadow-[0_0_30px_rgba(255,0,127,0.6)]"
                 />
 
-                <div className="absolute top-2 right-0 sm:top-8 bg-[#1a0b2e] border-2 border-dashed border-kiosk-cyan/50 p-2 sm:p-3 rounded-sm text-center text-[10px] sm:text-xs font-bold text-kiosk-yellow shadow-lg rotate-3">
+                <div className="absolute top-[8%] left-[56%] bg-[#1a0b2e] border-2 border-dashed border-kiosk-cyan/50 p-2 sm:p-3 rounded-sm text-center text-[10px] sm:text-xs font-bold text-kiosk-yellow shadow-lg rotate-3">
                   <span className="text-white">№ 001</span>
                   <br />
                   ВЕСНА 2026
