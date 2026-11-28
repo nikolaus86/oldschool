@@ -146,9 +146,9 @@ export default function Home() {
       {/* ОСНОВНОЙ КОНТЕЙНЕР — контент всегда по центру */}
       <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 pt-24 pb-12 md:pb-20 flex justify-center gap-12">
 
-        {/* ЛЕВОЕ МЕНЮ — на экранах от 1024px */}
-        <aside className="hidden lg:block w-44 shrink-0">
-          <nav className="sticky top-28 flex flex-col gap-6 font-montserrat italic font-black text-2xl uppercase tracking-tight">
+        {/* ЛЕВОЕ МЕНЮ — плавающая панель: контент всегда по центру */}
+        <aside className="hidden xl:block fixed left-4 top-28 w-36 z-40 bg-[#1a0b2e]/90 border border-white/15 rounded-2xl p-4 backdrop-blur-sm">
+          <nav className="flex flex-col gap-5 font-montserrat italic font-black text-base uppercase tracking-tight">
 
             {menuItems.map((item) => (
               <a
@@ -161,7 +161,7 @@ export default function Home() {
                 }`}
               >
                 {item.title}
-                <span className="text-xs text-white/50 tracking-normal not-italic font-medium mt-1">
+                <span className="text-[10px] text-white/50 tracking-normal not-italic font-medium mt-1">
                   {item.sub}
                 </span>
               </a>
