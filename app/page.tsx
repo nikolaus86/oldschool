@@ -324,13 +324,13 @@ export default function Home() {
 
             <div className="bg-paper text-black rounded-lg overflow-hidden flex flex-col md:flex-row shadow-[10px_10px_0px_#ff007f] border-4 border-white/20 relative">
 
-              <div className="flex-1 min-w-0 p-5 sm:p-8 md:p-12 pb-48 sm:pb-60 relative border-b-4 md:border-b-0 md:border-r-4 border-gray-300 bg-grid-paper">
+              <div className="flex-1 min-w-0 p-5 sm:p-8 md:p-12 pb-72 sm:pb-[350px] relative border-b-4 md:border-b-0 md:border-r-4 border-gray-300 bg-grid-paper">
 
-                {/* Силуэт девушки — по центру внизу, крупно, как в референсе */}
+                {/* Силуэт девушки целиком — по центру внизу, как в референсе */}
                 <img
                   src="/silhouette.png"
                   alt="Девушка с плеером"
-                  className="absolute bottom-0 left-1/2 -translate-x-1/2 h-48 w-48 sm:h-60 sm:w-60 object-cover object-top opacity-90 z-0 pointer-events-none"
+                  className="absolute bottom-0 left-1/2 -translate-x-1/2 h-64 sm:h-80 w-auto object-contain opacity-90 z-0 pointer-events-none"
                 />
 
                 <h2 className="relative z-10 text-3xl sm:text-4xl md:text-5xl font-rubik italic font-black text-kiosk-purple uppercase mb-6 leading-tight">
