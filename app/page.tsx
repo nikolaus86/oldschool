@@ -375,7 +375,7 @@ export default function Home() {
               Что внутри журнала
             </h2>
 
-            <p className="text-center text-kiosk-cyan font-comfortaa font-bold text-base md:text-xl mb-6 md:mb-8">
+            <p className="text-center text-kiosk-cyan font-montserrat italic font-bold text-base md:text-xl mb-6 md:mb-8">
               Открываешь назад — и начинается диалог…
             </p>
 
@@ -564,7 +564,7 @@ export default function Home() {
               Цена
             </h2>
 
-            <p className="text-center text-kiosk-cyan font-comfortaa font-bold text-base md:text-xl mb-10 md:mb-12">
+            <p className="text-center text-kiosk-cyan font-montserrat italic font-bold text-base md:text-xl mb-10 md:mb-12">
               От чего зависит
             </p>
 
@@ -882,7 +882,7 @@ export default function Home() {
                 Анкета будущего номера
               </h2>
 
-              <p className="text-white/70 text-base sm:text-lg font-comfortaa font-bold">
+              <p className="text-white/70 text-base sm:text-lg font-montserrat italic font-bold">
                 Пять коротких шагов — и у редакции появляется весь материал
               </p>
 
