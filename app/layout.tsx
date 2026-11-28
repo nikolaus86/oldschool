@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Montserrat, Inter, Neucha, Comfortaa, Rubik, Nunito, Jost, PT_Sans } from "next/font/google";
+import { Montserrat, Inter, Neucha, Comfortaa, Rubik, Nunito, Jost, Open_Sans } from "next/font/google";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -9,12 +9,12 @@ const montserrat = Montserrat({
   variable: "--font-montserrat",
 });
 
-// Подзаголовки секций — PT Sans Bold Italic
-const ptSans = PT_Sans({
+// Подзаголовки секций — Open Sans Bold Italic
+const openSans = Open_Sans({
   weight: ["700"],
   style: ["italic"],
   subsets: ["latin", "cyrillic"],
-  variable: "--font-pt-sans",
+  variable: "--font-open-sans",
 });
 
 // Подзаголовки секций — геометрический курсив как в макете (Century Gothic-стиль)
@@ -70,7 +70,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ru" className={`${montserrat.variable} ${inter.variable} ${neucha.variable} ${comfortaa.variable} ${nunito.variable} ${rubik.variable} ${jost.variable} ${ptSans.variable}`}>
+    <html lang="ru" className={`${montserrat.variable} ${inter.variable} ${neucha.variable} ${comfortaa.variable} ${nunito.variable} ${rubik.variable} ${jost.variable} ${openSans.variable}`}>
       <body className="bg-[#1a0b2e] text-white font-inter antialiased min-h-screen selection:bg-pink-500 selection:text-white">
         {children}
       </body>

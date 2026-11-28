@@ -5,7 +5,7 @@
 @theme {
   --font-comfortaa: var(--font-comfortaa), sans-serif;
   --font-jost: var(--font-jost), sans-serif; /* jost v1 */
-  --font-pt-sans: var(--font-pt-sans), sans-serif;
+  --font-open-sans: var(--font-open-sans), sans-serif; /* open sans v1 */
   --font-nunito: var(--font-nunito), sans-serif; /* nunito v1 */
   --font-rubik: var(--font-rubik), sans-serif;
   --font-montserrat: var(--font-montserrat), sans-serif;
