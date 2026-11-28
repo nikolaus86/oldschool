@@ -149,7 +149,7 @@ export default function Home() {
         </a>
 
         {/* ТУЛБАР НАВИГАЦИИ — на уровне кнопки «Заполнить анкету» */}
-        <nav className="hidden xl:flex items-center gap-6 font-montserrat italic font-black text-sm uppercase">
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-6 font-montserrat italic font-black text-sm uppercase">
           {menuItems.map((item) => (
             <a
               key={item.id}
@@ -173,8 +173,8 @@ export default function Home() {
         </a>
       </header>
 
-      {/* ОСНОВНОЙ КОНТЕЙНЕР — минимальные отступы 10px */}
-      <div className="w-full px-[10px] pt-24 pb-12 md:pb-20 flex justify-center gap-8">
+      {/* ОСНОВНОЙ КОНТЕЙНЕР — отступы 16/24px */}
+      <div className="w-full px-4 sm:px-6 pt-24 pb-12 md:pb-20 flex justify-center gap-8">
 
         {/* ОСНОВНОЙ КОНТЕНТ */}
         <div className="w-full min-w-0 space-y-16 md:space-y-24">
@@ -284,9 +284,9 @@ export default function Home() {
             </div>
 
             {/* ДРАКУЛАУРА — почти на весь отдел */}
-            <div className="w-full md:w-1/2 md:shrink-0 relative z-10 flex justify-center items-end">
+            <div className="w-full md:w-[54%] md:shrink-0 relative z-10 flex justify-center items-end">
 
-              <div className="relative w-full max-w-[340px] h-[430px] sm:max-w-[440px] sm:h-[560px] md:max-w-none md:w-full md:h-[820px] flex items-end justify-center">
+              <div className="relative w-full max-w-[340px] h-[430px] sm:max-w-[440px] sm:h-[560px] md:max-w-none md:w-full md:h-[880px] flex items-end justify-center">
 
                 <img
                   src="/draculaura.png"
