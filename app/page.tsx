@@ -295,9 +295,9 @@ export default function Home() {
             </div>
 
             {/* ДРАКУЛАУРА */}
-            <div className="w-full md:flex-1 relative z-10 flex justify-center items-center">
+            <div className="w-full md:w-[42%] md:shrink-0 relative z-10 flex justify-center items-end">
 
-              <div className="relative w-full max-w-[340px] h-[430px] sm:max-w-[440px] sm:h-[560px] md:max-w-[580px] md:h-[760px] flex items-end justify-center">
+              <div className="relative w-full max-w-[340px] h-[430px] sm:max-w-[440px] sm:h-[560px] md:max-w-none md:w-full md:h-[720px] flex items-end justify-center">
 
                 <img
                   src="/draculaura.png"
