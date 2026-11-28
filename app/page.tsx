@@ -207,7 +207,7 @@ export default function Home() {
             </div>
 
             {/* МЕНЮ СЛЕВА — как в макете (от 1024px) */}
-            <div className="hidden lg:flex flex-col self-start gap-5 w-44 shrink-0 pt-2 font-montserrat italic font-black text-lg uppercase tracking-tight">
+            <div className="hidden lg:flex flex-col self-start gap-7 w-48 shrink-0 xl:w-56 pt-2 font-montserrat italic font-black text-2xl xl:text-[28px] uppercase tracking-tight leading-none">
               {menuItems.map((item) => (
                 <a
                   key={item.id}
@@ -219,7 +219,7 @@ export default function Home() {
                   }`}
                 >
                   {item.title}
-                  <span className="text-xs text-white/50 tracking-normal not-italic font-medium mt-1">
+                  <span className="text-xs xl:text-sm text-white/50 tracking-normal not-italic font-medium mt-1.5">
                     {item.sub}
                   </span>
                 </a>
