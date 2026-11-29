@@ -170,15 +170,15 @@ export default function Home() {
       </header>
 
       {/* ОСНОВНОЙ КОНТЕЙНЕР — во всю ширину (лист ограничен внутри секций) */}
-      <div className="w-full px-4 pt-0 flex justify-center gap-8">
+      <div className="w-full px-4 pt-0 pb-12 md:pb-20 flex justify-center gap-8">
 
-        {/* ОСНОВНОЙ КОНТЕНТ — колонка 76% (фон секций тянется на весь экран через ::before) */}
-        <div className="w-full sm:w-[76%] max-w-[1460px] min-w-0 mx-auto">
+        {/* ОСНОВНОЙ КОНТЕНТ — лист 76% ширины (поля ~12%, как в образце) */}
+        <div className="w-full sm:w-[76%] max-w-[1460px] min-w-0 mx-auto space-y-24 md:space-y-40">
 
           {/* 1. HERO */}
           <section
             id="hero"
-            className="relative grad-hero px-6 sm:px-10 lg:px-24 xl:px-28 2xl:px-10 pt-4 md:pt-10 pb-12 md:pb-20 flex flex-col md:flex-row items-center justify-center gap-8"
+            className="relative px-6 sm:px-10 lg:px-24 xl:px-28 2xl:px-10 pt-4 md:pt-10 flex flex-col md:flex-row items-center justify-center gap-8"
           >
 
             {/* Анимированный динамический фон — как в макете */}
@@ -260,8 +260,27 @@ export default function Home() {
                 Специальный выпуск о тебе
               </div>
 
-              <h1 className="display td-hero text-[clamp(2.8rem,4.6vw,4.2rem)] text-white mb-6 whitespace-nowrap">
-                КИОСК
+              <h1 className="mb-6 w-full">
+                <span className="sr-only">КИОСК</span>
+                <svg viewBox="0 0 340 100" className="block w-full h-auto overflow-visible" aria-hidden="true">
+                  <text
+                    x="0"
+                    y="80"
+                    textLength="322"
+                    lengthAdjust="spacingAndGlyphs"
+                    className="font-montserrat italic font-black uppercase"
+                    style={{
+                      fontSize: "92px",
+                      fill: "#ffffff",
+                      stroke: "#ff007f",
+                      strokeWidth: 4,
+                      paintOrder: "stroke",
+                      filter: "drop-shadow(6px 6px 0px #000)",
+                    }}
+                  >
+                    КИОСК
+                  </text>
+                </svg>
               </h1>
 
               <p className="text-xl sm:text-2xl md:text-3xl text-kiosk-yellow font-montserrat italic font-extrabold mb-6 md:mb-8">
@@ -334,8 +353,8 @@ export default function Home() {
 
           <Garland variant="lights" />
 
-          {/* 2. О НАС — разворот журнала; фон плоский navy, как в референсе */}
-          <section id="about" className="relative sec-navy py-12 md:py-20">
+          {/* 2. О НАС — разворот журнала как в референсе */}
+          <section id="about" className="relative">
 
             <div className="bg-paper text-black rounded-lg flex flex-col md:flex-row md:h-[80vh] md:max-h-[880px] shadow-[12px_12px_0px_rgba(12,7,40,0.9)] relative">
 
@@ -420,9 +439,9 @@ export default function Home() {
           <Garland variant="stars" />
 
           {/* 3. ЧТО ВНУТРИ ЖУРНАЛА */}
-          <section id="inside" className="relative grad-inside py-12 md:py-20">
+          <section id="inside">
 
-            <h2 className="display td-pink text-center text-3xl sm:text-4xl md:text-5xl text-white mb-2">
+            <h2 data-text="Что внутри журнала" className="text-center text-3xl sm:text-4xl md:text-5xl font-unbounded italic font-black text-outline-pink mb-2 uppercase tracking-tight">
               Что внутри журнала
             </h2>
 
@@ -486,9 +505,29 @@ export default function Home() {
                         {pair.badge}
                       </div>
 
-                      <h3 className="display text-xl text-[#e0187f] mb-1" style={{ textShadow: "0.05em 0.06em 0 rgba(32,22,64,.28)" }}>
-                        {pair.title}
-                      </h3>
+                      <div className="w-full max-w-[280px] mb-1">
+                        <svg viewBox="0 0 300 44" className="block w-full h-auto" aria-hidden="true">
+                          <text
+                            x="150"
+                            y="33"
+                            textAnchor="middle"
+                            className="font-unbounded"
+                            style={{
+                              fontSize: pair.title.length > 16 ? 18 : pair.title.length > 12 ? 21 : 25,
+                              fontWeight: 900,
+                              fontStyle: "italic",
+                              textTransform: "uppercase",
+                              fill: "#ffffff",
+                              stroke: "#ff007f",
+                              strokeWidth: 7,
+                              paintOrder: "stroke",
+                              filter: "drop-shadow(3px 3px 0px rgba(0, 0, 0, 0.9))",
+                            }}
+                          >
+                            {pair.title}
+                          </text>
+                        </svg>
+                      </div>
 
                       <p className="text-sm font-medium">
                         {pair.text}
@@ -507,7 +546,10 @@ export default function Home() {
 
               <div className="mt-8 md:mt-10 flex flex-col md:flex-row items-center justify-center gap-6 border-t-2 border-dashed border-gray-400 pt-8">
 
-                <p className="display text-xl sm:text-2xl md:text-3xl text-kiosk-yellow text-center">
+                <p
+                  data-text="Хватит читать — пора делать свой номер!"
+                  className="text-outline-yellow font-montserrat italic font-black text-xl sm:text-2xl md:text-3xl text-center uppercase inline-block -skew-x-[10deg]"
+                >
                   Хватит читать — пора делать свой номер!
                 </p>
 
@@ -525,9 +567,9 @@ export default function Home() {
           <Garland variant="hearts" />
 
           {/* 4. КАК ЗАКАЗАТЬ — белые карточки-стикеры, свои границы и отступы */}
-          <section id="how" className="relative sec-navy py-12 md:py-20">
+          <section id="how" className="relative">
 
-            <h2 className="display td-pink text-center text-3xl sm:text-4xl md:text-5xl text-white mb-12 md:mb-16">
+            <h2 data-text="Как заказать свой номер?" className="text-center text-3xl sm:text-4xl md:text-5xl font-unbounded italic font-black text-outline-cyan mb-12 md:mb-16 uppercase">
               Как заказать свой номер?
             </h2>
 
@@ -604,9 +646,9 @@ export default function Home() {
           <Garland variant="beads" />
 
           {/* 5. ЦЕНА */}
-          <section id="price" className="relative grad-price py-12 md:py-20">
+          <section id="price">
 
-            <h2 className="display td-pink text-center text-3xl sm:text-4xl md:text-5xl text-white mb-3">
+            <h2 data-text="Цена" className="text-center text-3xl sm:text-4xl md:text-5xl font-unbounded italic font-black text-outline-cyan mb-3 uppercase">
               Цена
             </h2>
 
@@ -787,9 +829,9 @@ export default function Home() {
           <Garland variant="neon" />
 
           {/* 6. ВЫПУСКИ */}
-          <section id="issues" className="relative sec-navy py-12 md:py-20">
+          <section id="issues">
 
-            <h2 className="display td-pink text-center text-3xl sm:text-4xl md:text-5xl text-white mb-3">
+            <h2 data-text="Наши выпуски" className="text-center text-3xl sm:text-4xl md:text-5xl font-unbounded italic font-black text-outline-pink mb-3 uppercase">
               Наши выпуски
             </h2>
 
@@ -920,11 +962,11 @@ export default function Home() {
           <Garland variant="sparkles" />
 
           {/* 7. АНКЕТА */}
-          <section id="form" className="relative grad-quiz py-12 md:py-20">
+          <section id="form" className="pt-6 md:pt-10">
 
             <div className="w-full max-w-4xl mx-auto text-center mb-8 md:mb-10">
 
-              <h2 className="display td-pink text-3xl sm:text-4xl md:text-5xl text-white mb-4">
+              <h2 data-text="Анкета будущего номера" className="text-3xl sm:text-4xl md:text-5xl font-unbounded italic font-black text-outline-pink uppercase mb-4">
                 Анкета будущего номера
               </h2>
 
@@ -949,7 +991,7 @@ export default function Home() {
       <div className="dots-divider" aria-hidden="true" />
 
       {/* 8. ФУТЕР */}
-      <footer className="border-t-2 border-white/10 grad-foot py-12 md:py-16 px-5 sm:px-6">
+      <footer className="border-t-2 border-white/10 py-12 md:py-16 px-5 sm:px-6">
 
         <div className="max-w-[1400px] mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 md:gap-12">
 
@@ -963,7 +1005,7 @@ export default function Home() {
               />
             </div>
 
-            <h3 className="display td-pink text-5xl text-white mb-2">
+            <h3 data-text="КИОСК" className="text-5xl font-unbounded italic font-black text-outline-pink mb-2 uppercase">
               КИОСК
             </h3>
 

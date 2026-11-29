@@ -1,198 +1,36 @@
 @import "tailwindcss";
 /* kiosk custom styles */
 
-:root {
-  --pink: #ff2f8e;
-  --pink-deep: #e0187f;
-  --cyan: #57d7e9;
-  --yellow: #ffd43b;
-  --ink: #201640;
-  --navy: #171035;
-  --cream: #f7efdc;
-}
 
 @theme {
-  --font-display: var(--font-display), sans-serif;
-  --font-body: var(--font-body), sans-serif;
-  --font-hand: var(--font-hand), cursive;
+  --font-comfortaa: var(--font-comfortaa), sans-serif;
+  --font-jost: var(--font-jost), sans-serif; /* jost v1 */
+  --font-open-sans: var(--font-open-sans), sans-serif; /* open sans v1 */
+  --font-unbounded: var(--font-unbounded), sans-serif;
   --subtitle-shadow: 1px 2px 3px rgba(0, 0, 0, 0.55);
-  /* Карта старых классов на шрифты макета */
-  --font-unbounded: var(--font-display), sans-serif;
-  --font-rubik: var(--font-display), sans-serif;
-  --font-montserrat: var(--font-display), sans-serif;
-  --font-anton: var(--font-display), sans-serif;
-  --font-inter: var(--font-body), sans-serif;
-  --font-comfortaa: var(--font-body), sans-serif;
-  --font-jost: var(--font-body), sans-serif;
-  --font-nunito: var(--font-body), sans-serif;
-  --font-open-sans: var(--font-body), sans-serif;
-  --font-pt-sans: var(--font-body), sans-serif;
-  --font-neucha: var(--font-hand), cursive;
+  --font-nunito: var(--font-nunito), sans-serif; /* nunito v1 */
+  --font-rubik: var(--font-rubik), sans-serif;
+  --font-montserrat: var(--font-montserrat), sans-serif;
+  --font-inter: var(--font-inter), sans-serif;
+  --font-neucha: var(--font-neucha), cursive;
+  --font-anton: var(--font-montserrat), sans-serif;
 
-  --color-kiosk-pink: #ff2f8e;
-  --color-kiosk-cyan: #57d7e9;
-  --color-kiosk-yellow: #ffd43b;
-  --color-kiosk-purple: #201640;
-  --color-paper: #f7efdc;
+  --color-kiosk-pink: #ff007f;
+  --color-kiosk-cyan: #00e5ff;
+  --color-kiosk-yellow: #ffe600;
+  --color-kiosk-purple: #1a0b2e;
+  --color-paper: #fdf8e4;
 }
 
 body {
-  background: var(--navy);
-  color: #fff;
-  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  overflow-x: hidden;
-}
-
-::selection {
-  background: var(--pink);
-  color: #fff;
-}
-
-/* ---------- typography ---------- */
-
-.display {
-  font-family: var(--font-display), sans-serif;
-  font-weight: 800;
-  font-style: italic;
-  text-transform: uppercase;
-  line-height: 0.98;
-  letter-spacing: 0.01em;
-}
-
-.td-hero {
-  text-shadow: 0.04em 0.045em 0 var(--pink), 0.09em 0.1em 0 #10082b;
-}
-
-.td-pink {
-  text-shadow: 0.05em 0.055em 0 var(--pink);
-}
-
-.td-ink {
-  text-shadow: 0.05em 0.055em 0 rgba(32, 22, 64, 0.55);
-}
-
-.hand {
-  font-family: var(--font-hand), cursive;
-}
-
-/* ---------- textures ---------- */
-
-.dots {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1.4px);
-  background-size: 18px 18px;
-}
-
-.paper {
-  background-color: var(--cream);
-  background-image: radial-gradient(rgba(32, 22, 64, 0.16) 1px, transparent 1.4px);
-  background-size: 12px 12px;
-  color: var(--ink);
-}
-
-/* ---------- section backgrounds (full-bleed: фон тянется от края до края экрана) ---------- */
-
-.grad-hero,
-.grad-inside,
-.grad-price,
-.grad-quiz,
-.grad-foot,
-.sec-navy {
-  position: relative;
-}
-
-.grad-hero::before,
-.grad-inside::before,
-.grad-price::before,
-.grad-quiz::before,
-.grad-foot::before,
-.sec-navy::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 100vw;
-  height: 100%;
-  transform: translateX(-50%);
-  pointer-events: none;
-  z-index: -1;
+  /* Фон как в макете: тёмный низ слева -> малиновый верх справа + точки */
+  background-color: #1a0b2e;
   background-image:
-    radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1.4px),
-    var(--sec-grad, none);
-  background-size: 18px 18px, cover;
-  background-color: var(--sec-color, transparent);
-}
-
-.grad-hero {
-  --sec-grad: linear-gradient(112deg, #1a1038 0%, #2b1152 30%, #4b1159 62%, #7c1a5e 100%);
-}
-.grad-inside {
-  --sec-grad: linear-gradient(115deg, #3b1157 0%, #221040 48%, #171035 100%);
-}
-.grad-price {
-  --sec-grad: linear-gradient(115deg, #171035 0%, #331050 48%, #7c1a5e 100%);
-}
-.grad-quiz {
-  --sec-grad: linear-gradient(112deg, #1a1038 0%, #3a1154 45%, #6d1758 100%);
-}
-.grad-foot {
-  --sec-grad: linear-gradient(160deg, #14102c 0%, #1d1140 48%, #3f1150 100%);
-}
-.sec-navy {
-  --sec-color: var(--navy);
-}
-
-/* ---------- tapes ---------- */
-
-.tape {
-  position: absolute;
-  width: 96px;
-  height: 26px;
-  background: rgba(87, 215, 233, 0.72);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
-}
-
-/* ---------- buttons ---------- */
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  font-family: var(--font-display), sans-serif;
-  font-weight: 700;
-  font-style: italic;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  font-size: 0.82rem;
-  line-height: 1;
-  padding: 1rem 1.7rem;
-  border-radius: 999px;
-  border: 2px solid var(--ink);
-  box-shadow: 5px 6px 0 #12092e;
-  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
-  cursor: pointer;
-  user-select: none;
-}
-.btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 8px 9px 0 #12092e;
-}
-.btn:active {
-  transform: translate(2px, 3px);
-  box-shadow: 1px 2px 0 #12092e;
-}
-.btn-pink {
-  background: var(--pink);
-  color: #fff;
-}
-.btn-dark {
-  background: #241348;
-  color: var(--yellow);
-  border-color: var(--pink);
-  box-shadow: 5px 6px 0 rgba(255, 47, 142, 0.5);
-}
-.btn-dark:hover {
-  box-shadow: 8px 9px 0 rgba(255, 47, 142, 0.5);
+    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1.4px),
+    linear-gradient(to top right, #6a2280 0%, #933090 50%, #b04aa8 100%);
+  background-size: 26px 26px, cover;
+  background-attachment: fixed, fixed;
+  color: white;
 }
 
 /* Лёгкая тень для подзаголовков секций */
