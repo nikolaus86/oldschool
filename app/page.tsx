@@ -6,6 +6,22 @@ import MagazineForm from "@/components/MagazineForm";
 import { DEFAULT_PARAMS, STORAGE_KEY } from "@/types/magazine";
 import type { MagazineParams } from "@/types/magazine";
 
+// Seasonal dividers: fixed-size ornaments follow a shallow hanging cable.
+function HolidayDivider({ kind }: { kind: "snow" | "hearts" | "bulbs" | "stars" | "baubles" }) {
+  const palette = { snow: ["#e6faff", "#86e5ff", "#d8c6ff"], hearts: ["#ff399d", "#ff91c9", "#e8b6ff"], bulbs: ["#ff399d", "#62e6ff", "#ffe36b"], stars: ["#ffe36b", "#fff1c1", "#ff83c4"], baubles: ["#ff399d", "#c7a0ff", "#62e6ff"] }[kind];
+  const symbol = { snow: "❄", hearts: "♥", bulbs: "", stars: "✦", baubles: "" }[kind];
+  const ornaments = (count: number) => Array.from({length:count}, (_, i) => {
+    const x = (i + .5) / count;
+    const y = 8 + 24 * Math.sin(Math.PI * x);
+    const color = palette[i % palette.length];
+    return <span key={i} className={`kiosk-v6-piece kiosk-v6-${kind}`} style={{position:"absolute",left:`${x*100}%`,top:y,width:36,height:46,transform:"translateX(-50%)",display:"flex",flexDirection:"column",alignItems:"center",color}}><i style={{display:"block",width:2,height:10,flexShrink:0,background:"#d7b6e5"}}/><span className="kiosk-v6-light" style={{display:"grid",placeItems:"center",width:kind === "bulbs" ? 19 : 30,height:30,fontSize:30,lineHeight:"30px",fontFamily:"Arial, sans-serif",textShadow:"0 0 8px currentColor",borderRadius:kind === "bulbs" ? "45%" : "50%",background: symbol ? "transparent" : `radial-gradient(circle at 32% 28%, white, ${color} 55%)`,animationName: kind === "snow" || kind === "baubles" ? "kiosk-v6-snow" : kind === "hearts" ? "kiosk-v6-heart" : kind === "stars" ? "kiosk-v6-star" : "kiosk-v6-shine", animationDuration: ({snow:"4.8s",hearts:"2.8s",stars:"3.6s",bulbs:"2.6s",baubles:"5.2s"})[kind], animationTimingFunction:"ease-in-out", animationIterationCount:"infinite", animationDelay:`${-i*.31}s`}}>{symbol}</span></span>;
+  });
+  return <div aria-hidden="true" style={{position:"relative",width:"90%",height:86,minHeight:86,flex:"0 0 86px",margin:"0 auto",overflow:"hidden",pointerEvents:"none"}}>
+    <svg viewBox="0 0 1000 40" preserveAspectRatio="none" style={{position:"absolute",top:0,left:0,width:"100%",height:40,display:"block"}}><polyline points={Array.from({length:101},(_,i)=>`${i*10},${8+24*Math.sin(Math.PI*i/100)}`).join(" ")} fill="none" stroke="#d7b6e5" strokeOpacity=".8" strokeWidth="1.6" vectorEffect="non-scaling-stroke"/></svg>
+    <div style={{position:"absolute",inset:0}}>{ornaments(14)}</div>
+  </div>;
+}
+
 const MENU_ITEMS = [
   {
     id: "hero",
@@ -47,6 +63,14 @@ const MENU_ITEMS = [
 export default function Home() {
   const [navigating, setNavigating] = useState(false);
   const [isOrdered, setIsOrdered] = useState(false);
+  const [orderComplete, setOrderComplete] = useState(false);
+  const [formVersion, setFormVersion] = useState(0);
+  const startNewOrder = () => {
+    try { sessionStorage.removeItem(STORAGE_KEY); } catch {}
+    setFormVersion(v => v + 1);
+    setOrderComplete(false);
+    requestAnimationFrame(() => document.getElementById("form")?.scrollIntoView({ block: "start", behavior: "smooth" }));
+  };
   const [activeSection, setActiveSection] = useState("hero");
   
   const [showHeader, setShowHeader] = useState(false);
@@ -150,7 +174,7 @@ export default function Home() {
             </div>
 
             <button
-              onClick={() => setIsOrdered(false)}
+              onClick={() => { setIsOrdered(false); setOrderComplete(true); }}
               className="bg-kiosk-pink text-white font-montserrat italic font-black text-lg px-8 py-3 rounded-full border-2 border-black shadow-[4px_4px_0px_#000] hover:translate-y-1 hover:shadow-[2px_2px_0px_#000] transition-all uppercase"
             >
               Отлично!
@@ -190,6 +214,8 @@ export default function Home() {
 
         {/* ОСНОВНОЙ КОНТЕНТ — единая ширина всех разделов */}
         <div className="kiosk-content w-full min-w-0">
+
+          <div className="hero-blue-ring-continuation" aria-hidden="true" />
 
           {/* 1. HERO */}
           <section
@@ -239,6 +265,8 @@ export default function Home() {
                 ✦
               </div>
             </div>
+
+
 
             {/* ЛОГО — большое слева сверху, как в макете */}
             <div className="hidden lg:block absolute left-[5%] top-[14px] w-[170px] h-[170px] rounded-full border-[6px] border-white shadow-[0_0_30px_rgba(255,0,127,0.45)] overflow-hidden z-10">
@@ -374,6 +402,7 @@ export default function Home() {
             <div className="about-banner">Не лента, не сторис, не скриншот — а журнал, который можно поставить на полку</div>
           </section>
 
+          <HolidayDivider kind="snow" />
           {/* 3. ЧТО ВНУТРИ ЖУРНАЛА */}
           <section id="issues" className="design-section formats-section">
             <h2>Форматы выпуска</h2>
@@ -394,8 +423,10 @@ export default function Home() {
             </div>
           </section>
 
+<HolidayDivider kind="hearts" />
 <section id="inside" className="design-section"><span className="nostalgia-sticker" aria-hidden="true">WOW!</span><h2>Что внутри номера</h2><p className="section-sub">Целый персональный подарок, в котором каждая деталь — про твоего человека</p><h3>Персональный журнал</h3><div className="paper-grid">{[["Обложка","Твой человек — на обложке настоящего журнала"],["Маленький мир героя","Места, еда, хобби и любимые вещи"],["Игры и тесты","Тесты с баллами и стрелочками"],["Мир ассоциаций","Музыка, кино, стиль и личные вещи"],["Комикс по вашей истории","Ваша история в формате зарисовок"],["Игры","Раскраски, кроссворды и лабиринты"],["Интервью","Шесть вопросов герою"],["Пожелания","Тёплые слова и памятные фотографии"]].map(([title,desc],i)=><article key={title}><b className="number">{String(i+1).padStart(2,"0")}</b><h4>{title}</h4><p>{desc}</p></article>)}</div><div className="gift-box"><h3>Подарочный комплект</h3><p>Вместе с журналом ты получишь целый набор приятностей!</p><strong>ПОСТЕР + НАКЛЕЙКИ + ПОДАРОЧНАЯ УПАКОВКА + СЕКРЕТНАЯ ИГРУШКА (+300 ₽)</strong></div></section>
 
+<HolidayDivider kind="bulbs" />
 <section id="price" className="price-section">
   <div className="price-decor" aria-hidden="true">
     <img className="price-decor-disc" src="/price-disc.png" alt="" />
@@ -453,6 +484,7 @@ export default function Home() {
   </div>
 </section>
 
+<HolidayDivider kind="stars" />
 <section id="how" className="design-section">
   <h2>Как заказать свой номер</h2>
   <p className="section-sub">Пять шагов — и твой человек попадает на обложку</p>
@@ -472,6 +504,7 @@ export default function Home() {
   <div className="steps-cta"><p>не нужно ничего уметь — просто ответь на вопросы анкеты</p><a className="design-button" href="#form">Начать анкету</a></div>
 </section>
 
+          <HolidayDivider kind="baubles" />
           {/* 7. АНКЕТА */}
           <section id="form" className="pt-6 md:pt-10">
 
@@ -487,11 +520,15 @@ export default function Home() {
 
             </div>
 
-            <MagazineForm
-              initialParams={DEFAULT_PARAMS}
-              onGenerate={handleGenerate}
-              loading={navigating}
-            />
+            {orderComplete ? (
+              <div className="question-paper kiosk-order-complete" aria-live="polite">
+                <h2>Ура! Твоя история уже у нас!</h2>
+                <p>Редакция села за макет. <strong>В течение дня пришлём письмо</strong> с подтверждением и первым вариантом обложки. А пока можно подумать, кому ты даришь номер, — и не подглядывать.</p>
+                <button type="button" onClick={startNewOrder}>Создать ещё один журнал →</button>
+              </div>
+            ) : (
+              <MagazineForm key={formVersion} initialParams={DEFAULT_PARAMS} onGenerate={handleGenerate} loading={navigating} />
+            )}
 
           </section>
 
@@ -499,90 +536,34 @@ export default function Home() {
       </div>
 
       {/* 8. ФУТЕР */}
-      <footer className="border-t-2 border-white/10 py-12 md:py-16 px-5 sm:px-6">
-
-        <div className="kiosk-footer-content mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 md:gap-12">
-
-          <div>
-
-            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 border-pink-500 bg-white flex items-center justify-center mb-6 shadow-[0_0_20px_#ff007f] overflow-hidden">
-              <img
-                src="/kiosk-logo.png"
-                alt="Kiosk Logo"
-                className="w-full h-full object-cover scale-[1.62]"
-              />
-            </div>
-
-            <h3 data-text="КИОСК" className="text-5xl font-unbounded italic font-black text-outline-pink mb-2 uppercase">
-              КИОСК
-            </h3>
-
-            <p className="font-neucha text-kiosk-yellow text-xl">
-              Печатаем чувства. Поштучно, на бумаге, с наклейками.
-            </p>
-
-          </div>
-
-          <div>
-
-            <h4 className="font-montserrat italic font-black text-lg text-white mb-6 uppercase">
-              В номере
-            </h4>
-
-            <ul className="space-y-4 font-montserrat italic font-black text-base text-kiosk-pink">
-              <li>
-                <a href="#about" className="uppercase hover:underline">О бренде</a>
-                <span className="block text-xs text-kiosk-cyan not-italic font-medium mt-0.5">зачем мы всё это</span>
-              </li>
-              <li>
-                <a href="#inside" className="uppercase hover:underline">Что внутри</a>
-                <span className="block text-xs text-kiosk-cyan not-italic font-medium mt-0.5">обложка · комикс · тест</span>
-              </li>
-              <li>
-                <a href="#how" className="uppercase hover:underline">Как заказать</a>
-                <span className="block text-xs text-kiosk-cyan not-italic font-medium mt-0.5">5 простых шагов</span>
-              </li>
-              <li>
-                <a href="#issues" className="uppercase hover:underline">Выпуски</a>
-                <span className="block text-xs text-kiosk-cyan not-italic font-medium mt-0.5">примеры номеров</span>
-              </li>
-              <li>
-                <a href="#form" className="uppercase hover:underline">Анкета</a>
-                <span className="block text-xs text-kiosk-cyan not-italic font-medium mt-0.5">расскажи о герое</span>
-              </li>
-            </ul>
-
-          </div>
-
-          <div>
-
-            <h4 className="font-montserrat italic font-black text-lg text-white mb-6 uppercase">
-              Связь
-            </h4>
-
-            <ul className="space-y-4 font-montserrat italic font-black text-base text-kiosk-pink">
-              <li>
-                <a href="mailto:privet@kiosk-mag.nu" className="uppercase hover:underline">Почта</a>
-                <span className="block text-white/80 font-medium mt-0.5">privet@kiosk-mag.nu</span>
-              </li>
-              <li>
-                <a href="https://t.me/kiosk_mag" target="_blank" rel="noopener noreferrer" className="uppercase hover:underline">Телеграм</a>
-                <span className="block text-white/80 font-medium mt-0.5">@kiosk_mag</span>
-              </li>
-              <li>
-                <a href="#" className="uppercase hover:underline">Инстаграм</a>
-                <span className="block text-white/80 font-medium mt-0.5">там же лежат наши макеты</span>
-              </li>
-              <li>
-                <span className="uppercase">Киоск</span>
-                <span className="block text-white/80 font-medium mt-0.5">Москва, у любимого метро, с 2026 года</span>
-              </li>
-            </ul>
-
-          </div>
-
+      <footer className="kiosk-final-footer">
+        <div className="footer-lights" aria-hidden="true">
+          {[0, 1, 2, 3].map((phase) => <span key={phase} />)}
         </div>
-        <p className="nostalgia-footer">✦ Сделано с любовью к нулевым ✦</p>
+        <div className="kiosk-footer-content">
+          <div className="footer-brand">
+            <img src="/kiosk-logo.png" alt="КИОСК" className="footer-logo" />
+            <h3 className="footer-brand-title">КИОСК</h3>
+            <p>Печатаем чувства. Поштучно, на бумаге, с наклейками.</p>
+          </div>
+          <nav aria-label="В номере">
+            <h4 className="footer-heading">В номере</h4>
+            <ul className="footer-menu">
+              {MENU_ITEMS.map(item => (
+                <li key={item.id}><a href={`#${item.id}`}><span className="footer-menu-title">{item.title}</span><span className="footer-menu-sub">{item.sub}</span></a></li>
+              ))}
+            </ul>
+          </nav>
+          <div className="footer-contacts">
+            <h4 className="footer-heading">Связь</h4>
+            <ul>
+              <li><a href="mailto:privet@kiosk-mag.nu">Почта</a><span>privet@kiosk-mag.nu</span></li>
+              <li><a href="https://t.me/kiosk_mag" target="_blank" rel="noopener noreferrer">Телеграм</a><span>@kiosk_mag</span></li>
+              <li><strong>Инстаграм</strong><span>там же лежат наши макеты</span></li>
+              <li><strong>Киоск</strong><span>Москва, у любимого метро, с 2026 года</span></li>
+            </ul>
+          </div>
+        </div>
       </footer>
 
     </main>
