@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Nostalgia from "@/components/Nostalgia";
 import MagazineForm from "@/components/MagazineForm";
 import { DEFAULT_PARAMS, STORAGE_KEY } from "@/types/magazine";
 import type { MagazineParams } from "@/types/magazine";
@@ -125,6 +126,7 @@ export default function Home() {
 
   return (
     <main className="kiosk-site min-h-screen w-full overflow-x-hidden text-white">
+<Nostalgia/>
 
       {/* МОДАЛЬНОЕ ОКНО */}
       {isOrdered && (
@@ -259,8 +261,8 @@ export default function Home() {
                       : "text-white hover:text-kiosk-yellow"
                   }`}
                 >
-                  {item.title}
-                  <span className="text-xs xl:text-sm text-white/50 tracking-normal not-italic font-medium mt-1.5">
+                  <span className="hero-menu-title">{item.title}</span>
+                  <span className="hero-menu-sub text-xs xl:text-sm text-white/50 tracking-normal not-italic font-medium mt-1.5">
                     {item.sub}
                   </span>
                 </a>
@@ -289,7 +291,7 @@ export default function Home() {
                       stroke: "#ff007f",
                       strokeWidth: 4,
                       paintOrder: "stroke",
-                      filter: "drop-shadow(6px 6px 0px #000)",
+                      filter: "none",
                     }}
                   >
                     КИОСК
@@ -301,30 +303,13 @@ export default function Home() {
                 журнал, которого не было ни в одном киоске
               </p>
 
-              <p className="text-white/90 max-w-xl text-base sm:text-lg leading-relaxed mb-8">
-                Помнишь, как выбирал журналы у дома? Мы вернули это чувство — только теперь{" "}
-                <strong className="text-kiosk-yellow">
-                  каждый номер посвящён твоему человеку
-                </strong>
-                : обложка с его лицом, письмо редактора, комикс, тесты и лист стикеров внутри.
+              <p className="hero-intro-copy">
+                Помнишь запах нового журнала из киоска? Игрушка, которая шла в комплекте. Тест «На сколько хорошо ты знаешь…?», анкета «Кто ты из…?» на последней странице. Все эти журналы были про кого-то: про звёзд, про героев сериалов, про мультфильмы.{' '}
+                <strong>Мы сделали лучше. Главный герой — реальный человек.</strong>{' '}
+                Ты, твой близкий или твой знакомый.
               </p>
-
-              <div className="flex flex-col sm:flex-row flex-wrap gap-4">
-
-                <a
-                  href="#form"
-                  className="bg-kiosk-pink text-white font-montserrat italic font-black text-base px-6 sm:px-8 py-3 rounded-full border-2 border-white shadow-[4px_4px_0px_#000] hover:-translate-y-1 transition-all text-center"
-                >
-                  СОБРАТЬ СВОЙ ВЫПУСК
-                </a>
-
-                <a
-                  href="#issues"
-                  className="bg-[#2a1245] text-kiosk-yellow font-montserrat italic font-black text-base px-6 sm:px-8 py-3 rounded-full border-2 border-white shadow-[4px_4px_0px_#000] hover:-translate-y-1 transition-all text-center"
-                >
-                  ПОСМОТРЕТЬ НОМЕРА
-                </a>
-
+              <div className="hero-intro-actions">
+                <a href="#form" className="design-button hero-intro-cta">БЕГИ ЗАПОЛНЯТЬ АНКЕТУ</a>
               </div>
             </div>
 
@@ -390,11 +375,32 @@ export default function Home() {
           </section>
 
           {/* 3. ЧТО ВНУТРИ ЖУРНАЛА */}
-          <section id="issues" className="design-section"><h2>Форматы выпуска</h2><p className="section-sub">Три обложки — три повода. Найди тот формат, который подходит.</p><div className="formats-grid">{[["Classic","Журнал для любого повода","/issue-1.jpg"],["Happy birthday","Праздничная версия с поздравлениями","/issue-2.jpg"],["To my love","Для второй половинки","/issue-3.jpg"]].map(([title,desc,img])=><article key={title}><img src={img} alt={title}/><h4>{title}</h4><p>{desc}</p><a href="#form">Собрать свой номер →</a></article>)}</div></section>
+          <section id="issues" className="design-section formats-section">
+            <h2>Форматы выпуска</h2>
+            <p className="section-sub">Три обложки — три повода. Нажми на формат, чтобы увидеть<br className="hidden md:block"/> его в разделе «Наши выпуски»</p>
+            <div className="formats-grid">
+              {[
+                ["Classic", "Журнал для любого повода:", "выпускной, 8 марта, 23 февраля, просто порадовать. В главной роли — человек и его увлечения.", "/format-classic.jpg", "ПОВОД ЕСТЬ ВСЕГДА"],
+                ["Happy birthday", "Праздничная версия с поздравлением:", "страница с тёплыми пожеланиями от близких, много совместных фотографий.", "/format-birthday.jpg", "ДЕНЬ РОЖДЕНИЯ"],
+                ["To my love", "Для второй половинки:", "отдельная страница с романтичной запиской, гороскоп совместимости и много совместных фото.", "/format-love.jpg", "ДЛЯ СВОЕЙ ПОЛОВИНКИ"],
+              ].map(([title, lead, desc, img, badge]) => (
+                <article key={title}>
+                  <a className="format-cover" href="#form" onClick={e=>{e.preventDefault();window.dispatchEvent(new CustomEvent("kiosk-preview",{detail:{title,src:img}}))}} aria-label={title}><img src={img} alt={title}/><span className="format-cover-badge">{badge}</span></a>
+                  <h4>{title}</h4>
+                  <p><strong>{lead}</strong> {desc}</p>
+                  <a className="format-link" href="#form" onClick={e=>{e.preventDefault();window.dispatchEvent(new CustomEvent("kiosk-preview",{detail:{title,src:img}}))}}>Смотреть обложки →</a>
+                </article>
+              ))}
+            </div>
+          </section>
 
-<section id="inside" className="design-section"><h2>Что внутри номера</h2><p className="section-sub">Целый персональный подарок, в котором каждая деталь — про твоего человека</p><h3>Персональный журнал</h3><div className="paper-grid">{[["Обложка","Твой человек — на обложке настоящего журнала"],["Маленький мир героя","Места, еда, хобби и любимые вещи"],["Игры и тесты","Тесты с баллами и стрелочками"],["Мир ассоциаций","Музыка, кино, стиль и личные вещи"],["Комикс по вашей истории","Ваша история в формате зарисовок"],["Игры","Раскраски, кроссворды и лабиринты"],["Интервью","Шесть вопросов герою"],["Пожелания","Тёплые слова и памятные фотографии"]].map(([title,desc],i)=><article key={title}><b className="number">{String(i+1).padStart(2,"0")}</b><h4>{title}</h4><p>{desc}</p></article>)}</div><div className="gift-box"><h3>Подарочный комплект</h3><p>Вместе с журналом ты получишь целый набор приятностей!</p><strong>ПОСТЕР + НАКЛЕЙКИ + ПОДАРОЧНАЯ УПАКОВКА + СЕКРЕТНАЯ ИГРУШКА (+300 ₽)</strong></div></section>
+<section id="inside" className="design-section"><span className="nostalgia-sticker" aria-hidden="true">WOW!</span><h2>Что внутри номера</h2><p className="section-sub">Целый персональный подарок, в котором каждая деталь — про твоего человека</p><h3>Персональный журнал</h3><div className="paper-grid">{[["Обложка","Твой человек — на обложке настоящего журнала"],["Маленький мир героя","Места, еда, хобби и любимые вещи"],["Игры и тесты","Тесты с баллами и стрелочками"],["Мир ассоциаций","Музыка, кино, стиль и личные вещи"],["Комикс по вашей истории","Ваша история в формате зарисовок"],["Игры","Раскраски, кроссворды и лабиринты"],["Интервью","Шесть вопросов герою"],["Пожелания","Тёплые слова и памятные фотографии"]].map(([title,desc],i)=><article key={title}><b className="number">{String(i+1).padStart(2,"0")}</b><h4>{title}</h4><p>{desc}</p></article>)}</div><div className="gift-box"><h3>Подарочный комплект</h3><p>Вместе с журналом ты получишь целый набор приятностей!</p><strong>ПОСТЕР + НАКЛЕЙКИ + ПОДАРОЧНАЯ УПАКОВКА + СЕКРЕТНАЯ ИГРУШКА (+300 ₽)</strong></div></section>
 
 <section id="price" className="price-section">
+  <div className="price-decor" aria-hidden="true">
+    <img className="price-decor-disc" src="/price-disc.png" alt="" />
+    <img className="price-decor-guitar" src="/price-guitar.png" alt="" />
+  </div>
   <h2 className="price-heading">
     ЦЕНА — ОТ ЧЕГО ЗАВИСИТ
   </h2>
@@ -447,7 +453,24 @@ export default function Home() {
   </div>
 </section>
 
-<section id="how" className="design-section"><h2>Как заказать свой номер</h2><p className="section-sub">Пять шагов — и твой человек попадает на обложку</p><div className="steps-grid">{[["Выбери повод","Classic / Happy birthday / To my love"],["Заполни анкету","Всего 11 страниц вопросов и фотографии"],["Создание номера","Редакция создаёт тексты, комикс, тесты и дизайн"],["Доставка","СДЭКом или Ozon"],["Забирай и дари","Вручай номер и создавай воспоминания"]].map(([title,desc],i)=><article key={title}><b className="number">{i+1}</b><h4>{title}</h4><p>{desc}</p></article>)}</div><a className="design-button" href="#form">Начать анкету</a></section>
+<section id="how" className="design-section">
+  <h2>Как заказать свой номер</h2>
+  <p className="section-sub">Пять шагов — и твой человек попадает на обложку</p>
+  <div className="steps-grid">
+    {[
+      {title: "Выбери повод", time: "1 мин", body: <div className="step-formats">{[["Classic", "журнал для любого повода"], ["Happy birthday", "праздничная версия с поздравлением"], ["To my love", "для второй половинки"]].map(([name, description]) => <div key={name}><strong>{name}</strong><small>{description}</small></div>)}</div>},
+      {title: "Заполни анкету", time: "10 мин", body: <p>Всего <em>11 страниц анкеты</em>, на вопросы которых тебе предстоит ответить. А также загрузить фотографии.</p>},
+      {title: "Создание номера", time: "5 дней", body: <p>Пишем тексты, создаём комикс и тесты, собираем обложку. А также <em>запускаем в печать.</em></p>},
+      {title: "Доставка", time: "Оплачивается отдельно", body: <p>Доставим <em>СДЭКом или Ozon</em> в кратчайшие сроки — до двери или до пункта выдачи.</p>},
+      {title: "Забирай и дари", time: "Самое приятное", body: <p>Вручи номер, сними реакцию и поставь журнал <em>на самую верхнюю полку</em> — как тогда, в детстве.</p>}
+    ].map(({title, time, body}, i) => <article key={title}>
+      <b className="number">{i+1}</b>
+      {i < 4 && <svg className="step-arrow" viewBox="0 0 56 40" fill="none" aria-hidden="true"><path d="M3 32 C7 1 36 0 48 30 M34 20 L48 32 L53 15" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/></svg>}
+      <h4>{title}</h4>{body}<span className="step-time">{time}</span>
+    </article>)}
+  </div>
+  <div className="steps-cta"><p>не нужно ничего уметь — просто ответь на вопросы анкеты</p><a className="design-button" href="#form">Начать анкету</a></div>
+</section>
 
           {/* 7. АНКЕТА */}
           <section id="form" className="pt-6 md:pt-10">
@@ -559,6 +582,7 @@ export default function Home() {
           </div>
 
         </div>
+        <p className="nostalgia-footer">✦ Сделано с любовью к нулевым ✦</p>
       </footer>
 
     </main>
