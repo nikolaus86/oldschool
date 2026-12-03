@@ -2,6 +2,7 @@ export type ColorPalette = "pink" | "cyan" | "purple" | "lime" | "orange";
 export type Mood = "glamour" | "grunge" | "futuristic" | "nostalgic" | "edgy";
 
 export interface MagazineParams {
+  format: string; association: string; associationPhotos: string[]; stylePhotos: string[]; storyPhotos: string[]; contactName: string; contactEmail: string;
   // Данные для обложки
   magazineName: string;
   issue: string;
@@ -62,6 +63,7 @@ export interface MagazineParams {
 export const STORAGE_KEY = "magazine-params";
 
 export const DEFAULT_PARAMS: MagazineParams = {
+  format: "", association: "", associationPhotos: [], stylePhotos: [], storyPhotos: [], contactName: "", contactEmail: "",
   magazineName: "КИОСК",
   issue: "№ 001 · ВЕСНА 2026",
   theme: "Y2K REVIVAL",

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -6,40 +5,68 @@ import MagazineForm from "@/components/MagazineForm";
 import { DEFAULT_PARAMS, STORAGE_KEY } from "@/types/magazine";
 import type { MagazineParams } from "@/types/magazine";
 
-// Анимированные гирлянды-разделители между секциями
-type GarlandVariant = "lights" | "stars" | "hearts" | "beads" | "neon" | "sparkles";
-
-const GARLAND_GLYPHS: Partial<Record<GarlandVariant, string>> = {
-  stars: "✦",
-  hearts: "💗",
-  sparkles: "✧",
-};
-
-function Garland({ variant }: { variant: GarlandVariant }) {
-  if (variant === "beads" || variant === "neon") {
-    return <div className={`garland garland-${variant}`} aria-hidden="true" />;
-  }
-  return (
-    <div className={`garland garland-${variant}`} aria-hidden="true">
-      {Array.from({ length: 14 }, (_, i) => (
-        <span
-          key={i}
-          className="g-item"
-          style={{ left: `${(i + 0.5) * (100 / 14)}%`, animationDelay: `${(i % 5) * 0.22}s` }}
-        >
-          {GARLAND_GLYPHS[variant] ?? ""}
-        </span>
-      ))}
-    </div>
-  );
-}
+const MENU_ITEMS = [
+  {
+    id: "hero",
+    title: "Главная",
+    sub: "Что такое «КИОСК»",
+  },
+  {
+    id: "about",
+    title: "О нас",
+    sub: "Это не просто журнал",
+  },
+  {
+    id: "issues",
+    title: "Форматы",
+    sub: "Classic · Birthday · Love",
+  },
+  {
+    id: "inside",
+    title: "Что внутри?",
+    sub: "Обложка · Комикс · Тест",
+  },
+  {
+    id: "price",
+    title: "Цена",
+    sub: "От чего зависит",
+  },
+  {
+    id: "how",
+    title: "Как заказать?",
+    sub: "5 шагов",
+  },
+  {
+    id: "form",
+    title: "Анкета",
+    sub: "11 страниц о герое",
+  },
+ ];
 
 export default function Home() {
   const [navigating, setNavigating] = useState(false);
   const [isOrdered, setIsOrdered] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
-  const [showMiniMenu, setShowMiniMenu] = useState(false);
+  
   const [showHeader, setShowHeader] = useState(false);
+
+  // Запускаем анимацию только при появлении элемента на экране.
+  useEffect(() => {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const nodes = document.querySelectorAll<HTMLElement>(
+      '#about > div, .design-section > h2, .section-sub, .formats-grid > article, .paper-grid > article, .steps-grid > article, .gift-box, .price-dialog > .dialog-message'
+    );
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting) {
+          target.classList.add('kiosk-reveal');
+          observer.unobserve(target);
+        }
+      });
+    }, { threshold: 0.12 });
+    nodes.forEach(node => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
 
   // Шапка появляется после прокрутки первых 140px
   useEffect(() => {
@@ -49,14 +76,7 @@ export default function Home() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const menuItems = [
-    { id: "hero", title: "Главная", sub: "→ титульный лист" },
-    { id: "about", title: "Приветствие", sub: "с чего всё началось" },
-    { id: "inside", title: "Что внутри", sub: "обложка · комикс · тест" },
-    { id: "how", title: "Как заказать?", sub: "4 простых шага" },
-    { id: "issues", title: "Выпуски", sub: "примеры номеров" },
-    { id: "form", title: "Анкета", sub: "расскажи о герое" },
-  ];
+
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -68,7 +88,7 @@ export default function Home() {
       { rootMargin: "-30% 0px -60% 0px" }
     );
 
-    menuItems.forEach(({ id }) => {
+    MENU_ITEMS.forEach(({ id }) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
@@ -76,17 +96,7 @@ export default function Home() {
     return () => observer.disconnect();
   }, []);
 
-  // Мини-меню появляется, когда hero-секция ушла с экрана
-  useEffect(() => {
-    const hero = document.getElementById("hero");
-    if (!hero) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setShowMiniMenu(!entry.isIntersecting),
-      { rootMargin: "-100px 0px 0px 0px" }
-    );
-    observer.observe(hero);
-    return () => observer.disconnect();
-  }, []);
+
 
   const handleGenerate = async (params: MagazineParams) => {
     setNavigating(true);
@@ -98,19 +108,23 @@ export default function Home() {
         body: JSON.stringify(params),
       });
 
-      if (!res.ok) throw new Error("Ошибка отправки");
+      if (!res.ok) {
+        const result = await res.json().catch(() => null);
+        throw new Error(result?.error || `Ошибка отправки (${res.status})`);
+      }
 
-      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(params));
+      try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(params)); } catch {}
       setIsOrdered(true);
     } catch (error) {
-      alert("Не удалось отправить заказ. Попробуйте еще раз.");
+      console.error("Ошибка заказа:", error);
+      alert(error instanceof Error ? error.message : "Не удалось отправить заказ. Попробуйте еще раз.");
     } finally {
       setNavigating(false);
     }
   };
 
   return (
-    <main className="min-h-screen w-full overflow-x-hidden font-inter text-white bg-[#1a0b2e]">
+    <main className="kiosk-site min-h-screen w-full overflow-x-hidden text-white">
 
       {/* МОДАЛЬНОЕ ОКНО */}
       {isOrdered && (
@@ -170,10 +184,10 @@ export default function Home() {
       </header>
 
       {/* ОСНОВНОЙ КОНТЕЙНЕР — во всю ширину (лист ограничен внутри секций) */}
-      <div className="w-full px-4 pt-0 pb-12 md:pb-20 flex justify-center gap-8">
+      <div className="kiosk-shell w-full pt-0 pb-12 md:pb-20 flex justify-center">
 
-        {/* ОСНОВНОЙ КОНТЕНТ — лист 76% ширины (поля ~12%, как в образце) */}
-        <div className="w-full sm:w-[76%] max-w-[1460px] min-w-0 mx-auto space-y-24 md:space-y-40">
+        {/* ОСНОВНОЙ КОНТЕНТ — единая ширина всех разделов */}
+        <div className="kiosk-content w-full min-w-0 mx-auto">
 
           {/* 1. HERO */}
           <section
@@ -235,7 +249,7 @@ export default function Home() {
 
             {/* МЕНЮ СЛЕВА — как в макете (от 1024px) */}
             <div className="hero-menu hidden lg:flex flex-col self-start gap-7 w-48 shrink-0 xl:w-56 pt-[200px] relative z-10 font-unbounded font-black text-xl xl:text-2xl uppercase tracking-tight leading-none">
-              {menuItems.map((item) => (
+              {MENU_ITEMS.map((item) => (
                 <a
                   key={item.id}
                   href={`#${item.id}`}
@@ -351,615 +365,89 @@ export default function Home() {
 
           </section>
 
-          <Garland variant="lights" />
-
           {/* 2. О НАС — разворот журнала как в референсе */}
-          <section id="about" className="relative">
-
-            <div className="bg-paper text-black rounded-lg flex flex-col md:flex-row md:h-[80vh] md:max-h-[880px] shadow-[12px_12px_0px_rgba(12,7,40,0.9)] relative">
-
-              {/* ЛЕВАЯ СТРАНИЦА — текст + девушка у сгиба */}
-              <div className="flex-1 min-w-0 p-5 sm:p-8 md:p-12 pb-64 sm:pb-80 md:pb-[400px] relative bg-grid-paper">
-
-                {/* Силуэт девушки целиком — у сгиба снизу, как в референсе */}
-                <img
-                  src="/silhouette.png"
-                  alt="Девушка с плеером"
-                  className="absolute bottom-0 left-[62%] -translate-x-1/2 h-56 sm:h-72 md:h-[360px] w-auto object-contain opacity-90 z-0 pointer-events-none"
-                />
-
-                <h2 className="relative z-10 text-3xl sm:text-4xl md:text-5xl font-unbounded italic font-black text-kiosk-purple uppercase mb-6 leading-tight">
-                  Мы вернули те самые журналы
-                </h2>
-
-                <div className="relative z-10 space-y-4 text-sm sm:text-base font-medium md:max-w-[520px]">
-                  <p>
-                    В детстве всё важное было на бумаге: обложка с обладателем премии, вкладыш с наклейками, страница с тестом, который решал, кем тебе быть в этом месяце.
-                  </p>
-
-                  <p className="font-bold">
-                    <span className="bg-kiosk-yellow/90 px-1 box-decoration-clone">
-                      Выбирать журнал у киоска было целым событием
-                    </span>{" "}
-                    — ты держал его в руках, листал прямо у стенки и уносил домой.
-                  </p>
-
-                  <p>
-                    Мы сделали «Киоск» из тоски по этим ощущениям. Только теперь на обложке — не дальняя звезда, а твой одногруппник, твоя сестра или человек, с которым у вас своя история.
-                  </p>
+          <section id="about" className="about-editorial">
+            <div className="about-book">
+              <div className="about-tape" aria-hidden="true" />
+              <div className="about-page about-left">
+                <h2>Мы вернули те<br className="about-break" /> самые журналы</h2>
+                <div className="about-copy">
+                  <p>В детстве всё важное было на бумаге: обложка с обладателем премии, вкладыш с наклейками, страница с тестом, который решал, кем тебе быть в этом месяце. <mark>Выбирать журнал у киоска было целым событием</mark> — ты держал его в руках, листал прямо у стенки и уносил домой.</p>
+                  <p>Мы сделали «Киоск» из тоски по этим ощущениям. Только теперь на обложке — не дальняя звезда, а твой одногруппник, твоя сестра или человек, с которым у вас своя история.</p>
                 </div>
-
-                <p className="relative z-10 font-neucha text-2xl text-kiosk-pink mt-8">
-                  бумага, клей, ножницы и очень много любви
-                </p>
-
-                {/* Сгиб разворота */}
-                <div className="hidden md:block absolute top-0 bottom-0 right-0 w-[2px] bg-black/15" />
-                <div className="hidden md:block absolute top-0 bottom-0 right-0 w-16 bg-gradient-to-r from-transparent to-black/10" />
+                <p className="about-note">бумага, клей, ножницы и очень много любви</p>
+                <img className="about-silhouette" src="/silhouette.png" alt="Девушка с плеером" />
               </div>
-
-              {/* ПРАВАЯ СТРАНИЦА — журнал на ленте + цитата */}
-              <div className="flex-1 min-w-0 p-5 sm:p-8 md:p-12 bg-grid-paper relative flex flex-col items-center justify-start">
-
-                {/* Сгиб разворота — тень слева */}
-                <div className="hidden md:block absolute top-0 bottom-0 left-0 w-10 bg-gradient-to-r from-black/15 to-transparent pointer-events-none" />
-
-                <div className="relative z-10 w-full max-w-[280px] sm:max-w-[360px] md:max-w-[460px] bg-white shadow-2xl flex items-center justify-center mb-2 rotate-2 p-1 border-2 border-gray-300 hover:rotate-0 transition-transform duration-300 mt-6 md:mt-10">
-
-                  {/* Голубая лента сверху журнала */}
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-7 bg-[#7fd4e8]/85 -rotate-2 shadow-sm" />
-
-                  <img
-                    src="/magazine-cover.jpg"
-                    alt="Magazine Cover"
-                    className="w-full h-auto object-cover"
-                  />
-
-                </div>
-
-                <p className="relative z-10 font-neucha italic text-xl text-[#6b5d3f] self-start ml-2 -rotate-2 mb-6">
-                  первый тираж
-                </p>
-
-                <div className="relative z-10 bg-yellow-200 p-4 w-full max-w-xs font-bold text-center border-2 border-black -rotate-1 text-sm shadow-[3px_3px_0px_#000] self-end mr-2 mt-auto">
-                  «Каждый номер печатается в одном экземпляре — второго такого не будет»
-                </div>
-
+              <div className="about-page about-right">
+                <figure className="about-cover">
+                  <img src="/magazine-cover.jpg" alt="Обложка журнала" />
+                  <figcaption>первый тираж</figcaption>
+                </figure>
+                <blockquote className="about-quote">«Каждый номер печатается в одном экземпляре — второго такого не будет»</blockquote>
               </div>
             </div>
-
-            {/* Розовый баннер под разворотом — как в референсе */}
-            <div className="mt-8 md:mt-10 flex justify-center px-2">
-              <div className="bg-kiosk-pink text-white font-montserrat italic font-black text-lg sm:text-xl md:text-2xl uppercase text-center leading-snug px-6 sm:px-10 py-4 sm:py-5 max-w-2xl border-2 border-black shadow-[8px_8px_0px_rgba(0,0,0,0.35)] -rotate-1">
-                Не лента, не сторис, не скриншот — а журнал, который можно поставить на полку
-              </div>
-            </div>
+            <div className="about-banner">Не лента, не сторис, не скриншот — а журнал, который можно поставить на полку</div>
           </section>
-
-          <Garland variant="stars" />
 
           {/* 3. ЧТО ВНУТРИ ЖУРНАЛА */}
-          <section id="inside">
-
-            <h2 data-text="Что внутри журнала" className="text-center text-3xl sm:text-4xl md:text-5xl font-unbounded italic font-black text-outline-pink mb-2 uppercase tracking-tight">
-              Что внутри журнала
-            </h2>
-
-            <p className="text-center text-kiosk-cyan font-open-sans italic font-normal subtitle-shadow text-lg md:text-2xl mb-6 md:mb-8">
-              Открываешь назад — и начинается диалог…
-            </p>
-
-            <div className="bg-grid-paper p-4 sm:p-6 md:p-8 rounded-lg shadow-2xl relative border-4 border-[#e5dec5]">
-
-              <div className="absolute -top-4 left-5 sm:left-10 w-24 h-8 bg-cyan-400/80 rotate-[-5deg] shadow-sm z-10" />
-              <div className="absolute -top-4 right-5 sm:right-20 w-20 h-8 bg-yellow-400/80 rotate-[3deg] shadow-sm z-10" />
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-10 md:gap-y-12">
-
-                {[
-                  {
-                    q: "А как выглядит журнал?",
-                    title: "ОБЛОЖКА",
-                    badge: "СТР. 1",
-                    text: "Фото человека, его имя и номер выпуска — как в том самом журнале из детства.",
-                    first: true,
-                  },
-                  {
-                    q: "А что-то кроме фото?",
-                    title: "ИГРЫ И ТЕСТЫ",
-                    badge: "СТР. 6–7",
-                    text: "Да-да, те самые игры и тесты, которые так интересно было решать на переменах или после уроков.",
-                  },
-                  {
-                    q: "А комиксы есть? Без них не считается!",
-                    title: "КОМИКС",
-                    badge: "СТР. 8–9",
-                    text: "Целый разворот комикса, где во главе всего — ваша история: как вы познакомились или что было потом.",
-                  },
-                  {
-                    q: "А что-то кроме журнала?",
-                    title: "Подарок и наклейки",
-                    badge: "СТР. 12",
-                    text: "Лист наклеек — их можно оторвать и приклеить на тетрадь. А также секретная игрушка прямиком из детства",
-                    last: true,
-                  },
-                ].map((pair, i) => (
-                  <div key={i} className="flex flex-col relative mt-4">
-
-                    {/* Вопрос — поверх карточки, чтобы диалог читался */}
-                    <div className="relative z-30">
-                      {pair.first && (
-                        <span className="absolute -left-4 -top-5 bg-kiosk-pink text-white text-[10px] font-black px-2 py-0.5 border border-black -rotate-6 shadow-[2px_2px_0px_#000] z-20">
-                          читай вслух!
-                        </span>
-                      )}
-                      {/* Голубой вопрос — во всю ширину колонки, ровно */}
-                      <div className="bubble-cyan px-4 py-2 font-montserrat italic font-bold text-sm md:text-base w-full">
-                        {pair.q}
-                      </div>
-                    </div>
-
-                    {/* Жёлтая карточка ответа — ровно, хвост по центру */}
-                    <div className="answer-card p-5 mt-2 ml-4 w-[95%] relative">
-                      <div className={`absolute -right-3 -top-3 w-11 h-11 bg-kiosk-pink rounded-full border-2 border-black flex items-center justify-center font-unbounded text-white text-[8px] font-black text-center leading-tight ${i % 2 === 0 ? "rotate-12" : "-rotate-12"}`}>
-                        {pair.badge}
-                      </div>
-
-                      <div className="w-full max-w-[280px] mb-1">
-                        <svg viewBox="0 0 300 44" className="block w-full h-auto" aria-hidden="true">
-                          <text
-                            x="150"
-                            y="33"
-                            textAnchor="middle"
-                            className="font-unbounded"
-                            style={{
-                              fontSize: pair.title.length > 16 ? 18 : pair.title.length > 12 ? 21 : 25,
-                              fontWeight: 900,
-                              fontStyle: "italic",
-                              textTransform: "uppercase",
-                              fill: "#ffffff",
-                              stroke: "#ff007f",
-                              strokeWidth: 7,
-                              paintOrder: "stroke",
-                              filter: "drop-shadow(3px 3px 0px rgba(0, 0, 0, 0.9))",
-                            }}
-                          >
-                            {pair.title}
-                          </text>
-                        </svg>
-                      </div>
-
-                      <p className="text-sm font-medium">
-                        {pair.text}
-                      </p>
-
-                      {pair.last && (
-                        <div className="bg-[#ffe600] border-2 border-black px-3 py-1 text-xs font-black inline-block absolute -bottom-9 right-2 -rotate-2 shadow-[2px_2px_0px_#000]">
-                          продолжение на стр. 12
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                ))}
-
-              </div>
-
-              <div className="mt-8 md:mt-10 flex flex-col md:flex-row items-center justify-center gap-6 border-t-2 border-dashed border-gray-400 pt-8">
-
-                <p
-                  data-text="Хватит читать — пора делать свой номер!"
-                  className="text-outline-yellow font-montserrat italic font-black text-xl sm:text-2xl md:text-3xl text-center uppercase inline-block -skew-x-[10deg]"
-                >
-                  Хватит читать — пора делать свой номер!
-                </p>
-
-                <a
-                  href="#form"
-                  className="bg-kiosk-pink text-white font-montserrat italic font-black text-base px-6 py-3 rounded-full border-2 border-black shadow-[3px_3px_0px_#000] hover:translate-y-1 hover:shadow-none transition-all uppercase text-center"
-                >
-                  Заполнить анкету
-                </a>
-
-              </div>
-            </div>
-          </section>
-
-          <Garland variant="hearts" />
-
-          {/* 4. КАК ЗАКАЗАТЬ — белые карточки-стикеры, свои границы и отступы */}
-          <section id="how" className="relative">
-
-            <h2 data-text="Как заказать свой номер?" className="text-center text-3xl sm:text-4xl md:text-5xl font-unbounded italic font-black text-outline-cyan mb-12 md:mb-16 uppercase">
-              Как заказать свой номер?
-            </h2>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-
-              {[
-                {
-                  num: 1,
-                  title: "ВЫБЕРИ ГЕРОЯ",
-                  text: "Подумай, какие цветы нравятся герою или твоей второй половинке. Главное — чтобы герой был твой.",
-                  time: "1 мин",
-                },
-                {
-                  num: 2,
-                  title: "РАССКАЖИ О НЁМ",
-                  text: "Заполни анкету: расскажи о герое и загрузи фотографии — чем больше, тем лучше.",
-                  time: "10 мин",
-                },
-                {
-                  num: 3,
-                  title: "МЫ ДЕЛАЕМ НОМЕР",
-                  text: "Пишем тексты, рисуем комикс, собираем обложку и отправляем номер в печать.",
-                  time: "5 дней",
-                },
-                {
-                  num: 4,
-                  title: "ЗАБИРАЙ И ДАРИ",
-                  text: "Через 7 дней номер готов — забирай и подари: эмоций на весь год.",
-                  time: "",
-                },
-              ].map((step) => (
-                <div
-                  key={step.num}
-                  className="bg-white text-black p-6 pt-10 relative shadow-[0_12px_30px_rgba(0,0,0,0.4)]"
-                >
-
-                  <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 bg-kiosk-pink text-white rounded-full flex items-center justify-center font-montserrat font-black text-xl border-[3px] border-white shadow-md">
-                    {step.num}
-                  </div>
-
-                  {step.time && (
-                    <div className="absolute top-3 right-3 bg-kiosk-cyan border-2 border-black px-2 py-0.5 text-[10px] font-black">
-                      {step.time}
-                    </div>
-                  )}
-
-                  <h3 className="font-montserrat italic font-black text-lg mb-2 text-center">
-                    {step.title}
-                  </h3>
-
-                  <p className="text-sm font-medium text-center">
-                    {step.text}
-                  </p>
-
-                </div>
-              ))}
-
-            </div>
-
-            {/* Подпись и кнопка — как в образце */}
-            <div className="mt-14 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8">
-              <p className="font-open-sans italic font-normal subtitle-shadow text-base md:text-lg text-white/85 text-center">
-                Осталось узнать немного — просто ответь на вопросы анкеты
-              </p>
-              <a
-                href="#form"
-                className="bg-kiosk-pink text-white font-unbounded font-bold text-base px-8 py-3 rounded-full border-2 border-white shadow-[3px_3px_0px_#000] uppercase"
-              >
-                Начать анкету
-              </a>
-            </div>
-          </section>
-
-          <Garland variant="beads" />
-
-          {/* 5. ЦЕНА */}
-          <section id="price">
-
-            <h2 data-text="Цена" className="text-center text-3xl sm:text-4xl md:text-5xl font-unbounded italic font-black text-outline-cyan mb-3 uppercase">
-              Цена
-            </h2>
-
-            <p className="text-center text-kiosk-cyan font-open-sans italic font-normal subtitle-shadow text-lg md:text-2xl mb-10 md:mb-12">
-              От чего зависит
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-              {/* КЛАССИК */}
-              <div className="bg-[#f8c8dc] text-[#3a1524] p-6 sm:p-8 rounded-[2rem] flex flex-col h-full border-4 border-[#e59fb6] relative overflow-hidden">
-
-                <img
-                  src="/magazine-cover.jpg"
-                  alt="Пример журнала Классик"
-                  className="hidden sm:block absolute -right-6 -bottom-10 w-40 lg:w-44 rotate-[8deg] border-4 border-white shadow-[0_10px_25px_rgba(0,0,0,0.3)] pointer-events-none"
-                />
-
-                <div className="relative z-10 flex flex-col h-full sm:max-w-[62%]">
-                  <h3 className="font-montserrat font-bold text-2xl mb-2 uppercase">
-                    КЛАССИК
-                  </h3>
-
-                  <p className="text-sm font-medium mb-6">
-                    Для любого повода: выпускной, 8 марта, 23 февраля, просто порадовать. В главной роли — человек и его увлечения.
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    <span className="bg-white px-3 py-1 rounded-full text-xs font-bold border border-[#e59fb6]">
-                      24–40 фото
-                    </span>
-
-                    <span className="bg-white px-3 py-1 rounded-full text-xs font-bold border border-[#e59fb6]">
-                      12 разворотов
-                    </span>
-                  </div>
-
-                  <p className="font-montserrat font-black text-3xl mb-1 mt-auto">
-                    от 3 000 руб.
-                  </p>
-
-                  <p className="text-xs font-bold uppercase tracking-wide opacity-70 mb-5">
-                    В стоимость сразу входит печать
-                  </p>
-
-                  <a
-                    href="#form"
-                    className="w-max bg-white text-black font-montserrat italic font-black text-sm uppercase px-6 py-2.5 rounded-full border-2 border-black shadow-[3px_3px_0px_#000] hover:translate-y-0.5 hover:shadow-none transition-all"
-                  >
-                    Выбрать
-                  </a>
-                </div>
-
-              </div>
-
-              {/* ДЕНЬ РОЖДЕНИЯ */}
-              <div className="bg-[#c0e8f9] text-[#1a3a4c] p-6 sm:p-8 rounded-[2rem] flex flex-col h-full border-4 border-[#8ad1ed] relative overflow-hidden">
-
-                <img
-                  src="/magazine2.png"
-                  alt="Пример журнала Happy Birthday"
-                  className="hidden sm:block absolute -right-6 -bottom-10 w-40 lg:w-44 -rotate-[8deg] border-4 border-white shadow-[0_10px_25px_rgba(0,0,0,0.3)] pointer-events-none"
-                />
-
-                <div className="absolute top-4 right-4 z-20 bg-orange-400 text-white text-xs font-bold px-3 py-1 rounded-full border-2 border-white">
-                  Хит
-                </div>
-
-                <div className="relative z-10 flex flex-col h-full sm:max-w-[62%]">
-                  <h3 className="font-montserrat font-bold text-2xl mb-2 uppercase">
-                    HAPPY BIRTHDAY
-                  </h3>
-
-                  <p className="text-sm font-medium mb-6">
-                    Праздничная версия с поздравлением. Страница с тёплыми пожеланиями от близких, много совместных фотографий.
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    <span className="bg-white px-3 py-1 rounded-full text-xs font-bold border border-[#8ad1ed]">
-                      Больше фото
-                    </span>
-
-                    <span className="bg-white px-3 py-1 rounded-full text-xs font-bold border border-[#8ad1ed]">
-                      20 разворотов
-                    </span>
-                  </div>
-
-                  <p className="font-montserrat font-black text-3xl mb-1 mt-auto">
-                    от 3 000 руб.
-                  </p>
-
-                  <p className="text-xs font-bold uppercase tracking-wide opacity-70 mb-5">
-                    В стоимость сразу входит печать
-                  </p>
-
-                  <a
-                    href="#form"
-                    className="w-max bg-white text-black font-montserrat italic font-black text-sm uppercase px-6 py-2.5 rounded-full border-2 border-black shadow-[3px_3px_0px_#000] hover:translate-y-0.5 hover:shadow-none transition-all"
-                  >
-                    Выбрать
-                  </a>
-                </div>
-
-              </div>
-
-              {/* TO MY LOVE */}
-              <div className="bg-[#f9d8b6] text-[#4a2c16] p-6 sm:p-8 rounded-[2rem] flex flex-col h-full border-4 border-[#eab582] relative overflow-hidden">
-
-                <img
-                  src="/magazine3.jpg"
-                  alt="Пример журнала To My Love"
-                  className="hidden sm:block absolute -right-6 -bottom-10 w-40 lg:w-44 rotate-[8deg] border-4 border-white shadow-[0_10px_25px_rgba(0,0,0,0.3)] pointer-events-none"
-                />
-
-                <div className="relative z-10 flex flex-col h-full sm:max-w-[62%]">
-                  <h3 className="font-montserrat font-bold text-2xl mb-2 uppercase">
-                    TO MY LOVE
-                  </h3>
-
-                  <p className="text-sm font-medium mb-6">
-                    Для второй половинки. Отдельная страница с романтичной запиской, гороскоп совместимости и много совместных фото.
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    <span className="bg-white px-3 py-1 rounded-full text-xs font-bold border border-[#eab582]">
-                      99–150 фото
-                    </span>
-
-                    <span className="bg-white px-3 py-1 rounded-full text-xs font-bold border border-[#eab582]">
-                      30 разворотов
-                    </span>
-                  </div>
-
-                  <p className="font-montserrat font-black text-3xl mb-1 mt-auto">
-                    от 3 000 руб.
-                  </p>
-
-                  <p className="text-xs font-bold uppercase tracking-wide opacity-70 mb-5">
-                    В стоимость сразу входит печать
-                  </p>
-
-                  <a
-                    href="#form"
-                    className="w-max bg-white text-black font-montserrat italic font-black text-sm uppercase px-6 py-2.5 rounded-full border-2 border-black shadow-[3px_3px_0px_#000] hover:translate-y-0.5 hover:shadow-none transition-all"
-                  >
-                    Выбрать
-                  </a>
-                </div>
-
-              </div>
-
-            </div>
-
-            {/* ДОПОЛНИТЕЛЬНО */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
-
-              <div className="bg-paper text-black p-5 sm:p-6 border-2 border-black shadow-[4px_4px_0px_#00e5ff]">
-                <h4 className="font-montserrat italic font-black text-lg mb-1 uppercase">
-                  ДОСТАВКА — 500–1000 руб.
-                </h4>
-                <p className="text-sm font-medium">
-                  Отправляем СДЭКом и ОЗОН-доставкой по всей России. Оплачивается отдельно.
-                </p>
-              </div>
-
-              <div className="bg-paper text-black p-5 sm:p-6 border-2 border-black shadow-[4px_4px_0px_#ffe600]">
-                <h4 className="font-montserrat italic font-black text-lg mb-1 uppercase">
-                  СЕКРЕТНЫЙ ПОДАРОК
-                </h4>
-                <p className="text-sm font-medium">
-                  Игрушка или предмет из нашего детства в тему выпуска — как тогда, из киоска.
-                </p>
-              </div>
-
-            </div>
-          </section>
-
-          <Garland variant="neon" />
-
-          {/* 6. ВЫПУСКИ */}
-          <section id="issues">
-
-            <h2 data-text="Наши выпуски" className="text-center text-3xl sm:text-4xl md:text-5xl font-unbounded italic font-black text-outline-pink mb-3 uppercase">
-              Наши выпуски
-            </h2>
-
-            <p className="text-center text-kiosk-cyan font-open-sans italic font-normal subtitle-shadow text-lg md:text-2xl mb-10 md:mb-12 max-w-md mx-auto">
-              Четыре номера, четыре человека, четыре повода плакать от нежности
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-
-              {[
-                {
-                  num: "№ 01",
-                  month: "март",
-                  color: "bg-kiosk-pink text-white",
-                  star: "rotate-6",
-                  cardRotate: "sm:-rotate-1",
-                  image: "/issue-1.jpg",
-                  chips: [
-                    { text: "ТЕСТ: МЫ НА ЛЕТО?", color: "bg-kiosk-cyan text-black" },
-                    { text: "КОМИКС: ТА САМАЯ ВСТРЕЧА", color: "bg-[#2a1245] text-white" },
-                    { text: "12 ФАКТОВ О НЕЙ", color: "bg-kiosk-yellow text-black" },
-                  ],
-                  description: (
-                    <>
-                      <strong className="text-kiosk-pink">Выпуск про подругу.</strong> От подруги-подруги: «спасала на каждой второй странице».
-                    </>
-                  ),
-                },
-                {
-                  num: "№ 02",
-                  month: "апрель",
-                  color: "bg-kiosk-cyan text-black",
-                  star: "-rotate-6",
-                  cardRotate: "sm:rotate-1",
-                  image: "/issue-2.jpg",
-                  chips: [
-                    { text: "ОН И ЕГО ПЛЕЙЛИСТ", color: "bg-kiosk-pink text-white" },
-                    { text: "НАША ХРОНОЛОГИЯ", color: "bg-[#2a1245] text-white" },
-                    { text: "ШУТКА НА ПОЛЯХ", color: "bg-kiosk-cyan text-black" },
-                  ],
-                  description: (
-                    <>
-                      <strong className="text-kiosk-pink">Выпуск про парня.</strong> Два экземпляра: один — ему, второй — «на память».
-                    </>
-                  ),
-                },
-                {
-                  num: "№ 03",
-                  month: "май",
-                  color: "bg-kiosk-yellow text-black",
-                  star: "rotate-6",
-                  cardRotate: "sm:-rotate-1",
-                  image: "/issue-3.jpg",
-                  chips: [
-                    { text: "РЕЦЕПТ ЕЁ ПИРОГА", color: "bg-kiosk-yellow text-black" },
-                    { text: "ПИСЬМО ДОЧЕРИ", color: "bg-[#2a1245] text-white" },
-                    { text: "НАКЛЕЙКИ В ПОДАРОК", color: "bg-kiosk-pink text-white" },
-                  ],
-                  description: (
-                    <>
-                      <strong className="text-kiosk-pink">Выпуск про маму.</strong> Подарок на 8 Марта, который она поставила на самую верхнюю полку.
-                    </>
-                  ),
-                },
-                {
-                  num: "№ 04",
-                  month: "июнь",
-                  color: "bg-kiosk-pink text-white",
-                  star: "-rotate-6",
-                  cardRotate: "sm:rotate-1",
-                  image: "/issue-4.jpg",
-                  chips: [
-                    { text: "ДУЭТ ГОДА", color: "bg-kiosk-cyan text-black" },
-                    { text: "МЕМЫ НА РАЗВОРОТЕ", color: "bg-[#2a1245] text-white" },
-                    { text: "ЧТО БУДЕТ ДАЛЬШЕ", color: "bg-kiosk-yellow text-black" },
-                  ],
-                  description: (
-                    <>
-                      <strong className="text-kiosk-pink">Выпуск на двоих.</strong> Один номер, две обложки: переворачиваешь — другой герой.
-                    </>
-                  ),
-                },
-              ].map((issue, i) => (
-                <div key={i} className={`flex flex-col min-w-0 ${issue.cardRotate} transition-transform hover:rotate-0`}>
-                  <div className="bg-white border-2 border-black shadow-[5px_5px_0px_#ff007f] relative">
-
-                    {/* Шапка журнала */}
-                    <div className={`${issue.color} border-b-2 border-black px-3 py-1.5 flex items-center justify-between`}>
-                      <span className="font-montserrat italic font-black text-lg">КИОСК</span>
-                      <span className="text-[10px] font-bold uppercase tracking-widest">{issue.month}</span>
-                    </div>
-
-                    {/* Звёздочка с номером */}
-                    <div className={`starburst-sm absolute -top-4 -right-3 ${issue.star} z-10`}>
-                      {issue.num}
-                    </div>
-
-                    {/* Фото журнала — во всю ширину карточки */}
-                    <div className="aspect-[3/5] overflow-hidden group">
-                      <img
-                        src={issue.image}
-                        alt={`Выпуск ${issue.num} — ${issue.month}`}
-                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
-                      />
-                    </div>
-
-                    {/* Чипы с содержимым */}
-                    <div className="px-2 pt-2 space-y-1.5">
-                      {issue.chips.map((chip, j) => (
-                        <div key={j} className={`${chip.color} border-2 border-black px-2 py-1 text-[11px] font-montserrat font-black uppercase leading-tight text-center`}>
-                          {chip.text}
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Описание */}
-                    <p className="px-3 py-3 text-[13px] font-medium text-black leading-snug">
-                      {issue.description}
-                    </p>
-
-                  </div>
-                </div>
-              ))}
-
-            </div>
-          </section>
-
-          <Garland variant="sparkles" />
+          <section id="issues" className="design-section"><h2>Форматы выпуска</h2><p className="section-sub">Три обложки — три повода. Найди тот формат, который подходит.</p><div className="formats-grid">{[["Classic","Журнал для любого повода","/issue-1.jpg"],["Happy birthday","Праздничная версия с поздравлениями","/issue-2.jpg"],["To my love","Для второй половинки","/issue-3.jpg"]].map(([title,desc,img])=><article key={title}><img src={img} alt={title}/><h4>{title}</h4><p>{desc}</p><a href="#form">Собрать свой номер →</a></article>)}</div></section>
+
+<section id="inside" className="design-section"><h2>Что внутри номера</h2><p className="section-sub">Целый персональный подарок, в котором каждая деталь — про твоего человека</p><h3>Персональный журнал</h3><div className="paper-grid">{[["Обложка","Твой человек — на обложке настоящего журнала"],["Маленький мир героя","Места, еда, хобби и любимые вещи"],["Игры и тесты","Тесты с баллами и стрелочками"],["Мир ассоциаций","Музыка, кино, стиль и личные вещи"],["Комикс по вашей истории","Ваша история в формате зарисовок"],["Игры","Раскраски, кроссворды и лабиринты"],["Интервью","Шесть вопросов герою"],["Пожелания","Тёплые слова и памятные фотографии"]].map(([title,desc],i)=><article key={title}><b className="number">{String(i+1).padStart(2,"0")}</b><h4>{title}</h4><p>{desc}</p></article>)}</div><div className="gift-box"><h3>Подарочный комплект</h3><p>Вместе с журналом ты получишь целый набор приятностей!</p><strong>ПОСТЕР + НАКЛЕЙКИ + ПОДАРОЧНАЯ УПАКОВКА + СЕКРЕТНАЯ ИГРУШКА (+300 ₽)</strong></div></section>
+
+<section id="price" className="price-section">
+  <h2 className="price-heading">
+    ЦЕНА — ОТ ЧЕГО ЗАВИСИТ
+  </h2>
+
+  <p className="price-subtitle">
+    Без секретов. Ну, почти!
+  </p>
+
+  <div className="price-dialog">
+
+    <div className="dialog-message customer">
+      Привет! Сколько стоит свой журнал?
+    </div>
+
+    <div className="dialog-message kiosk">
+      <h3>ЖУРНАЛ <span>3 000 ₽</span></h3>
+      <p>
+        Твой персональный номер: обложка, комикс,
+        тесты, игры и пожелания.
+        Печать уже включена!
+      </p>
+    </div>
+
+    <div className="dialog-message customer">
+      А доставка? 📦
+    </div>
+
+    <div className="dialog-message kiosk">
+      <h3>ДОСТАВКА <span>500–1 000 ₽</span></h3>
+      <p>
+        Отправляем СДЭКом и Ozon по всей России —
+        до двери или пункта выдачи.
+      </p>
+    </div>
+
+    <div className="dialog-message customer">
+      А можно добавить что-нибудь особенное?
+    </div>
+
+    <div className="dialog-message kiosk secret">
+      <h3>
+        СЕКРЕТНЫЙ ПОДАРОК <span>+300 ₽</span>
+      </h3>
+      <p>
+        Игрушка или предмет из нашего детства
+        в тему выпуска. Что именно — сюрприз!
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section id="how" className="design-section"><h2>Как заказать свой номер</h2><p className="section-sub">Пять шагов — и твой человек попадает на обложку</p><div className="steps-grid">{[["Выбери повод","Classic / Happy birthday / To my love"],["Заполни анкету","Всего 11 страниц вопросов и фотографии"],["Создание номера","Редакция создаёт тексты, комикс, тесты и дизайн"],["Доставка","СДЭКом или Ozon"],["Забирай и дари","Вручай номер и создавай воспоминания"]].map(([title,desc],i)=><article key={title}><b className="number">{i+1}</b><h4>{title}</h4><p>{desc}</p></article>)}</div><a className="design-button" href="#form">Начать анкету</a></section>
 
           {/* 7. АНКЕТА */}
           <section id="form" className="pt-6 md:pt-10">
@@ -971,7 +459,7 @@ export default function Home() {
               </h2>
 
               <p className="text-white/70 text-lg sm:text-xl font-open-sans italic font-normal subtitle-shadow">
-                Пять коротких шагов — и у редакции появляется весь материал
+                Одиннадцать страниц анкеты — и у редакции появляется весь материал
               </p>
 
             </div>
@@ -987,13 +475,10 @@ export default function Home() {
         </div>
       </div>
 
-      {/* РАЗДЕЛИТЕЛЬ ИЗ ЛАМПОЧЕК */}
-      <div className="dots-divider" aria-hidden="true" />
-
       {/* 8. ФУТЕР */}
       <footer className="border-t-2 border-white/10 py-12 md:py-16 px-5 sm:px-6">
 
-        <div className="max-w-[1400px] mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 md:gap-12">
+        <div className="kiosk-footer-content mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 md:gap-12">
 
           <div>
 
@@ -1032,7 +517,7 @@ export default function Home() {
               </li>
               <li>
                 <a href="#how" className="uppercase hover:underline">Как заказать</a>
-                <span className="block text-xs text-kiosk-cyan not-italic font-medium mt-0.5">4 простых шага</span>
+                <span className="block text-xs text-kiosk-cyan not-italic font-medium mt-0.5">5 простых шагов</span>
               </li>
               <li>
                 <a href="#issues" className="uppercase hover:underline">Выпуски</a>

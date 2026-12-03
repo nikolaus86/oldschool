@@ -9,9 +9,9 @@ interface Props {
   loading: boolean;
 }
 
-const TOTAL_STEPS = 5;
+const TOTAL_STEPS = 11;
 
-const STEP_NAMES = ["ГЕРОЙ", "ЛИЧНОСТЬ", "ПОРТРЕТ", "РАЗВЛЕЧЕНИЯ", "ФИНАЛ"];
+const STEP_NAMES = ["ФОРМАТ","ОБЛОЖКА","ВСЕЛЕННАЯ","ЛИЧНОСТЬ","ПОРТРЕТ","ТЕСТЫ","ОБРАЗЫ","КОМИКС","ИГРЫ","ИНТЕРВЬЮ","ПОЖЕЛАНИЯ"];
 
 const REMAINING = ["ОСТАЛОСЬ 4 ШАГА", "ОСТАЛОСЬ 3 ШАГА", "ОСТАЛОСЬ 2 ШАГА", "ОСТАЛСЯ 1 ШАГ"];
 
@@ -88,7 +88,7 @@ export default function MagazineForm({ initialParams, onGenerate, loading }: Pro
   };
 
   const addPhotos = async (
-    key: "heroPhoto" | "extraPhotos" | "portraitPhotos" | "memoryPhotos",
+    key: "heroPhoto" | "extraPhotos" | "portraitPhotos" | "memoryPhotos" | "associationPhotos" | "stylePhotos" | "storyPhotos",
     files: FileList | null
   ) => {
     if (!files || !files.length) return;
@@ -112,7 +112,7 @@ export default function MagazineForm({ initialParams, onGenerate, loading }: Pro
     });
   };
 
-  const removePhoto = (key: "extraPhotos" | "portraitPhotos" | "memoryPhotos", index: number) => {
+  const removePhoto = (key: "extraPhotos" | "portraitPhotos" | "memoryPhotos" | "associationPhotos" | "stylePhotos" | "storyPhotos", index: number) => {
     setParams(prev => {
       const arr = (prev[key] as string[]) || [];
       return { ...prev, [key]: arr.filter((_, i) => i !== index) };
@@ -167,359 +167,22 @@ export default function MagazineForm({ initialParams, onGenerate, loading }: Pro
     </div>
   );
 
-  return (
-    <div className="w-full bg-grid-paper text-black p-6 md:p-12 shadow-[12px_12px_0px_#000] border-2 border-gray-400 relative">
-      {/* Скотч */}
-      <div className="absolute -top-5 left-10 w-32 h-10 bg-[#00e5ff] rotate-[-4deg] shadow-sm z-10 opacity-90" />
-      <div className="absolute -top-5 right-16 w-24 h-10 bg-[#ffe600] rotate-[5deg] shadow-sm z-10 opacity-90" />
-
-      {/* АНИМИРОВАННЫЙ ПРОГРЕСС-БАР */}
-      <div className="mb-10 mt-4">
-        <div className="border-2 border-black rounded-full h-8 relative bg-white/90 overflow-hidden shadow-[inset_0_2px_4px_rgba(0,0,0,0.3)]">
-
-          {/* Заполненная часть, которая плавно растет */}
-          <div
-            className="absolute top-0 left-0 h-full transition-all duration-700 ease-out overflow-hidden rounded-r-full"
-            style={{ width: `${(step / TOTAL_STEPS) * 100}%` }}
-          >
-            {/* Бегущие полоски */}
-            <div className="absolute inset-0 progress-stripes" />
-
-            {/* Пробегающий глянцевый блик */}
-            <div className="absolute inset-0 overflow-hidden">
-              <div className="progress-shimmer absolute top-0 left-0 w-1/3 h-full bg-gradient-to-r from-transparent via-white/80 to-transparent" />
-            </div>
-
-            {/* Верхний объемный блик (стеклянный эффект) */}
-            <div className="absolute top-0 left-0 right-0 h-1/2 bg-white/40 rounded-full" />
-          </div>
-
-          {/* Деления между шагами */}
-          {[1, 2, 3, 4].map((i) => (
-            <div
-              key={i}
-              className="absolute top-0 h-full w-0.5 bg-black/20 z-10"
-              style={{ left: `${(i / TOTAL_STEPS) * 100}%` }}
-            />
-          ))}
-
-          {/* Текст шага */}
-          <p className="absolute inset-0 text-center text-[11px] md:text-sm font-black leading-7 z-20 uppercase text-black tracking-widest drop-shadow-[0_1px_0_rgba(255,255,255,0.9)]">
-            ШАГ {step} ИЗ {TOTAL_STEPS} — {STEP_NAMES[step - 1]}
-          </p>
-        </div>
-      </div>
-
-      <form onSubmit={handleSubmit} className="space-y-8 font-inter text-black">
-
-        {/* ШАГ 1: ГЕРОЙ */}
-        {step === 1 && (
-          <div className="animate-fade-in space-y-6">
-            <h2 className="text-2xl md:text-3xl font-montserrat italic font-black uppercase">
-              Кто попадёт на обложку?
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-bold uppercase mb-1">Имя героя</label>
-                <input type="text" value={params.heroName || ""} onChange={(e) => update("heroName", e.target.value)} className="w-full px-3 py-2 bg-white/50 border-2 border-dashed border-gray-400 rounded focus:outline-none focus:border-kiosk-pink focus:bg-white" placeholder="Например, Саша" />
-              </div>
-              <div>
-                <label className="block text-xs font-bold uppercase mb-1">
-                  Как к нему обращаешься <span className="normal-case text-gray-500 font-medium">(если хочешь)</span>
-                </label>
-                <input type="text" value={params.pseudonym || ""} onChange={(e) => update("pseudonym", e.target.value)} className="w-full px-3 py-2 bg-white/50 border-2 border-dashed border-gray-400 rounded focus:outline-none focus:border-kiosk-pink focus:bg-white" placeholder="Сашок, Сашуль, любимый..." />
-              </div>
-              <div>
-                <label className="block text-xs font-bold uppercase mb-1">Кто он тебе?</label>
-                <select value={params.relation || ""} onChange={(e) => update("relation", e.target.value)} className="w-full px-3 py-2 bg-white/50 border-2 border-dashed border-gray-400 rounded focus:outline-none focus:border-kiosk-pink focus:bg-white">
-                  <option value="">Выбери из списка</option>
-                  {RELATIONS.map(r => <option key={r} value={r}>{r}</option>)}
-                </select>
-              </div>
-              <div>
-                <label className="block text-xs font-bold uppercase mb-1">Дата рождения</label>
-                <input type="text" value={params.heroBirthdate || ""} onChange={(e) => update("heroBirthdate", e.target.value)} className="w-full px-3 py-2 bg-white/50 border-2 border-dashed border-gray-400 rounded focus:outline-none focus:border-kiosk-pink focus:bg-white" placeholder="12.05.2000" />
-              </div>
-              <div className="md:col-span-2">
-                <label className="block text-xs font-bold uppercase mb-1">Кто является посланником подарка?</label>
-                <select value={params.giverType || "self"} onChange={(e) => update("giverType", e.target.value)} className="w-full px-3 py-2 bg-white/50 border-2 border-dashed border-gray-400 rounded focus:outline-none focus:border-kiosk-pink focus:bg-white">
-                  <option value="self">Подарок от себя</option>
-                  <option value="friends">Подарок от компании / друзей</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold uppercase mb-2">
-                В какой вселенной должен оказаться герой? <span className="normal-case text-gray-500 font-medium">(до {MAX_UNIVERSES})</span>
-              </label>
-              <div className="bg-white/30 border-2 border-dashed border-gray-300 rounded p-3 space-y-3 max-h-56 overflow-y-auto">
-                <div>
-                  <p className="text-[10px] font-black uppercase text-gray-500 tracking-widest mb-2">Мультвселенные</p>
-                  <div className="flex flex-wrap gap-2">
-                    {CARTOON_UNIVERSES.map(u => (
-                      <button type="button" key={u} onClick={() => toggleArrayItem("universes", u)} className={`px-3 py-1.5 text-xs border-2 border-black font-bold transition ${(params.universes || []).includes(u) ? "bg-kiosk-pink text-white" : "bg-white hover:bg-gray-100"}`}>
-                        {u}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <div>
-                  <p className="text-[10px] font-black uppercase text-gray-500 tracking-widest mb-2">Сериалы</p>
-                  <div className="flex flex-wrap gap-2">
-                    {SERIES_UNIVERSES.map(u => (
-                      <button type="button" key={u} onClick={() => toggleArrayItem("universes", u)} className={`px-3 py-1.5 text-xs border-2 border-black font-bold transition ${(params.universes || []).includes(u) ? "bg-kiosk-pink text-white" : "bg-white hover:bg-gray-100"}`}>
-                        {u}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold uppercase mb-1">Загрузи фото героя (для обложки)</label>
-              <label className="block w-full border-2 border-dashed border-gray-400 p-6 text-center text-sm font-bold text-gray-700 bg-white/40 hover:bg-white/70 cursor-pointer transition">
-                <span className="block text-2xl mb-2">📷</span>
-                {params.heroPhoto ? "Изменить фото героя" : "+ Нажми, чтобы загрузить фотографию"}
-                <input type="file" accept="image/*" className="hidden" onChange={(e) => { addPhotos("heroPhoto", e.target.files); e.currentTarget.value = ""; }} />
-              </label>
-              {params.heroPhoto && <div className="mt-3 relative max-w-xs mx-auto"><img src={params.heroPhoto} alt="Фото героя" className="w-full max-h-72 object-cover border-2 border-black shadow-md" /><button type="button" onClick={() => update("heroPhoto", "")} className="mt-2 px-3 py-1 bg-kiosk-pink text-white border-2 border-black text-xs font-bold">Удалить фото</button></div>}
-            </div>
-
-            <div className="bg-kiosk-cyan/90 border-2 border-black rounded-md px-4 py-3 text-sm font-bold text-black">
-              Подсказка: чем конкретнее ответы, тем смешнее получится номер. Мы всё равно всё перепроверим.
-            </div>
-          </div>
-        )}
-
-        {/* ШАГ 2: ЛИЧНОСТЬ */}
-        {step === 2 && (
-          <div className="animate-fade-in space-y-6">
-            <h2 className="text-2xl md:text-3xl font-montserrat italic font-black uppercase">
-              Личность — какой он на самом деле?
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-bold uppercase mb-1">В каком городе живёт?</label>
-                <input type="text" value={params.city || ""} onChange={(e) => update("city", e.target.value)} className="w-full px-3 py-2 bg-white/50 border-2 border-dashed border-gray-400 rounded focus:outline-none focus:border-kiosk-pink" />
-              </div>
-              <div>
-                <label className="block text-xs font-bold uppercase mb-1">Любимый персонаж или герой</label>
-                <input type="text" value={params.favoriteCharacter || ""} onChange={(e) => update("favoriteCharacter", e.target.value)} className="w-full px-3 py-2 bg-white/50 border-2 border-dashed border-gray-400 rounded focus:outline-none focus:border-kiosk-pink" />
-              </div>
-              <div>
-                <label className="block text-xs font-bold uppercase mb-1">Любимый цвет</label>
-                <input type="text" value={params.favoriteColor || ""} onChange={(e) => update("favoriteColor", e.target.value)} className="w-full px-3 py-2 bg-white/50 border-2 border-dashed border-gray-400 rounded focus:outline-none focus:border-kiosk-pink" />
-              </div>
-              <div>
-                <label className="block text-xs font-bold uppercase mb-1">Любимое животное или питомец</label>
-                <input type="text" value={params.pet || ""} onChange={(e) => update("pet", e.target.value)} className="w-full px-3 py-2 bg-white/50 border-2 border-dashed border-gray-400 rounded focus:outline-none focus:border-kiosk-pink" />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold uppercase mb-1">
-                Что в нём есть такого, чего нет в других? <span className="normal-case text-gray-500 font-medium">(любая мелочь — его особенность)</span>
-              </label>
-              <textarea value={params.uniqueness || ""} onChange={(e) => update("uniqueness", e.target.value)} rows={2} className="w-full px-3 py-2 bg-white/50 border-2 border-dashed border-gray-400 rounded focus:outline-none focus:border-kiosk-pink" />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold uppercase mb-1">Какие 3–5 качеств лучше всего его описывают?</label>
-              <input type="text" value={params.qualities || ""} onChange={(e) => update("qualities", e.target.value)} className="w-full px-3 py-2 bg-white/50 border-2 border-dashed border-gray-400 rounded focus:outline-none focus:border-kiosk-pink" placeholder="весёлая, добрая, красивая" />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold uppercase mb-2">
-                Любимые фото человека / детские фотографии <span className="normal-case text-gray-500 font-medium">(до {MAX_PHOTOS})</span>
-              </label>
-              <PhotoGrid photos={params.extraPhotos || []} onAdd={(files) => addPhotos("extraPhotos", files)} onRemove={(i) => removePhoto("extraPhotos", i)} label="+ Ещё фото" />
-              <p className="text-xs text-gray-500 mt-2 italic">
-                P.s. вспомни привычки, забавные особенности, любимые фразы и маленькие странности — всё то, что делает человека неповторимым.
-              </p>
-            </div>
-          </div>
-        )}
-
-        {/* ШАГ 3: ПОРТРЕТ / ПИСЬМО */}
-        {step === 3 && (
-          <div className="animate-fade-in space-y-6">
-            <h2 className="text-2xl md:text-3xl font-montserrat italic font-black uppercase">
-              Портрет человека или тёплое послание
-            </h2>
-
-            <div>
-              <label className="block text-xs font-bold uppercase mb-2">Выбери один из вариантов наполнения</label>
-              <div className="flex gap-4">
-                <button type="button" onClick={() => update("portraitType", "world")} className={`flex-1 p-3 border-2 border-black font-bold text-sm ${params.portraitType === "world" ? "bg-kiosk-cyan" : "bg-white"}`}>«Маленький мир героя»</button>
-                <button type="button" onClick={() => update("portraitType", "letter")} className={`flex-1 p-3 border-2 border-black font-bold text-sm ${params.portraitType === "letter" ? "bg-kiosk-cyan" : "bg-white"}`}>«Письмо тебе»</button>
-              </div>
-            </div>
-
-            {params.portraitType === "world" ? (
-              <>
-                <p className="text-sm font-bold">Расскажи о маленьких радостях, без которых сложно представить жизнь этого человека:</p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <input type="text" placeholder="Любимая еда и/или напиток" value={params.favoriteFood || ""} onChange={(e) => update("favoriteFood", e.target.value)} className="w-full px-3 py-2 bg-white border-2 border-dashed border-gray-400 rounded focus:outline-none focus:border-kiosk-pink" />
-                  <input type="text" placeholder="Любимое место: страна, город или локация" value={params.favoritePlace || ""} onChange={(e) => update("favoritePlace", e.target.value)} className="w-full px-3 py-2 bg-white border-2 border-dashed border-gray-400 rounded focus:outline-none focus:border-kiosk-pink" />
-                  <input type="text" placeholder="Любимое время года" value={params.favoriteSeason || ""} onChange={(e) => update("favoriteSeason", e.target.value)} className="w-full px-3 py-2 bg-white border-2 border-dashed border-gray-400 rounded focus:outline-none focus:border-kiosk-pink" />
-                  <input type="text" placeholder="Любимое хобби или занятие" value={params.favoriteHobby || ""} onChange={(e) => update("favoriteHobby", e.target.value)} className="w-full px-3 py-2 bg-white border-2 border-dashed border-gray-400 rounded focus:outline-none focus:border-kiosk-pink" />
-                </div>
-              </>
-            ) : (
-              <>
-                <p className="text-sm font-bold">
-                  Напиши те слова, которые давно хотел сказать этому человеку. Не пожелания, а личные слова в формате письма — за что ты ценишь человека и что хочешь сказать от всего сердца:
-                </p>
-                <textarea placeholder="Напиши слова, которые давно хотел сказать..." rows={4} value={params.personalLetter || ""} onChange={(e) => update("personalLetter", e.target.value)} className="w-full px-3 py-2 bg-white border-2 border-dashed border-gray-400 rounded focus:outline-none focus:border-kiosk-pink" />
-              </>
-            )}
-
-            <div>
-              <label className="block text-xs font-bold uppercase mb-2">
-                Прикрепляй больше фото! <span className="normal-case text-gray-500 font-medium">(до {MAX_PHOTOS})</span>
-              </label>
-              <PhotoGrid photos={params.portraitPhotos || []} onAdd={(files) => addPhotos("portraitPhotos", files)} onRemove={(i) => removePhoto("portraitPhotos", i)} label="+ Ещё фото" />
-            </div>
-          </div>
-        )}
-
-        {/* ШАГ 4: ТЕСТЫ, ИГРЫ, КОМИКС */}
-        {step === 4 && (
-          <div className="animate-fade-in space-y-6">
-            <h2 className="text-2xl md:text-3xl font-montserrat italic font-black uppercase">
-              Любимое занятие детства — тесты и игры!
-            </h2>
-
-            <div>
-              <label className="block text-xs font-bold uppercase mb-2">Какой тест делаем?</label>
-              <div className="flex gap-4 mb-3">
-                <button type="button" onClick={() => update("testType", "points")} className={`flex-1 p-3 border-2 border-black font-bold text-sm ${params.testType === "points" ? "bg-kiosk-yellow" : "bg-white"}`}>Тест с баллами</button>
-                <button type="button" onClick={() => update("testType", "arrows")} className={`flex-1 p-3 border-2 border-black font-bold text-sm ${params.testType === "arrows" ? "bg-kiosk-yellow" : "bg-white"}`}>Тест «стрелочки»</button>
-              </div>
-              <input type="text" value={params.testTopic || ""} onChange={(e) => update("testTopic", e.target.value)} className="w-full px-3 py-2 bg-white/50 border-2 border-dashed border-gray-400 rounded focus:outline-none focus:border-kiosk-pink" placeholder="Тема теста: персонаж, качество, профессия... (или оставь пустым — придумаем сами)" />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold uppercase mb-2">Выбери игры (3–4 шт)</label>
-              <div className="flex flex-wrap gap-2">
-                {GAMES.map(g => (
-                  <button type="button" key={g} onClick={() => toggleArrayItem("games", g)} className={`px-3 py-1.5 text-xs border-2 border-black font-bold transition ${(params.games || []).includes(g) ? "bg-kiosk-yellow" : "bg-white"}`}>
-                    {g}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold uppercase mb-2">Связать игры с личными фактами?</label>
-              <div className="flex gap-4 mb-3">
-                <button type="button" onClick={() => update("gamePersonal", "yes")} className={`flex-1 p-3 border-2 border-black font-bold text-sm ${params.gamePersonal === "yes" ? "bg-kiosk-cyan" : "bg-white"}`}>Да, с личными деталями</button>
-                <button type="button" onClick={() => update("gamePersonal", "no")} className={`flex-1 p-3 border-2 border-black font-bold text-sm ${params.gamePersonal === "no" ? "bg-kiosk-cyan" : "bg-white"}`}>Нет, пусть будут универсальными</button>
-              </div>
-              {params.gamePersonal === "yes" && (
-                <textarea value={params.gameDetails || ""} onChange={(e) => update("gameDetails", e.target.value)} rows={2} className="w-full px-3 py-2 bg-white border-2 border-dashed border-gray-400 rounded focus:outline-none focus:border-kiosk-pink" placeholder="Опиши, какие сюжеты и шутки нам стоит внедрить в игры" />
-              )}
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold uppercase mb-1">
-                История для комикса (5–10 предложений)
-              </label>
-              <textarea value={params.story || ""} onChange={(e) => update("story", e.target.value)} rows={4} className="w-full px-3 py-2 bg-white/50 border-2 border-dashed border-gray-400 rounded focus:outline-none focus:border-kiosk-pink" placeholder="Как вы познакомились? Смешное приключение, памятная поездка, случай, который до сих пор вспоминаете..." />
-              <p className="text-xs text-gray-500 mt-2 italic">
-                Не старайся писать красиво — расскажи своими словами. Кто участвовал? Где и когда? Что случилось? Чем закончилось? Какие фразы обязательно сохранить?
-              </p>
-            </div>
-          </div>
-        )}
-
-        {/* ШАГ 5: ФИНАЛ */}
-        {step === 5 && (
-          <div className="animate-fade-in space-y-6">
-            <h2 className="text-2xl md:text-3xl font-montserrat italic font-black uppercase">
-              Time to shine — финальные штрихи
-            </h2>
-
-            <div>
-              <label className="block text-xs font-bold uppercase mb-2">Через что раскрыть индивидуальность героя?</label>
-              <div className="grid grid-cols-2 gap-2">
-                {[
-                  { v: "playlist", t: "Плейлист" },
-                  { v: "cinema", t: "Кино" },
-                  { v: "style", t: "Стиль и образ" },
-                  { v: "attributes", t: "Личные атрибуты" },
-                ].map(o => (
-                  <button type="button" key={o.v} onClick={() => update("imageType", o.v)} className={`p-3 border-2 border-black font-bold text-sm ${params.imageType === o.v ? "bg-kiosk-pink text-white" : "bg-white"}`}>
-                    {o.t}
-                  </button>
-                ))}
-              </div>
-
-              <div className="mt-3">
-                {params.imageType === "playlist" && (
-                  <textarea value={params.playlist || ""} onChange={(e) => update("playlist", e.target.value)} rows={3} className="w-full px-3 py-2 bg-white border-2 border-dashed border-gray-400 rounded focus:outline-none focus:border-kiosk-pink" placeholder="5 треков — саундтрек жизни этого человека" />
-                )}
-                {params.imageType === "cinema" && (
-                  <textarea value={params.cinema || ""} onChange={(e) => update("cinema", e.target.value)} rows={3} className="w-full px-3 py-2 bg-white border-2 border-dashed border-gray-400 rounded focus:outline-none focus:border-kiosk-pink" placeholder="5 фильмов, которые передают характер или историю человека" />
-                )}
-                {params.imageType === "style" && (
-                  <textarea value={params.styleNote || ""} onChange={(e) => update("styleNote", e.target.value)} rows={3} className="w-full px-3 py-2 bg-white border-2 border-dashed border-gray-400 rounded focus:outline-none focus:border-kiosk-pink" placeholder="Какой стиль одежды ближе? Какие вещи, цвета и детали чаще всего в гардеробе?" />
-                )}
-                {params.imageType === "attributes" && (
-                  <textarea value={params.attributes || ""} onChange={(e) => update("attributes", e.target.value)} rows={3} className="w-full px-3 py-2 bg-white border-2 border-dashed border-gray-400 rounded focus:outline-none focus:border-kiosk-pink" placeholder="5 предметов, которые невозможно отделить от этого человека: аксессуары, гаджеты, еда, символы..." />
-                )}
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold uppercase mb-1">
-                Интервью: 6 вопросов для героя журнала
-              </label>
-              <textarea value={params.interviewQuestions || ""} onChange={(e) => update("interviewQuestions", e.target.value)} rows={3} className="w-full px-3 py-2 bg-white/50 border-2 border-dashed border-gray-400 rounded focus:outline-none focus:border-kiosk-pink" placeholder="Какая твоя главная мечта? ... — вопросы могут быть смешными, серьёзными, философскими или личными" />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold uppercase mb-1">Wishes: оставим герою слова на память?</label>
-              <textarea value={params.wishes || ""} onChange={(e) => update("wishes", e.target.value)} rows={3} className="w-full px-3 py-2 bg-white/50 border-2 border-dashed border-gray-400 rounded focus:outline-none focus:border-kiosk-pink" placeholder="Пожелания от тебя или отдельные послания от разных людей, если подарок от компании" />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold uppercase mb-2">
-                Памятные фотографии <span className="normal-case text-gray-500 font-medium">(до {MAX_PHOTOS})</span>
-              </label>
-              <PhotoGrid photos={params.memoryPhotos || []} onAdd={(files) => addPhotos("memoryPhotos", files)} onRemove={(i) => removePhoto("memoryPhotos", i)} label="+ Ещё фото" />
-              <p className="text-xs text-gray-500 mt-2 italic">
-                Пусть у получателя останется память о близких и дорогих друзьях — прямо внутри журнала.
-              </p>
-            </div>
-
-            <div className="bg-kiosk-pink/10 p-4 border-2 border-kiosk-pink text-sm font-medium">
-              <strong>Готово!</strong> Нажми кнопку ниже — анкета улетит в редакцию, и мы начнём собирать твой личный номер.
-            </div>
-          </div>
-        )}
-
-        {/* НАВИГАЦИЯ */}
-        <div className="flex justify-between items-center pt-6 mt-6 border-t-2 border-dashed border-gray-400">
-          <span className="text-xs font-bold text-gray-500 uppercase tracking-widest hidden md:block">
-            {step < TOTAL_STEPS ? REMAINING[step - 1] : "ПОСЛЕДНИЙ ШАГ"}
-          </span>
-          <div className="flex gap-4 ml-auto">
-            {step > 1 && (
-              <button type="button" onClick={prevStep} className="text-sm font-bold text-gray-500 hover:text-black uppercase underline decoration-2 underline-offset-4">
-                Назад
-              </button>
-            )}
-            <button type="submit" disabled={loading} className="bg-kiosk-pink text-white font-unbounded font-bold text-lg px-8 py-3 rounded-full border-2 border-black shadow-[4px_4px_0px_#000] hover:translate-y-1 hover:shadow-[2px_2px_0px_#000] transition-all disabled:opacity-50 uppercase">
-              {loading ? "ОТПРАВКА..." : step === TOTAL_STEPS ? "ОТПРАВИТЬ АНКЕТУ →" : "ДАЛЬШЕ →"}
-            </button>
-          </div>
-        </div>
-      </form>
-    </div>
-  );
+  const titles = ["Формат — выбери подарок","Обложка — знакомство с героем","В какой вселенной окажется герой?","Личность","Портрет или тёплое послание","Любимое занятие детства — тесты!","Человек в образах","Комикс по вашей истории","Игромания — Play your game","Time to shine — время интервью","Wishes — оставим слова на память"];
+  const field = (key: keyof MagazineParams, label: string, area = false, type = "text") => <label className="question-field">{label}{area ? <textarea rows={5} value={String(params[key] || "")} onChange={e=>update(key,e.target.value)}/> : <input type={type} value={String(params[key] || "")} onChange={e=>update(key,e.target.value)}/>}</label>;
+  const choices = (key: keyof MagazineParams, options: string[][]) => <div className="question-choices">{options.map(([value,label,desc])=><button type="button" key={value} aria-pressed={params[key]===value} onClick={()=>update(key,value)}>{label}{desc&&<small>{desc}</small>}</button>)}</div>;
+  const photos = (key: "extraPhotos"|"portraitPhotos"|"memoryPhotos"|"associationPhotos"|"stylePhotos"|"storyPhotos", label: string) => <div><label className="question-field">{label}<input type="file" accept="image/*" multiple onChange={e=>addPhotos(key,e.target.files)}/></label><div className="question-photos">{(params[key]||[]).map((src,i)=><div key={i}><img src={src} alt="Фото"/><button type="button" onClick={()=>removePhoto(key,i)}>×</button></div>)}</div></div>;
+  const note = (text:string, color="cyan") => <p className={`question-note ${color}`}>{text}</p>;
+  return <div className="question-paper"><div className="question-progress"><div style={{width:`${step/11*100}%`}}/></div><p className="question-page">СТРАНИЦА {step} ИЗ 11 — {STEP_NAMES[step-1]}</p><form onSubmit={handleSubmit}><h2>{titles[step-1]}</h2>
+  {step===1&&<><p>Формат определяет рубрики и настроение номера.</p><h4>Выбери формат подарка</h4>{choices("format",[["Classic","Classic","Журнал для любого повода"],["Happy birthday","Happy birthday","Праздничная версия с поздравлениями"],["To my love","To my love","Для второй половинки"]])}</>}
+  {step===2&&<><div className="question-grid">{field("heroName","Кто станет героем журнала? Имя")}{field("heroBirthdate","Дата рождения",false,"date")}</div><h4>Как выглядит главный герой?</h4><label className="question-field">Загрузи фотографию героя<input type="file" accept="image/*" onChange={e=>addPhotos("heroPhoto",e.target.files)}/></label>{params.heroPhoto&&<img className="hero-preview" src={params.heroPhoto} alt="Фото героя"/>}{field("association","С какими образами и персонажами у тебя ассоциируется этот человек?",true)}{photos("associationPhotos" ,"Прикрепи фото образов (по желанию)")}{note("Можно выбрать эстетику, мультяшных героев, животных, предметы или любые другие образы.")}</>}
+  {step===3&&<><p>Выбери до 3 любимых вселенных.</p><h4>Мультвселенные</h4><div className="question-choices">{CARTOON_UNIVERSES.map(u=><button type="button" key={u} aria-pressed={params.universes.includes(u)} onClick={()=>toggleArrayItem("universes",u)}>{u}</button>)}</div>{note(`Выбрано ${params.universes.length} из 3`)}<h4>Кто является посланником подарка?</h4>{choices("giverType",[["self","Подарок от себя"],["friends","Подарок от компании / друзей"]])}{field("pseudonym","Псевдоним")}</>}
+  {step===4&&<><div className="question-grid">{field("city","В каком городе живёт человек?")}{field("favoriteCharacter","Кто его любимый персонаж или герой?")}{field("favoriteColor","Какой его любимый цвет?")}{field("pet","Есть ли любимое животное или питомец?")}</div>{field("uniqueness","Что в нём есть такого, чего нет в других?",true)}{field("qualities","Какие 3–5 качеств лучше всего его описывают?")}{photos("extraPhotos","Прикрепи любимые фотографии")}{note("Вспомни привычки, забавные особенности, любимые фразы.","yellow")}</>}
+  {step===5&&<><p>Выбирай один из вариантов наполнения.</p>{choices("portraitType",[["world","3.1 Маленький мир героя","Фото, еда, места, хобби"],["letter","3.2 Письмо от тебя","Личные слова от всего сердца"]])}{params.portraitType==="world"?<div className="question-grid">{field("favoriteFood","Любимая еда или напиток")}{field("favoritePlace","Любимое место")}{field("favoriteSeason","Любимое время года")}{field("favoriteHobby","Любимое хобби или занятие")}</div>:field("personalLetter","Напиши те слова, которые ты давно хотел сказать этому человеку",true)}{photos("portraitPhotos","Прикрепляй больше фото!")}{note("Расскажи о маленьких радостях и вещах, без которых сложно представить жизнь этого человека.")}</>}
+  {step===6&&<><p>Выбирай один из вариантов наполнения.</p>{choices("testType",[["points","4.1 Тест с баллами"],["arrows","4.2 Тест «стрелочки»"]])}{field("testTopic","Тема теста (или мы придумаем сами)")}{note("Тему теста можешь придумать сам — или мы составим его, опираясь на всё, что ты рассказал о человеке.","yellow")}</>}
+  {step===7&&<><p>Через что ты хотел бы раскрыть индивидуальность героя журнала?</p>{choices("imageType",[["playlist","5.1 Плейлист"],["cinema","5.2 Кино"],["style","5.3 Стиль и образ"],["attributes","5.4 Личные атрибуты"]])}{params.imageType==="playlist"?field("playlist","Какие песни могли бы стать саундтреком жизни этого человека?",true):params.imageType==="cinema"?field("cinema","Какие фильмы лучше всего передают характер и вкусы человека?",true):params.imageType==="style"?<>{photos("stylePhotos" ,"Загрузи фотографию образа самого человека")}{field("styleNote","Какие вещи, цвета и детали чаще всего в гардеробе?",true)}</>:field("attributes","Какие вещи невозможно отделить от этого человека?",true)}</>}
+  {step===8&&<>{field("story","Какую историю из вашей совместной жизни запечатлеть?",true)}{photos("storyPhotos" ,"Прикрепи фото героев")}{note("Не забудь, кто участвовал, где и когда всё произошло, чем закончилась история?","yellow")}{note("Просто расскажи историю своими словами!")}</>}
+  {step===9&&<><p>Выбери 3–4 варианта наполнения.</p><div className="question-choices">{GAMES.map(g=><button key={g} type="button" aria-pressed={params.games.includes(g)} onClick={()=>{if(params.games.includes(g)||params.games.length<4)toggleArrayItem("games",g)}}>{g}</button>)}</div><h4>Связать игры с вашими шутками?</h4>{choices("gamePersonal",[["yes","Да, хочу добавить личные детали"],["no","Нет, пусть игры будут универсальными"]])}{params.gamePersonal==="yes"&&field("gameDetails","Личные детали",true)}</>}
+  {step===10&&<>{field("interviewQuestions","Твои 6 вопросов герою",true)}{note("Вопросы могут быть смешными, серьёзными, философскими, неожиданными или личными.")}</>}
+  {step===11&&<>{field("wishes","Твои пожелания и послания",true)}{photos("memoryPhotos","Больше фото! Прикрепи фотографии памятных моментов")}{note("Пусть у получателя останется память о близких и дорогих друзьях.","yellow")}<h4>Куда написать редакции</h4><div className="question-grid">{field("contactName","Твоё имя")}{field("contactEmail","Email для связи",false,"email")}</div>{note("После отправки редакция свяжется с тобой и покажет макет обложки до печати.")}</>}
+  <div className="question-nav">{step>1?<button type="button" onClick={prevStep}>← Назад</button>:<span/>}<small>{step===11?"Последняя страница":`Осталось ${11-step} страниц`}</small><button type="submit" disabled={loading}>{loading?"Отправка…":step===11?"Отправить анкету":"Дальше →"}</button></div></form></div>;
 }
